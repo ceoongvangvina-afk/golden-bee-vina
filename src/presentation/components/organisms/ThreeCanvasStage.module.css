@@ -3,7 +3,8 @@
   inset: 0;
   z-index: var(--z-canvas);
   width: 100vw;
-  height: 100dvh;
+  height: 100vh;
+  height: 100lvh;
   background-color: var(--color-bg-abyss);
   overflow: hidden;
 }
@@ -24,7 +25,17 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 62% 44%, transparent 32%, rgba(7, 14, 26, 0.42) 100%),
-    linear-gradient(90deg, rgba(7, 14, 26, 0.34) 0%, rgba(7, 14, 26, 0.1) 44%, transparent 72%);
+  background: radial-gradient(
+    circle at 50% 42%,
+    transparent 34%,
+    rgba(7, 14, 26, 0.42) 100%
+  );
+}
+
+@media (min-width: 960px) {
+  .vignette {
+    background:
+      radial-gradient(circle at 62% 44%, transparent 32%, rgba(7, 14, 26, 0.42) 100%),
+      linear-gradient(90deg, rgba(7, 14, 26, 0.34) 0%, rgba(7, 14, 26, 0.1) 44%, transparent 72%);
+  }
 }

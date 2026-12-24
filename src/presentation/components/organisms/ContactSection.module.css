@@ -1,6 +1,9 @@
 .section {
   position: relative;
-  padding: calc(var(--nav-height) + 1.75rem) 1.25rem 3.25rem;
+  min-height: auto;
+  padding: calc(var(--nav-height) + 1.2rem) 1rem 2.25rem;
+  display: flex;
+  align-items: center;
   pointer-events: none;
 }
 
@@ -8,26 +11,18 @@
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
 }
 
-.contactBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  max-width: 66rem;
-  scroll-margin-top: calc(var(--nav-height) + 1rem);
-  pointer-events: auto;
-}
-
-.contactHeader {
+.hubCard {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  max-width: 36rem;
-  padding: 1.35rem 1.55rem;
+  width: 100%;
+  max-width: 35rem;
+  padding: 1.25rem 1.15rem;
   border-radius: var(--radius-lg);
   background: var(--glass-bg-liquid);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -35,10 +30,11 @@
   box-shadow: var(--glass-shadow-liquid);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1.1rem;
+  pointer-events: auto;
 }
 
-.contactHeader::before {
+.hubCard::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -53,8 +49,14 @@
   pointer-events: none;
 }
 
+.hubHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
 .eyebrow {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -62,50 +64,125 @@
 }
 
 .heading {
-  font-size: clamp(1.6rem, 2.85vw, 2.25rem);
+  font-size: clamp(1.65rem, 2.9vw, 2.3rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.18;
   color: var(--color-text-primary);
 }
 
 .lead {
-  font-size: 0.93rem;
+  font-size: 0.94rem;
   color: var(--color-text-secondary);
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
-.cardsGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-.addressMeta {
+.addressList {
   font-style: normal;
-}
-
-.faqBlock {
-  max-width: 44rem;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  pointer-events: auto;
+  gap: 0.65rem;
 }
 
-.faqHeading {
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  padding-left: 0.25rem;
+.channelRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.6rem;
+  padding: 0.78rem 0.8rem;
+  border-radius: 1.15rem;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.18);
+  transition:
+    background-color var(--duration-fast) var(--ease-luxury),
+    box-shadow var(--duration-fast) var(--ease-luxury),
+    translate var(--duration-fast) var(--ease-luxury),
+    transform var(--duration-fast) var(--ease-luxury);
 }
 
-@media (min-width: 820px) {
-  .section {
-    padding: calc(var(--nav-height) + 1.75rem) 1.5rem 3.25rem;
+.channelRow:active {
+  transform: scale(0.985);
+  background: rgba(245, 199, 93, 0.14);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .channelRow:hover {
+    background: rgba(245, 199, 93, 0.14);
+    box-shadow:
+      inset 0 1px 0.8px rgba(255, 255, 255, 0.46),
+      inset 0 -1px 0.8px rgba(245, 199, 93, 0.34);
+    translate: 4px 0;
   }
 
-  .cardsGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .channelRow:hover .arrow {
+    color: var(--color-gold-bright);
+    translate: 2px -2px;
+  }
+}
+
+.iconCircle {
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: 50%;
+  background: rgba(245, 199, 93, 0.16);
+  box-shadow:
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0.6px rgba(222, 166, 53, 0.28);
+  color: var(--color-gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.channelCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.channelLabel {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold-bright);
+}
+
+.channelValue {
+  font-size: clamp(0.76rem, 3.35vw, 0.98rem);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition:
+    color var(--duration-fast) var(--ease-luxury),
+    translate var(--duration-fast) var(--ease-luxury);
+}
+
+@media (min-width: 960px) {
+  .section {
+    min-height: 86dvh;
+    padding: calc(var(--nav-height) + 2rem) 1.5rem 3.5rem;
+  }
+
+  .hubCard {
+    padding: 1.85rem;
+    gap: 1.35rem;
+  }
+
+  .iconCircle {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .container {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   }
 }

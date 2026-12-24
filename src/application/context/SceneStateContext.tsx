@@ -4,30 +4,28 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useRef,
   useState,
   type MutableRefObject,
   type ReactNode,
 } from 'react';
+import { getActiveServiceModules } from '@/domain/data/company.data';
 import type { ServiceModuleId } from '@/domain/types/company.types';
-import type {
-  EmblemLayerId,
-  SceneChapterId,
-  SceneQualityTier,
-} from '@/domain/types/scene.types';
+import type { EmblemLayerId, SceneChapterId } from '@/domain/types/scene.types';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import type { SmoothScrollController } from '../scroll/SmoothScrollController';
 
 export interface SceneStateContextValue {
   readonly activeChapter: SceneChapterId;
   readonly scrollProgressRef: MutableRefObject<number>;
+  readonly stageTimelineRef: MutableRefObject<number>;
+  readonly aboutExplodeRef: MutableRefObject<number>;
+  readonly scrollControllerRef: MutableRefObject<SmoothScrollController | null>;
   readonly selectedModuleId: ServiceModuleId | null;
   readonly hoveredModuleId: ServiceModuleId | null;
   readonly highlightedEmblemLayer: EmblemLayerId;
-  readonly isExplodedView: boolean;
   readonly activeProcessStep: 0 | 1 | 2;
-  readonly qualityTier: SceneQualityTier;
   readonly prefersReducedMotion: boolean;
   readonly isWebGLAvailable: boolean;
   readonly pulseSequence: number;
@@ -37,14 +35,14 @@ export interface SceneStateContextValue {
   readonly selectModule: (moduleId: ServiceModuleId | null) => void;
   readonly setHoveredModule: (moduleId: ServiceModuleId | null) => void;
   readonly setHighlightedEmblemLayer: (layer: EmblemLayerId) => void;
-  readonly toggleExplodedView: () => void;
-  readonly setExplodedView: (exploded: boolean) => void;
   readonly setActiveProcessStep: (step: 0 | 1 | 2) => void;
-  readonly toggleQualityTier: () => void;
   readonly setWebGLAvailable: (available: boolean) => void;
   readonly triggerGoldenPulse: () => void;
   readonly triggerGearTorqueBoost: () => void;
   readonly triggerBeaconPing: () => void;
+  readonly navigateToChapter: (chapter: SceneChapterId) => void;
+  readonly navigateToServiceModule: (moduleId: ServiceModuleId) => void;
+  readonly navigateToProcessStep: (step: 0 | 1 | 2) => void;
 }
 
 const SceneStateContext = createContext<SceneStateContextValue | null>(null);
@@ -56,62 +54,35 @@ interface SceneStateProviderProps {
 export function SceneStateProvider({ children }: SceneStateProviderProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const scrollProgressRef = useRef<number>(0);
+  const stageTimelineRef = useRef<number>(0);
+  const aboutExplodeRef = useRef<number>(0);
+  const scrollControllerRef = useRef<SmoothScrollController | null>(null);
 
   const [activeChapter, setActiveChapterState] = useState<SceneChapterId>('hero');
-  const [selectedModuleId, setSelectedModuleId] = useState<ServiceModuleId | null>(null);
+  const [selectedModuleId, setSelectedModuleId] = useState<ServiceModuleId | null>(
+    'industrial-workforce'
+  );
   const [hoveredModuleId, setHoveredModuleId] = useState<ServiceModuleId | null>(null);
   const [highlightedEmblemLayer, setHighlightedEmblemLayer] = useState<EmblemLayerId>(null);
-  const [isExplodedView, setIsExplodedView] = useState<boolean>(false);
   const [activeProcessStep, setActiveProcessStep] = useState<0 | 1 | 2>(0);
-  const [qualityTier, setQualityTier] = useState<SceneQualityTier>('high');
   const [isWebGLAvailable, setIsWebGLAvailable] = useState<boolean>(true);
   const [pulseSequence, setPulseSequence] = useState<number>(0);
   const [gearBoostSequence, setGearBoostSequence] = useState<number>(0);
   const [beaconPingSequence, setBeaconPingSequence] = useState<number>(0);
 
-  // Automatically select balanced Eco mode on narrow touch screens for sustained 60fps.
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      setQualityTier('eco');
-    }
-  }, []);
-
   const setActiveChapter = useCallback((chapter: SceneChapterId) => {
-    setActiveChapterState((prev) => {
-      if (prev === chapter) {
-        return prev;
-      }
-      return chapter;
-    });
-    if (chapter === 'about') {
-      setIsExplodedView(true);
-    } else if (chapter === 'hero') {
-      setIsExplodedView(false);
-    }
+    setActiveChapterState((prev) => (prev === chapter ? prev : chapter));
     if (chapter !== 'services') {
-      setSelectedModuleId(null);
       setHoveredModuleId(null);
     }
   }, []);
 
   const selectModule = useCallback((moduleId: ServiceModuleId | null) => {
-    setSelectedModuleId(moduleId);
+    setSelectedModuleId((prev) => (prev === moduleId ? prev : moduleId));
   }, []);
 
   const setHoveredModule = useCallback((moduleId: ServiceModuleId | null) => {
-    setHoveredModuleId(moduleId);
-  }, []);
-
-  const toggleExplodedView = useCallback(() => {
-    setIsExplodedView((prev) => !prev);
-  }, []);
-
-  const setExplodedView = useCallback((exploded: boolean) => {
-    setIsExplodedView(exploded);
-  }, []);
-
-  const toggleQualityTier = useCallback(() => {
-    setQualityTier((prev) => (prev === 'high' ? 'eco' : 'high'));
+    setHoveredModuleId((prev) => (prev === moduleId ? prev : moduleId));
   }, []);
 
   const setWebGLAvailable = useCallback((available: boolean) => {
@@ -130,16 +101,50 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
     setBeaconPingSequence((prev) => prev + 1);
   }, []);
 
+  // Unified conflict-free navigation helpers: update target state + locked smooth rAF scroll.
+  const navigateToChapter = useCallback((chapter: SceneChapterId) => {
+    setActiveChapterState(chapter);
+    const controller = scrollControllerRef.current;
+    if (controller) {
+      controller.scrollToY(controller.getChapterTargetY(chapter));
+    }
+  }, []);
+
+  const navigateToServiceModule = useCallback((moduleId: ServiceModuleId) => {
+    const modules = getActiveServiceModules();
+    const index = modules.findIndex((mod) => mod.id === moduleId);
+    if (index < 0) {
+      return;
+    }
+    setActiveChapterState('services');
+    setSelectedModuleId(moduleId);
+    const controller = scrollControllerRef.current;
+    if (controller) {
+      controller.scrollToY(controller.getServiceBeatTargetY(index));
+    }
+  }, []);
+
+  const navigateToProcessStep = useCallback((step: 0 | 1 | 2) => {
+    setActiveChapterState('process');
+    setActiveProcessStep(step);
+    setGearBoostSequence((prev) => prev + 1);
+    const controller = scrollControllerRef.current;
+    if (controller) {
+      controller.scrollToY(controller.getProcessBeatTargetY(step));
+    }
+  }, []);
+
   const value = useMemo<SceneStateContextValue>(
     () => ({
       activeChapter,
       scrollProgressRef,
+      stageTimelineRef,
+      aboutExplodeRef,
+      scrollControllerRef,
       selectedModuleId,
       hoveredModuleId,
       highlightedEmblemLayer,
-      isExplodedView,
       activeProcessStep,
-      qualityTier,
       prefersReducedMotion,
       isWebGLAvailable,
       pulseSequence,
@@ -149,23 +154,21 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       selectModule,
       setHoveredModule,
       setHighlightedEmblemLayer,
-      toggleExplodedView,
-      setExplodedView,
       setActiveProcessStep,
-      toggleQualityTier,
       setWebGLAvailable,
       triggerGoldenPulse,
       triggerGearTorqueBoost,
       triggerBeaconPing,
+      navigateToChapter,
+      navigateToServiceModule,
+      navigateToProcessStep,
     }),
     [
       activeChapter,
       selectedModuleId,
       hoveredModuleId,
       highlightedEmblemLayer,
-      isExplodedView,
       activeProcessStep,
-      qualityTier,
       prefersReducedMotion,
       isWebGLAvailable,
       pulseSequence,
@@ -174,13 +177,13 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       setActiveChapter,
       selectModule,
       setHoveredModule,
-      toggleExplodedView,
-      setExplodedView,
-      toggleQualityTier,
       setWebGLAvailable,
       triggerGoldenPulse,
       triggerGearTorqueBoost,
       triggerBeaconPing,
+      navigateToChapter,
+      navigateToServiceModule,
+      navigateToProcessStep,
     ]
   );
 

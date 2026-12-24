@@ -13,9 +13,9 @@
   --color-text-muted: #adc0d9;
   --color-text-on-gold: #091222;
 
-  /* v5 Crystal-Clear Fluid Liquid Glass Optical System */
-  --glass-blur: blur(11px) saturate(215%) brightness(1.07) contrast(106%);
-  --glass-blur-heavy: blur(15px) saturate(225%) brightness(1.06) contrast(107%);
+  /* v8 Streamlined 2-pass Crystal Liquid Glass Optics (smooth 60fps over WebGL) */
+  --glass-blur: blur(10px) saturate(185%);
+  --glass-blur-heavy: blur(12px) saturate(195%);
 
   --glass-bg-liquid: linear-gradient(
     142deg,
@@ -110,4 +110,12 @@
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 220ms;
   --duration-base: 380ms;
+}
+
+@media (max-width: 959px) {
+  :root {
+    --nav-height: 4.15rem;
+    --glass-blur: blur(8px) saturate(165%);
+    --glass-blur-heavy: blur(10px) saturate(175%);
+  }
 }

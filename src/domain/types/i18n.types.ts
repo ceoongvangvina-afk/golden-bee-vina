@@ -44,11 +44,6 @@ export interface TranslationDictionary {
     readonly eyebrow: string;
     readonly title: string;
     readonly lead: string;
-    readonly toggleExploded: string;
-    readonly toggleAssembled: string;
-    readonly layerBee: string;
-    readonly layerGear: string;
-    readonly layerFactory: string;
     readonly labelLegalName: string;
     readonly labelCharterCapital: string;
     readonly labelRepresentative: string;
@@ -57,33 +52,24 @@ export interface TranslationDictionary {
   readonly services: {
     readonly eyebrow: string;
     readonly title: string;
-    readonly lead: string;
+    readonly scrollHint: string;
     readonly targetAudienceLabel: string;
     readonly deliverablesLabel: string;
-    readonly contactForModuleCta: string;
-    readonly resetCameraLabel: string;
-    readonly drawerCloseLabel: string;
+    readonly contactCta: string;
   };
   readonly process: {
     readonly eyebrow: string;
     readonly title: string;
-    readonly lead: string;
-  };
-  readonly faq: {
-    readonly title: string;
+    readonly scrollHint: string;
+    readonly stepLabel: string;
   };
   readonly contact: {
     readonly eyebrow: string;
     readonly title: string;
     readonly lead: string;
-    readonly hotlineTitle: string;
-    readonly hotlineAction: string;
-    readonly emailTitle: string;
-    readonly emailAction: string;
-    readonly addressTitle: string;
-    readonly addressAction: string;
-    readonly copyLabel: string;
-    readonly copiedLabel: string;
+    readonly hotlineLabel: string;
+    readonly emailLabel: string;
+    readonly officeLabel: string;
   };
   readonly footer: {
     readonly legalLine: string;

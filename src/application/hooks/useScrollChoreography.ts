@@ -1,98 +1,118 @@
 'use client';
 
-import { useEffect } from 'react';
-import type { SceneChapterId } from '@/domain/types/scene.types';
+import { useEffect, useRef } from 'react';
+import { getActiveServiceModules, PROCESS_STEPS } from '@/domain/data/company.data';
 import { useSceneState } from '../context/SceneStateContext';
-
-const ORDERED_CHAPTERS: readonly SceneChapterId[] = [
-  'hero',
-  'about',
-  'services',
-  'process',
-  'contact',
-];
+import { SmoothScrollController } from '../scroll/SmoothScrollController';
 
 /**
- * Tracks active 3D chapters via IntersectionObserver (zero per-scroll getBoundingClientRect
- * layout thrashing) and updates continuous normalized scroll progress inside a single
- * rAF-throttled passive scroll listener.
+ * Connects the unified SmoothScrollController to the 3D refs (zero React re-renders per pixel)
+ * and updates discrete chapter/service/process UI beats ONLY when user-driven scrolling is active
+ * (never fighting programmatic click navigation).
  */
 export function useScrollChoreography(): void {
-  const { scrollProgressRef, setActiveChapter } = useSceneState();
+  const {
+    scrollProgressRef,
+    stageTimelineRef,
+    aboutExplodeRef,
+    scrollControllerRef,
+    setActiveChapter,
+    selectModule,
+    setActiveProcessStep,
+    triggerGearTorqueBoost,
+  } = useSceneState();
+
+  const lastProcessStepRef = useRef<0 | 1 | 2>(0);
 
   useEffect(() => {
-    const chapterElements: { id: SceneChapterId; el: HTMLElement }[] = [];
-    for (const id of ORDERED_CHAPTERS) {
-      const el =
-        document.querySelector<HTMLElement>(`[data-chapter="${id}"]`) ??
-        document.getElementById(id);
-      if (el) {
-        chapterElements.push({ id, el });
-      }
-    }
+    const modules = getActiveServiceModules();
 
-    const visibleRatios = new Map<SceneChapterId, number>();
+    const controller = new SmoothScrollController({
+      serviceCount: modules.length,
+      processCount: PROCESS_STEPS.length,
+      onEvaluate: (result) => {
+        // Continuous 60fps 3D camera & emblem refs always track actual viewport position smoothly.
+        scrollProgressRef.current = result.normalizedProgress;
+        stageTimelineRef.current = result.timeline;
+        aboutExplodeRef.current = result.aboutExplode;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const matched = chapterElements.find((item) => item.el === entry.target);
-          if (!matched) {
-            continue;
-          }
-          visibleRatios.set(
-            matched.id,
-            entry.isIntersecting ? entry.intersectionRatio : 0
-          );
+        // While a programmatic click-navigation scroll is in flight, mute intermediate beat flips
+        // so cards and 3D targets never whipsaw backward/forward mid-flight.
+        if (result.isProgrammatic) {
+          return;
         }
 
-        let bestChapter: SceneChapterId | null = null;
-        let bestRatio = 0;
-        for (const id of ORDERED_CHAPTERS) {
-          const ratio = visibleRatios.get(id) ?? 0;
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
-            bestChapter = id;
-          }
-        }
+        setActiveChapter(result.chapter);
 
-        if (bestChapter) {
-          setActiveChapter(bestChapter);
+        if (window.innerWidth >= 960) {
+          if (result.serviceBeatIndex !== null && modules[result.serviceBeatIndex]) {
+            selectModule(modules[result.serviceBeatIndex].id);
+          }
+
+          if (result.processBeatIndex !== null) {
+            if (result.processBeatIndex !== lastProcessStepRef.current) {
+              lastProcessStepRef.current = result.processBeatIndex;
+              setActiveProcessStep(result.processBeatIndex);
+              triggerGearTorqueBoost();
+            }
+          }
         }
       },
-      {
-        rootMargin: '-28% 0px -36% 0px',
-        threshold: [0, 0.15, 0.35, 0.6, 0.85],
-      }
+    });
+
+    scrollControllerRef.current = controller;
+
+    // Mobile vertical card sync (zero scroll-time layout reads).
+    const mobileCardObserver = new IntersectionObserver(
+      (entries) => {
+        if (window.innerWidth >= 960) {
+          return;
+        }
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            continue;
+          }
+          const el = entry.target as HTMLElement;
+          const modIdxAttr = el.dataset.serviceBeat;
+          if (modIdxAttr !== undefined) {
+            const idx = Number(modIdxAttr);
+            if (!Number.isNaN(idx) && modules[idx]) {
+              selectModule(modules[idx].id);
+            }
+          }
+          const procIdxAttr = el.dataset.processBeat;
+          if (procIdxAttr !== undefined) {
+            const idx = Number(procIdxAttr);
+            if (idx === 0 || idx === 1 || idx === 2) {
+              if (idx !== lastProcessStepRef.current) {
+                lastProcessStepRef.current = idx;
+                setActiveProcessStep(idx);
+                triggerGearTorqueBoost();
+              }
+            }
+          }
+        }
+      },
+      { rootMargin: '-30% 0px -42% 0px', threshold: 0.15 }
     );
 
-    for (const item of chapterElements) {
-      observer.observe(item.el);
-    }
-
-    let rafId: number | null = null;
-    const updateScrollRatio = (): void => {
-      rafId = null;
-      const doc = document.documentElement;
-      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      scrollProgressRef.current = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    };
-
-    const handleScroll = (): void => {
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(updateScrollRatio);
-      }
-    };
-
-    updateScrollRatio();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    document
+      .querySelectorAll<HTMLElement>('[data-service-beat], [data-process-beat]')
+      .forEach((el) => mobileCardObserver.observe(el));
 
     return () => {
-      observer.disconnect();
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
-      window.removeEventListener('scroll', handleScroll);
+      mobileCardObserver.disconnect();
+      controller.dispose();
+      scrollControllerRef.current = null;
     };
-  }, [scrollProgressRef, setActiveChapter]);
+  }, [
+    scrollProgressRef,
+    stageTimelineRef,
+    aboutExplodeRef,
+    scrollControllerRef,
+    setActiveChapter,
+    selectModule,
+    setActiveProcessStep,
+    triggerGearTorqueBoost,
+  ]);
 }

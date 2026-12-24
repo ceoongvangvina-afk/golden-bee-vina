@@ -13,7 +13,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ locale }: HeroSectionProps) {
   const t = getTranslation(locale);
-  const { isWebGLAvailable, triggerGoldenPulse } = useSceneState();
+  const { isWebGLAvailable, triggerGoldenPulse, navigateToChapter } = useSceneState();
 
   return (
     <section id="hero" className={styles.section} aria-labelledby="hero-heading">
@@ -46,12 +46,18 @@ export function HeroSection({ locale }: HeroSectionProps) {
           <p className={styles.subheadline}>{t.hero.subheadline}</p>
 
           <div className={styles.actions}>
-            <GoldButton href="#services" variant="primary">
+            <GoldButton
+              onClick={() => navigateToChapter('services')}
+              variant="primary"
+            >
               <span>{t.hero.primaryCta}</span>
               <ArrowRight size={16} aria-hidden="true" />
             </GoldButton>
 
-            <GoldButton href="#contact" variant="secondary">
+            <GoldButton
+              onClick={() => navigateToChapter('contact')}
+              variant="secondary"
+            >
               <Phone size={15} aria-hidden="true" />
               <span>{t.hero.secondaryCta}</span>
             </GoldButton>
@@ -71,6 +77,10 @@ export function HeroSection({ locale }: HeroSectionProps) {
         data-ui-panel="true"
         data-liquid-glass="true"
         data-liquid-tilt="true"
+        onClick={(event) => {
+          event.preventDefault();
+          navigateToChapter('about');
+        }}
       >
         <span>{t.hero.scrollPrompt}</span>
         <ArrowDown size={14} aria-hidden="true" />

@@ -21,7 +21,7 @@ export interface GoldenBeeEmblemController {
   update(
     elapsed: number,
     dt: number,
-    exploded: boolean,
+    explodeTarget: number,
     highlightedLayer: EmblemLayerId,
     reducedMotion: boolean,
     pulseBoost: number,
@@ -282,7 +282,7 @@ export async function buildGoldenBeeEmblem(
     update(
       elapsed: number,
       dt: number,
-      exploded: boolean,
+      explodeTarget: number,
       highlightedLayer: EmblemLayerId,
       reducedMotion: boolean,
       pulseBoost: number,
@@ -291,21 +291,26 @@ export async function buildGoldenBeeEmblem(
       pointerX: number,
       pointerY: number
     ): void {
-      const damp = 1 - Math.exp(-5.5 * dt);
-      const targetExplode = exploded ? 1 : 0;
-      currentExplode += (targetExplode - currentExplode) * damp;
+      const damp = 1 - Math.exp(-6.2 * dt);
+      const clampedTarget = Math.max(0, Math.min(1, explodeTarget));
+      currentExplode += (clampedTarget - currentExplode) * damp;
 
-      // Exploded Z-axis choreography for Chapter 2 (Identity & Legal Foundation).
-      beeLayerGroup.position.z = currentExplode * 1.15;
+      // Continuous scroll-driven Z-axis layer separation & automatic 3/4 sculptural tilt.
+      beeLayerGroup.position.z = currentExplode * 1.28;
       gearLayerGroup.position.z = currentExplode * 0.08;
-      factoryBaseGroup.position.z = -0.22 - currentExplode * 1.05;
+      factoryBaseGroup.position.z = -0.22 - currentExplode * 1.15;
 
-      // Subtle floating levitation + pointer magnetic tilt + user drag inspection.
       const motionScale = reducedMotion ? 0.15 : 1.0;
       emblemPivot.position.y = Math.sin(elapsed * 1.1) * 0.12 * motionScale;
 
-      const targetYaw = dragYaw + pointerX * 0.28 * motionScale + Math.sin(elapsed * 0.4) * 0.06 * motionScale;
-      const targetPitch = dragPitch - pointerY * 0.18 * motionScale;
+      const autoScrollTiltYaw = currentExplode * 0.42;
+      const autoScrollTiltPitch = -currentExplode * 0.15;
+      const targetYaw =
+        autoScrollTiltYaw +
+        dragYaw +
+        pointerX * 0.28 * motionScale +
+        Math.sin(elapsed * 0.4) * 0.06 * motionScale;
+      const targetPitch = autoScrollTiltPitch + dragPitch - pointerY * 0.18 * motionScale;
       emblemPivot.rotation.y += (targetYaw - emblemPivot.rotation.y) * damp;
       emblemPivot.rotation.x += (targetPitch - emblemPivot.rotation.x) * damp;
 

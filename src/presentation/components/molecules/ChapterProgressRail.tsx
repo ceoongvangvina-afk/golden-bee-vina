@@ -19,7 +19,7 @@ const CHAPTERS: readonly SceneChapterId[] = [
 ];
 
 export function ChapterProgressRail({ locale }: ChapterProgressRailProps) {
-  const { activeChapter } = useSceneState();
+  const { activeChapter, navigateToChapter } = useSceneState();
   const t = getTranslation(locale);
 
   return (
@@ -33,6 +33,10 @@ export function ChapterProgressRail({ locale }: ChapterProgressRailProps) {
             aria-label={t.chapters[chapter]}
             aria-current={isActive ? 'location' : undefined}
             className={`${styles.dotLink} ${isActive ? styles.active : ''}`}
+            onClick={(event) => {
+              event.preventDefault();
+              navigateToChapter(chapter);
+            }}
           >
             <span className={styles.tooltip}>{t.chapters[chapter]}</span>
           </a>

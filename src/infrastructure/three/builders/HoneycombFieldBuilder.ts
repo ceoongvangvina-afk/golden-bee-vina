@@ -22,7 +22,9 @@ export interface HoneycombFieldController {
   dispose(): void;
 }
 
-export function createHoneycombField(materials: GoldenBeeMaterialSet): HoneycombFieldController {
+export function createHoneycombField(
+  materials: GoldenBeeMaterialSet
+): HoneycombFieldController {
   const group = new THREE.Group();
   group.name = 'honeycomb-field';
   group.position.set(0, 0, -4.2);
@@ -30,6 +32,7 @@ export function createHoneycombField(materials: GoldenBeeMaterialSet): Honeycomb
   const hexRadius = 0.62;
   const cols = 17;
   const rows = 11;
+  const maxRadius = 11.5;
   const dx = hexRadius * 1.62;
   const dy = hexRadius * Math.sqrt(3) * 1.07;
 
@@ -39,7 +42,7 @@ export function createHoneycombField(materials: GoldenBeeMaterialSet): Honeycomb
       const x = (c - (cols - 1) / 2) * dx;
       const y = (r - (rows - 1) / 2) * dy + (c % 2 === 0 ? 0 : dy * 0.5);
       const dist = Math.hypot(x, y);
-      if (dist > 11.5) {
+      if (dist > maxRadius) {
         continue;
       }
       cells.push({

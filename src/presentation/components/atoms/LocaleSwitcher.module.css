@@ -12,9 +12,9 @@
 }
 
 .item {
-  padding: 0.3rem 0.68rem;
+  padding: 0.28rem 0.5rem;
   border-radius: var(--radius-pill);
-  font-size: 0.77rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--color-text-muted);
@@ -22,6 +22,13 @@
     color var(--duration-fast) var(--ease-luxury),
     background var(--duration-fast) var(--ease-luxury),
     box-shadow var(--duration-fast) var(--ease-luxury);
+}
+
+@media (min-width: 480px) {
+  .item {
+    padding: 0.3rem 0.68rem;
+    font-size: 0.77rem;
+  }
 }
 
 .item:hover {

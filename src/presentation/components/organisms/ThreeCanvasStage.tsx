@@ -29,19 +29,19 @@ export function ThreeCanvasStage() {
 
   const {
     activeChapter,
+    stageTimelineRef,
+    aboutExplodeRef,
     selectedModuleId,
     hoveredModuleId,
     highlightedEmblemLayer,
-    isExplodedView,
     activeProcessStep,
-    qualityTier,
     prefersReducedMotion,
     isWebGLAvailable,
     pulseSequence,
     gearBoostSequence,
     beaconPingSequence,
     setHoveredModule,
-    selectModule,
+    navigateToServiceModule,
     setWebGLAvailable,
   } = useSceneState();
 
@@ -74,14 +74,14 @@ export function ThreeCanvasStage() {
               selectedModuleId,
               hoveredModuleId,
               highlightedEmblemLayer,
-              isExplodedView,
               activeProcessStep,
-              qualityTier,
               prefersReducedMotion,
             },
+            getStageTimeline: () => stageTimelineRef.current,
+            getAboutExplodeFactor: () => aboutExplodeRef.current,
             callbacks: {
               onHoverModule: (moduleId) => setHoveredModule(moduleId),
-              onSelectModule: (moduleId) => selectModule(moduleId),
+              onSelectModule: (moduleId) => navigateToServiceModule(moduleId),
               onEmblemClick: () => {
                 // Visual pulse already fired inside engine; no React re-render required.
               },
@@ -120,9 +120,7 @@ export function ThreeCanvasStage() {
       selectedModuleId,
       hoveredModuleId,
       highlightedEmblemLayer,
-      isExplodedView,
       activeProcessStep,
-      qualityTier,
       prefersReducedMotion,
     });
   }, [
@@ -130,9 +128,7 @@ export function ThreeCanvasStage() {
     selectedModuleId,
     hoveredModuleId,
     highlightedEmblemLayer,
-    isExplodedView,
     activeProcessStep,
-    qualityTier,
     prefersReducedMotion,
   ]);
 

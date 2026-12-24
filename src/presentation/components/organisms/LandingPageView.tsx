@@ -5,6 +5,7 @@ import { useScrollChoreography } from '@/application/hooks/useScrollChoreography
 import { getTranslation } from '@/domain/data/translations.data';
 import type { LocaleCode } from '@/domain/types/i18n.types';
 import { ChapterProgressRail } from '../molecules/ChapterProgressRail';
+import { MobileBottomDock } from '../molecules/MobileBottomDock';
 import { NavigationBar } from '../molecules/NavigationBar';
 import { AboutSection } from './AboutSection';
 import { ContactSection } from './ContactSection';
@@ -38,6 +39,7 @@ export function LandingPageView({ locale }: LandingPageViewProps) {
         <ContactSection locale={locale} />
       </main>
       <CorporateFooter locale={locale} />
+      <MobileBottomDock locale={locale} />
     </>
   );
 }

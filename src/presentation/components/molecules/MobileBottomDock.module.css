@@ -1,0 +1,96 @@
+.dockWrapper {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(0.65rem, env(safe-area-inset-bottom));
+  z-index: var(--z-nav);
+  padding: 0 0.75rem;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+
+.dock {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 26rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-liquid-strong);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  backdrop-filter: var(--glass-blur-heavy);
+  box-shadow: var(--glass-shadow-liquid);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.2rem;
+  pointer-events: auto;
+}
+
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-rim-gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.item {
+  min-height: 2.85rem;
+  padding: 0.34rem 0.25rem;
+  border-radius: var(--radius-pill);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16rem;
+  color: var(--color-text-secondary);
+  transition:
+    color var(--duration-fast) var(--ease-luxury),
+    background var(--duration-fast) var(--ease-luxury),
+    transform var(--duration-fast) var(--ease-luxury);
+}
+
+.item:active {
+  transform: scale(0.95);
+}
+
+.itemActive {
+  background: var(--glass-bg-liquid-active);
+  color: var(--color-gold-bright);
+  box-shadow:
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0.8px rgba(245, 199, 93, 0.36);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.label {
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@media (min-width: 960px) {
+  .dockWrapper {
+    display: none;
+  }
+}

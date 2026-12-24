@@ -131,7 +131,14 @@ export function useLiquidGlassPhysics(): void {
     };
 
     const handlePointerMove = (event: PointerEvent): void => {
-      if (event.pointerType === 'touch') {
+      if (
+        event.pointerType === 'touch' ||
+        document.documentElement.dataset.scrolling === 'true'
+      ) {
+        if (activeElement) {
+          resetElement(activeElement);
+          activeElement = null;
+        }
         return;
       }
       const target =

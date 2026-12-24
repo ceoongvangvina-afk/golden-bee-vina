@@ -35,6 +35,9 @@ export function createInteractionController(
   let pointerDirty = false;
   let pointerOverUi = false;
   let isDragging = false;
+  let touchCandidate = false;
+  let touchDownX = 0;
+  let touchDownY = 0;
   let dragMovedDistance = 0;
   let lastPointerX = 0;
   let lastPointerY = 0;
@@ -82,6 +85,10 @@ export function createInteractionController(
   }
 
   const handlePointerMove = (event: PointerEvent): void => {
+    // Never hijack vertical touch scrolling or run hover raycasts on coarse touch pointers.
+    if (event.pointerType === 'touch') {
+      return;
+    }
     updateNdc(event.clientX, event.clientY);
 
     if (isDragging) {
@@ -101,8 +108,17 @@ export function createInteractionController(
 
   const handlePointerDown = (event: PointerEvent): void => {
     if (event.button !== 0 || isUiInteractiveTarget(event.target)) {
+      touchCandidate = false;
       return;
     }
+
+    if (event.pointerType === 'touch') {
+      touchCandidate = true;
+      touchDownX = event.clientX;
+      touchDownY = event.clientY;
+      return;
+    }
+
     updateNdc(event.clientX, event.clientY);
     raycaster.setFromCamera(pointerNdc, camera);
 
@@ -118,6 +134,43 @@ export function createInteractionController(
   };
 
   const handlePointerUp = (event: PointerEvent): void => {
+    if (event.pointerType === 'touch') {
+      const wasShortTap =
+        touchCandidate &&
+        Math.hypot(event.clientX - touchDownX, event.clientY - touchDownY) < 9;
+      touchCandidate = false;
+
+      if (!wasShortTap || isUiInteractiveTarget(event.target)) {
+        return;
+      }
+
+      updateNdc(event.clientX, event.clientY);
+      raycaster.setFromCamera(pointerNdc, camera);
+
+      if (moduleHitboxes.length > 0) {
+        const moduleHits = raycaster.intersectObjects(moduleHitboxes, false);
+        if (moduleHits.length > 0) {
+          const moduleId = moduleHits[0].object.userData.moduleId as ServiceModuleId | undefined;
+          if (moduleId) {
+            callbacks.onSelectModule(moduleId);
+            pointerNdc.set(0, 0);
+            return;
+          }
+        }
+      }
+
+      if (emblemHitbox && emblemHitbox.visible) {
+        const emblemHits = raycaster.intersectObject(emblemHitbox, false);
+        if (emblemHits.length > 0) {
+          callbacks.onEmblemClick();
+        }
+      }
+
+      // Reset NDC so mobile lighting/camera parallax never sticks offset after a tap.
+      pointerNdc.set(0, 0);
+      return;
+    }
+
     const wasTap = dragMovedDistance < 9;
     const wasDraggingEmblem = isDragging;
     isDragging = false;

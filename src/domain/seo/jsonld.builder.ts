@@ -1,7 +1,6 @@
 import { getCanonicalUrl, SITE_CONFIG } from '../config/site.config';
 import {
   COMPANY_PROFILE,
-  FAQ_ITEMS,
   getPrimaryBusinessLine,
 } from '../data/company.data';
 import { getTranslation } from '../data/translations.data';
@@ -72,6 +71,14 @@ export function buildLocaleJsonLd(locale: LocaleCode): JsonLdGraphDocument {
         areaServed: [
           {
             '@type': 'AdministrativeArea',
+            name: 'TP. Hồ Chí Minh, Việt Nam',
+          },
+          {
+            '@type': 'AdministrativeArea',
+            name: 'Bình Dương, Việt Nam',
+          },
+          {
+            '@type': 'AdministrativeArea',
             name: 'Đồng Nai, Việt Nam',
           },
           {
@@ -124,10 +131,20 @@ export function buildLocaleJsonLd(locale: LocaleCode): JsonLdGraphDocument {
         provider: {
           '@id': orgId,
         },
-        areaServed: {
-          '@type': 'AdministrativeArea',
-          name: 'Đồng Nai, Việt Nam',
-        },
+        areaServed: [
+          {
+            '@type': 'AdministrativeArea',
+            name: 'TP. Hồ Chí Minh, Việt Nam',
+          },
+          {
+            '@type': 'AdministrativeArea',
+            name: 'Bình Dương, Việt Nam',
+          },
+          {
+            '@type': 'AdministrativeArea',
+            name: 'Đồng Nai, Việt Nam',
+          },
+        ],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: primaryService.officialName[locale],
@@ -140,19 +157,6 @@ export function buildLocaleJsonLd(locale: LocaleCode): JsonLdGraphDocument {
             },
           })),
         },
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${canonicalUrl}#faq`,
-        inLanguage: SITE_CONFIG.localeHtmlLang[locale],
-        mainEntity: FAQ_ITEMS.map((item) => ({
-          '@type': 'Question',
-          name: item.question[locale],
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer[locale],
-          },
-        })),
       },
       {
         '@type': 'BreadcrumbList',

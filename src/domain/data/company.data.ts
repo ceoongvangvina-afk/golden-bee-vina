@@ -63,9 +63,9 @@ export const COMPANY_PROFILE: CompanyProfile = {
         zh: '职业介绍与就业服务机构业务',
       },
       description: {
-        vi: 'Dịch vụ cốt lõi hiện hành của Golden Bee Vina: kết nối trực tiếp, minh bạch và đúng tiêu chí giữa doanh nghiệp tuyển dụng và người lao động tại khu vực Đồng Nai và các vùng công nghiệp lân cận.',
-        en: 'Golden Bee Vina’s active flagship service: direct, transparent, criteria-driven employment placement connecting recruiting enterprises and qualified candidates across Dong Nai and surrounding industrial zones.',
-        zh: '金蜂维纳当前核心主营业务：立足越南同奈省及周边工业园区，为用工企业与求职者提供直接、透明、精准匹配的职业介绍与人才对接服务。',
+        vi: 'Dịch vụ cốt lõi hiện hành của Golden Bee Vina: kết nối trực tiếp, minh bạch và đúng tiêu chí giữa doanh nghiệp tuyển dụng và người lao động tại các khu công nghiệp Hồ Chí Minh, Bình Dương, Đồng Nai.',
+        en: 'Golden Bee Vina’s active flagship service: direct, transparent, criteria-driven employment placement connecting recruiting enterprises and qualified candidates across industrial zones in Ho Chi Minh City, Binh Duong, and Dong Nai.',
+        zh: '金蜂维纳当前核心主营业务：面向越南胡志明市、平阳省及同奈省各大工业区，为用工企业与求职者提供直接、透明、精准匹配的职业介绍与人才对接服务。',
       },
       modules: [
         {
@@ -88,24 +88,24 @@ export const COMPANY_PROFILE: CompanyProfile = {
             zh: '精准对接普工、产线操作员及设备技术员，满足制造工厂在班次安排、操作技能与安全生产纪律方面的用工需求。',
           },
           targetAudience: {
-            vi: 'Nhà máy sản xuất, xưởng lắp ráp, kho vận và doanh nghiệp FDI tại khu vực Long Đức — Đồng Nai',
-            en: 'Manufacturing plants, assembly workshops, warehouses, and FDI enterprises in Long Duc — Dong Nai',
-            zh: '位于隆德及同奈省周边工业区的制造工厂、装配车间、仓储物流与外资（FDI）企业',
+            vi: 'Nhà máy sản xuất, xưởng lắp ráp, kho vận và doanh nghiệp FDI tại các khu công nghiệp Hồ Chí Minh, Bình Dương, Đồng Nai',
+            en: 'Manufacturing plants, assembly workshops, warehouses, and FDI enterprises across industrial zones in Ho Chi Minh City, Binh Duong, and Dong Nai',
+            zh: '位于胡志明市、平阳省及同奈省工业区的制造工厂、装配车间、仓储物流与外资（FDI）企业',
           },
           deliverables: {
             vi: [
               'Tiếp nhận yêu cầu số lượng, ca kíp và tiêu chuẩn sức khỏe / tay nghề của nhà máy',
-              'Sàng lọc hồ sơ ứng viên phù hợp khu vực làm việc tại Đồng Nai',
+              'Sàng lọc hồ sơ ứng viên phù hợp khu công nghiệp tại Hồ Chí Minh, Bình Dương, Đồng Nai',
               'Điều phối ứng viên tham gia phỏng vấn trực tiếp nhanh gọn, minh bạch',
             ],
             en: [
               'Capture exact headcount, shift structure, and skill requirements from hiring plants',
-              'Pre-screen candidate profiles aligned with Dong Nai workplace locations',
+              'Pre-screen candidate profiles aligned with industrial zones across HCMC, Binh Duong, and Dong Nai',
               'Coordinate direct, transparent on-site or online interview schedules',
             ],
             zh: [
               '对接工厂用工人数、排班制度及技能/健康标准要求',
-              '筛选符合同奈省工作地点的适配候选人简历',
+              '筛选匹配胡志明市、平阳省、同奈省各工业区工作地点的候选人简历',
               '高效协调并安排透明、直接的现场或线上面试',
             ],
           },
@@ -172,9 +172,9 @@ export const COMPANY_PROFILE: CompanyProfile = {
             zh: '为求职者提供清晰的岗位职责、工作地点与入职要求说明，协助匹配发挥所长且稳定发展的就业机会。',
           },
           targetAudience: {
-            vi: 'Người lao động phổ thông, kỹ thuật viên, sinh viên mới ra trường và nhân sự tìm việc tại Đồng Nai',
-            en: 'General workers, skilled technicians, recent graduates, and professionals seeking jobs in Dong Nai',
-            zh: '在同奈省寻找稳定工作的普工、技术工人、应届毕业生及职场人士',
+            vi: 'Người lao động phổ thông, kỹ thuật viên, sinh viên mới ra trường và nhân sự tìm việc tại các KCN Hồ Chí Minh, Bình Dương, Đồng Nai',
+            en: 'General workers, skilled technicians, recent graduates, and professionals seeking jobs across HCMC, Binh Duong, and Dong Nai industrial zones',
+            zh: '在胡志明市、平阳省及同奈省工业区寻找稳定工作的普工、技术工人、应届毕业生及职场人士',
           },
           deliverables: {
             vi: [
@@ -263,19 +263,19 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
     stepNumber: '01',
     gearIndex: 0,
     title: {
-      vi: 'Tiếp nhận nhu cầu',
-      en: 'Requirement intake',
-      zh: '明确需求',
+      vi: 'Trao đổi nhu cầu',
+      en: 'Share your needs',
+      zh: '沟通需求',
     },
     subtitle: {
-      vi: 'Doanh nghiệp & ứng viên',
-      en: 'Employers & candidates',
-      zh: '企业与求职者',
+      vi: 'Nhanh gọn, rõ ràng',
+      en: 'Simple and clear',
+      zh: '清晰直白',
     },
     description: {
-      vi: 'Nắm rõ tiêu chí vị trí, ca làm việc từ doanh nghiệp và tay nghề thực tế của ứng viên.',
-      en: 'Capture exact role criteria, shift terms, and each candidate’s hands-on strengths.',
-      zh: '精准掌握企业岗位要求、班次制度及求职者实操技能。',
+      vi: 'Doanh nghiệp cho biết vị trí cần tuyển, mức lương và ca làm; người tìm việc chia sẻ kinh nghiệm và công việc mong muốn.',
+      en: 'Employers share open roles, pay, and shifts; job seekers tell us their experience and preferred jobs.',
+      zh: '企业说明招聘岗位、薪资与班次；求职者告知个人经验与意向岗位。',
     },
   },
   {
@@ -283,19 +283,19 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
     stepNumber: '02',
     gearIndex: 1,
     title: {
-      vi: 'Sàng lọc & đối chiếu',
-      en: 'Screening & matching',
-      zh: '筛选匹配',
+      vi: 'Lọc hồ sơ phù hợp',
+      en: 'Shortlist the right fit',
+      zh: '精准初筛',
     },
     subtitle: {
-      vi: 'Golden Bee Vina',
-      en: 'Golden Bee Vina',
-      zh: '金蜂维纳',
+      vi: 'Đúng người, gần nơi làm',
+      en: 'Right skills, right location',
+      zh: '人岗相符、就近匹配',
     },
     description: {
-      vi: 'Chọn lọc hồ sơ đúng năng lực và thuận tiện khu vực làm việc tại Đồng Nai.',
-      en: 'Match qualified profiles aligned with skills and Dong Nai workplace commutes.',
-      zh: '比对岗位经验与同奈省通勤条件，快速锁定适配人选。',
+      vi: 'Golden Bee chọn sẵn ứng viên đúng tay nghề và thuận tiện đi lại tại các KCN Hồ Chí Minh, Bình Dương, Đồng Nai để hai bên không tốn thời gian chờ đợi.',
+      en: 'Golden Bee pre-screens candidates with the right skills and convenient commutes across HCMC, Binh Duong, and Dong Nai industrial zones so neither side wastes time.',
+      zh: '金蜂维纳提前筛选技能对口、通勤便利于胡志明市、平阳省及同奈省工业区的候选人，节省双方时间。',
     },
   },
   {
@@ -303,19 +303,19 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
     stepNumber: '03',
     gearIndex: 2,
     title: {
-      vi: 'Phỏng vấn & nhận việc',
-      en: 'Interviews & onboarding',
-      zh: '面试入职',
+      vi: 'Phỏng vấn & đi làm',
+      en: 'Interview & start work',
+      zh: '直面入职',
     },
     subtitle: {
-      vi: 'Kết nối trực tiếp',
-      en: 'Direct execution',
-      zh: '直连落地',
+      vi: 'Minh bạch đến ngày nhận việc',
+      en: 'Clear through day one',
+      zh: '透明跟进到岗',
     },
     description: {
-      vi: 'Điều phối lịch phỏng vấn trực tiếp và đồng hành trong bước đầu tiếp nhận nhân sự.',
-      en: 'Coordinate direct interviews cleanly and follow through during onboarding.',
-      zh: '高效安排直面，并跟进候选人初期入职衔接。',
+      vi: 'Sắp xếp gặp mặt trực tiếp, trao đổi rõ ràng chế độ làm việc và đồng hành cùng ứng viên đến khi ổn định công việc mới.',
+      en: 'We schedule direct interviews, keep employment terms transparent, and stay in touch until onboarding goes smoothly.',
+      zh: '安排直接面试，确保待遇清晰透明，并持续跟进直至顺利稳定上岗。',
     },
   },
 ];
@@ -329,9 +329,9 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       zh: '金蜂维纳目前提供什么核心服务？',
     },
     answer: {
-      vi: 'Golden Bee tập trung vào hoạt động giới thiệu việc làm, kết nối nhân sự sản xuất, kỹ thuật, văn phòng và quản lý cho doanh nghiệp cùng người lao động tại Đồng Nai.',
-      en: 'Golden Bee focuses on employment placement services, connecting factory, technical, office, and management talent with enterprises across Dong Nai.',
-      zh: '金蜂维纳专注职业介绍服务，为同奈省企业及求职者对接生产、技术、办公及管理类人才。',
+      vi: 'Golden Bee tập trung vào hoạt động giới thiệu việc làm, kết nối nhân sự sản xuất, kỹ thuật, văn phòng và quản lý cho doanh nghiệp cùng người lao động tại các khu công nghiệp Hồ Chí Minh, Bình Dương, Đồng Nai.',
+      en: 'Golden Bee focuses on employment placement services, connecting factory, technical, office, and management talent with enterprises across industrial zones in Ho Chi Minh City, Binh Duong, and Dong Nai.',
+      zh: '金蜂维纳专注职业介绍服务，为胡志明市、平阳省及同奈省工业区企业与求职者对接生产、技术、办公及管理类人才。',
     },
   },
   {
@@ -355,9 +355,9 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       zh: '是否支持越南语、英语及中文企业沟通对接？',
     },
     answer: {
-      vi: 'Có. Kênh thông tin và trao đổi của Golden Bee hỗ trợ cả 3 ngôn ngữ Việt, Anh và Trung cho doanh nghiệp nội địa lẫn nhà máy FDI tại Đồng Nai.',
-      en: 'Yes. Golden Bee supports Vietnamese, English, and Simplified Chinese to serve both local businesses and FDI plants in Dong Nai.',
-      zh: '支持。金蜂维纳提供越南语、英语及简体中文服务，方便本地及外资工厂顺畅沟通。',
+      vi: 'Có. Kênh thông tin và trao đổi của Golden Bee hỗ trợ cả 3 ngôn ngữ Việt, Anh và Trung cho doanh nghiệp nội địa lẫn nhà máy FDI tại Hồ Chí Minh, Bình Dương, Đồng Nai.',
+      en: 'Yes. Golden Bee supports Vietnamese, English, and Simplified Chinese to serve both local businesses and FDI plants across Ho Chi Minh City, Binh Duong, and Dong Nai.',
+      zh: '支持。金蜂维纳提供越南语、英语及简体中文服务，方便胡志明市、平阳省及同奈省的本地与外资工厂顺畅沟通。',
     },
   },
   {
