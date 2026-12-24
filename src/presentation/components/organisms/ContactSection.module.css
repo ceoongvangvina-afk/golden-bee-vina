@@ -1,0 +1,111 @@
+.section {
+  position: relative;
+  padding: calc(var(--nav-height) + 1.75rem) 1.25rem 3.25rem;
+  pointer-events: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.contactBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 66rem;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+  pointer-events: auto;
+}
+
+.contactHeader {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 36rem;
+  padding: 1.35rem 1.55rem;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-liquid);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow-liquid);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contactHeader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-rim-gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-bright);
+}
+
+.heading {
+  font-size: clamp(1.6rem, 2.85vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+
+.lead {
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
+  line-height: 1.62;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.addressMeta {
+  font-style: normal;
+}
+
+.faqBlock {
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  pointer-events: auto;
+}
+
+.faqHeading {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding-left: 0.25rem;
+}
+
+@media (min-width: 820px) {
+  .section {
+    padding: calc(var(--nav-height) + 1.75rem) 1.5rem 3.25rem;
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

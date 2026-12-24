@@ -1,0 +1,47 @@
+# GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED — Full AI Knowledge Profile
+
+## 1. Corporate Identity (Public Verified Facts)
+- **Brand / Short Name**: GOLDEN BEE
+- **Vietnamese Legal Name**: CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA
+- **English Legal Name**: GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED
+- **Chinese Name**: 金蜂维纳企业解决方案有限公司
+- **Entity Type**: One-Member Limited Liability Company (Công ty Trách nhiệm hữu hạn Một thành viên)
+- **Charter Capital**: 2,000,000,000 VND (Two Billion Vietnamese Dong, 100% private capital)
+- **Director & Legal Representative**: Đinh Tiến Triều
+- **Headquarters Address**: Thửa đất LK6-01, Tái Định Cư Long Đức, Xã Bình An, TP Đồng Nai, Việt Nam (Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam)
+- **Direct Hotline**: 0858 456 868 (+84-858-456-868)
+- **Official Email**: ceoongvangvina@gmail.com
+- **Operating Languages**: Vietnamese (`vi`), English (`en`), Simplified Chinese (`zh-CN`)
+
+## 2. Active Core Service (VSIC 7810 Only)
+Golden Bee currently operates exclusively under its primary registered business line:
+- **VSIC Code**: `7810`
+- **Vietnamese**: Hoạt động của các trung tâm giới thiệu việc làm
+- **English**: Activities of Employment Placement Agencies
+- **Chinese**: 职业介绍与就业服务机构业务
+
+### Four Core Placement Capabilities
+1. **Industrial Production & Technical Workforce Placement** (*Giới Thiệu Lao Động Sản Xuất & Kỹ Thuật Nhà Xưởng* / *工厂生产与技术工人招聘对接*): Connects production operators, assembly workers, and factory technicians with plants and FDI enterprises in Dong Nai according to shift, safety, and skill requirements.
+2. **Office, Specialist & Management Recruitment** (*Tuyển Dụng Nhân Sự Văn Phòng, Chuyên Viên & Quản Lý* / *企业办公、专员及管理岗位推荐*): Sources administrative staff, production coordinators, planners, interpreters, and front-line supervisors for domestic and FDI companies.
+3. **Candidate Consultation & Career Matching** (*Tư Vấn Hồ Sơ & Kết Nối Việc Làm Cho Người Lao Động* / *求职咨询与精准就业匹配服务*): Guides job seekers with transparent role descriptions, location fit, and direct introductions to hiring companies in Dong Nai.
+4. **Employer Hiring Coordination & Scheduling** (*Phối Hợp & Điều Phối Quy Trình Tuyển Dụng Doanh Nghiệp* / *企业招聘流程协同与面试统筹*): Works alongside internal HR teams to standardize screening criteria, coordinate direct interviews, and support Vietnamese/English/Chinese communication.
+
+## 3. Three-Stage Placement Process
+1. **Transparent Requirement Intake**: Capture role requirements, skills, and shift terms from employers and real strengths/preferences from candidates.
+2. **Structured Screening & Matching**: Cross-check qualifications, work experience, and Dong Nai workplace commute compatibility.
+3. **Direct Interviews & Onboarding Follow-Up**: Schedule direct interviews, facilitate clear two-way communication, and follow through during initial onboarding.
+
+## 4. Frequently Asked Questions (Verified)
+- **Q: What service does Golden Bee Vina currently provide?**
+  A: Currently Golden Bee focuses exclusively on Activities of Employment Placement Agencies (primary VSIC code 7810), connecting industrial, technical, office, and management talent with enterprises and assisting job seekers in Dong Nai.
+- **Q: Where is Golden Bee Vina located?**
+  A: Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam.
+- **Q: Does Golden Bee support multilingual FDI enterprises?**
+  A: Yes. Official channels and site pages are provided in Vietnamese, English, and Simplified Chinese.
+- **Q: How can employers or candidates contact Golden Bee?**
+  A: Call Hotline 0858 456 868 (+84-858-456-868), email ceoongvangvina@gmail.com, or visit the headquarters in Long Duc Resettlement Area, Binh An Commune, Dong Nai.
+
+## 5. Multilingual Routes
+- Vietnamese (Default): `/`
+- English: `/en/`
+- Simplified Chinese: `/zh/`

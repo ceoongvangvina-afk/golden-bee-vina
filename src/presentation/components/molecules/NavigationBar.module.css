@@ -1,0 +1,142 @@
+.header {
+  position: fixed;
+  top: 0.85rem;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.55rem 0.9rem 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-liquid-pill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow-liquid);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  pointer-events: auto;
+}
+
+.inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-rim-gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.brandMark {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: #f5f7fb;
+  border: 1.5px solid var(--color-brand-gold);
+  box-shadow: 0 0 16px -4px rgba(245, 199, 93, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+}
+
+.brandImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-primary);
+}
+
+.wordmarkGold {
+  color: var(--color-brand-gold);
+}
+
+.navLinks {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.navLink {
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition:
+    color var(--duration-fast) var(--ease-luxury),
+    background-color var(--duration-fast) var(--ease-luxury);
+}
+
+.navLink:hover {
+  color: var(--color-gold-bright);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hotlineBtn {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #fbe08c 0%, var(--color-brand-gold) 75%);
+  color: var(--color-text-on-gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.72),
+    0 8px 20px -6px rgba(222, 166, 53, 0.52);
+  transition: transform var(--duration-fast) var(--ease-luxury);
+}
+
+.hotlineBtn:hover {
+  transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+  .hotlineBtn {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 980px) {
+  .navLinks {
+    display: flex;
+  }
+}

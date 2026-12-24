@@ -1,0 +1,11 @@
+# Static host security headers (Cloudflare Pages / Netlify compatible)
+# TODO(security): Next.js static export emits inline hydration bootstrap scripts (__next_f).
+# Configure edge-injected script nonces or build-time SHA-256 script hashes at your CDN/WAF
+# so `script-src 'self'` operates without inline script allowances in production.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'none'

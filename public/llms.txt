@@ -1,0 +1,30 @@
+# GOLDEN BEE — CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA
+
+> Official AI-readable profile of GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED (金蜂维纳企业解决方案有限公司), an employment placement center (VSIC 7810) headquartered in Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam.
+
+## Verified Identity
+- **Short Name**: GOLDEN BEE
+- **Vietnamese Legal Name**: CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA
+- **English Legal Name**: GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED
+- **Chinese Name**: 金蜂维纳企业解决方案有限公司
+- **Legal Form**: One-Member Limited Liability Company (Công ty TNHH Một thành viên)
+- **Legal Representative**: Mr. Đinh Tiến Triều (Director / Giám đốc)
+- **Charter Capital**: VND 2,000,000,000 (100% Private Vietnamese Capital)
+- **Headquarters**: Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam
+- **Hotline**: 0858 456 868 (+84-858-456-868)
+- **Email**: ceoongvangvina@gmail.com
+- **Languages Supported**: Vietnamese (default), English, Simplified Chinese
+
+## Active Service Scope (Current)
+- **Primary Business Line — VSIC 7810**: Activities of Employment Placement Agencies (*Hoạt động của các trung tâm giới thiệu việc làm* / *职业介绍与就业服务机构业务*).
+  - Industrial Production & Technical Workforce Placement
+  - Office, Specialist & Management Recruitment
+  - Candidate Consultation & Career Matching
+  - Employer Hiring Coordination & Interview Scheduling
+- *Note*: Golden Bee currently operates exclusively in VSIC 7810 employment placement services. Other registered business lines will be announced upon official launch.
+
+## Canonical Pages
+- [Vietnamese Official Landing Page (Default)](/): Trang giới thiệu chính thức Tiếng Việt
+- [English Official Landing Page](/en/): Official English Corporate Overview
+- [Simplified Chinese Official Landing Page](/zh/): 简体中文官方企业介绍
+- [Full Structured AI Knowledge Document](/llms-full.txt): Detailed trilingual FAQ, process, and service breakdown

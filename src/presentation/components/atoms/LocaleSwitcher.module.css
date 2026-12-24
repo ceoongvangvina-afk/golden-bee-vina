@@ -1,0 +1,41 @@
+.switcher {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0.5px rgba(0, 0, 0, 0.32);
+}
+
+.item {
+  padding: 0.3rem 0.68rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.77rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  transition:
+    color var(--duration-fast) var(--ease-luxury),
+    background var(--duration-fast) var(--ease-luxury),
+    box-shadow var(--duration-fast) var(--ease-luxury);
+}
+
+.item:hover {
+  color: var(--color-text-primary);
+}
+
+.active {
+  background: linear-gradient(135deg, var(--color-gold-bright), var(--color-brand-gold));
+  color: var(--color-text-on-gold);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.65),
+    0 4px 14px -4px rgba(222, 166, 53, 0.6);
+}
+
+.active:hover {
+  color: var(--color-text-on-gold);
+}

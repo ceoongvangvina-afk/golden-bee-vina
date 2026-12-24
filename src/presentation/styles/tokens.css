@@ -1,0 +1,113 @@
+:root {
+  /* Core Dark Industrial Luxury Palette derived from golden-bee-logo.svg */
+  --color-bg-abyss: #070e1a;
+  --color-bg-navy: #0d192b;
+  --color-brand-navy: #13233e;
+  --color-brand-gold: #dea635;
+  --color-gold-bright: #f5c75d;
+  --color-gold-deep: #a9741a;
+
+  /* Crisp high-contrast ink over crystal-clear Liquid Glass */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #dce5f2;
+  --color-text-muted: #adc0d9;
+  --color-text-on-gold: #091222;
+
+  /* v5 Crystal-Clear Fluid Liquid Glass Optical System */
+  --glass-blur: blur(11px) saturate(215%) brightness(1.07) contrast(106%);
+  --glass-blur-heavy: blur(15px) saturate(225%) brightness(1.06) contrast(107%);
+
+  --glass-bg-liquid: linear-gradient(
+    142deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(210, 235, 255, 0.04) 24%,
+    rgba(16, 34, 64, 0.08) 58%,
+    rgba(6, 13, 27, 0.16) 100%
+  );
+  --glass-bg-liquid-strong: linear-gradient(
+    142deg,
+    rgba(255, 255, 255, 0.17) 0%,
+    rgba(206, 232, 255, 0.06) 22%,
+    rgba(12, 26, 50, 0.2) 56%,
+    rgba(6, 13, 26, 0.32) 100%
+  );
+  --glass-bg-liquid-pill: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(205, 232, 255, 0.04) 36%,
+    rgba(10, 22, 44, 0.14) 100%
+  );
+  --glass-bg-liquid-active: linear-gradient(
+    142deg,
+    rgba(255, 238, 184, 0.22) 0%,
+    rgba(245, 199, 93, 0.08) 38%,
+    rgba(14, 28, 54, 0.2) 100%
+  );
+
+  /* Chromatic curved-lens perimeter rims (ice-white top-left <-> honey-gold bottom-right) */
+  --glass-rim-gradient: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(194, 230, 255, 0.36) 18%,
+    rgba(255, 255, 255, 0.06) 46%,
+    rgba(222, 166, 53, 0.26) 76%,
+    rgba(255, 224, 134, 0.7) 100%
+  );
+  --glass-rim-active: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 234, 162, 0.74) 26%,
+    rgba(186, 226, 255, 0.32) 52%,
+    rgba(245, 199, 93, 0.9) 100%
+  );
+
+  /* Thick liquid droplet internal reflections & caustics */
+  --glass-shadow-liquid:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 1px 0 1px rgba(194, 230, 255, 0.24),
+    inset 0 22px 38px -24px rgba(255, 252, 240, 0.28),
+    inset 0 -1.5px 2px rgba(245, 199, 93, 0.36),
+    inset -1px 0 1px rgba(245, 199, 93, 0.18),
+    0 22px 44px -22px rgba(2, 6, 16, 0.68);
+
+  --glass-shadow-liquid-hover:
+    inset 0 1.5px 1.2px rgba(255, 255, 255, 0.76),
+    inset 1px 0 1.2px rgba(200, 235, 255, 0.36),
+    inset 0 26px 42px -22px rgba(255, 248, 226, 0.36),
+    inset 0 -1.5px 2px rgba(255, 220, 122, 0.54),
+    inset -1px 0 1.2px rgba(245, 199, 93, 0.32),
+    0 26px 52px -20px rgba(2, 6, 16, 0.76),
+    0 0 34px -14px rgba(245, 199, 93, 0.42);
+
+  --glass-shadow-pill:
+    inset 0 1.2px 0.8px rgba(255, 255, 255, 0.56),
+    inset 0 -1px 1px rgba(245, 199, 93, 0.32),
+    0 12px 26px -14px rgba(2, 6, 16, 0.64);
+
+  --color-border-subtle: rgba(255, 255, 255, 0.18);
+  --color-border-strong: rgba(245, 199, 93, 0.64);
+  --color-glow-gold: rgba(222, 166, 53, 0.32);
+
+  /* Editorial unified typography */
+  --font-sans: var(--font-jakarta), var(--font-noto-sc), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing & Organic Droplet Curvature */
+  --container-max: 78rem;
+  --nav-height: 4.9rem;
+  --radius-sm: 0.85rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2rem;
+  --radius-pill: 9999px;
+
+  /* Layering */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-rail: 30;
+  --z-drawer: 40;
+  --z-nav: 50;
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-base: 380ms;
+}

@@ -1,0 +1,144 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg-abyss);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--color-bg-abyss);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  text-shadow:
+    0 2px 18px rgba(4, 9, 20, 0.82),
+    0 1px 2px rgba(4, 9, 20, 0.92);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 3px;
+}
+
+@keyframes liquidCausticDrift {
+  0%,
+  100% {
+    background-position: 18% 12%, 82% 88%;
+  }
+  50% {
+    background-position: 34% 26%, 66% 74%;
+  }
+}
+
+/* Shared Living Liquid Glass optical reflection layer & readability shadow */
+[data-liquid-glass='true'] {
+  --lg-x: 24%;
+  --lg-y: 16%;
+  --lg-glow: 0;
+}
+
+[data-liquid-glass='true'] p,
+[data-liquid-glass='true'] dd,
+[data-liquid-glass='true'] li,
+[data-liquid-glass='true'] summary {
+  text-shadow:
+    0 1px 10px rgba(4, 9, 20, 0.78),
+    0 1px 2px rgba(4, 9, 20, 0.9);
+}
+
+[data-liquid-glass='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(
+      240px circle at var(--lg-x) var(--lg-y),
+      rgba(255, 253, 245, 0.24) 0%,
+      rgba(194, 232, 255, 0.09) 34%,
+      rgba(245, 199, 93, 0.08) 54%,
+      transparent 74%
+    ),
+    radial-gradient(
+      140% 90% at 14% 0%,
+      rgba(255, 255, 255, 0.14) 0%,
+      transparent 52%
+    );
+  background-size: 100% 100%, 140% 140%;
+  opacity: calc(0.46 + var(--lg-glow) * 0.54);
+  transition: opacity 280ms var(--ease-luxury);
+  animation: liquidCausticDrift 14s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-liquid-glass='true'] > * {
+  position: relative;
+  z-index: 1;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-gold);
+  color: var(--color-text-on-gold);
+  font-weight: 600;
+  transition: top var(--duration-fast) var(--ease-luxury);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

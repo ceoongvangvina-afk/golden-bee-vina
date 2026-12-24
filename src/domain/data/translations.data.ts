@@ -1,0 +1,296 @@
+import type { LocaleCode, TranslationDictionary } from '../types/i18n.types';
+
+export const TRANSLATIONS: Readonly<Record<LocaleCode, TranslationDictionary>> = {
+  vi: {
+    seo: {
+      title: 'GOLDEN BEE — Công Ty TNHH Giải Pháp Doanh Nghiệp Ong Vàng Vina | Giới Thiệu Việc Làm Đồng Nai',
+      description:
+        'CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA (GOLDEN BEE) — Trung tâm giới thiệu việc làm (VSIC 7810) tại Long Đức, Bình An, Đồng Nai. Kết nối nhân sự sản xuất, kỹ thuật, văn phòng & quản lý. Hotline: 0858 456 868.',
+      keywords: [
+        'Golden Bee Vina',
+        'Công ty TNHH Giải Pháp Doanh Nghiệp Ong Vàng Vina',
+        'giới thiệu việc làm Đồng Nai',
+        'tuyển dụng nhân sự Long Đức Bình An',
+        'tuyển dụng lao động nhà máy Đồng Nai',
+        'VSIC 7810',
+      ],
+      ogTitle: 'GOLDEN BEE — Trung Tâm Giới Thiệu Việc Làm Đồng Nai',
+      ogDescription:
+        'Công ty TNHH Giải Pháp Doanh Nghiệp Ong Vàng Vina — kết nối nhân lực chuẩn xác cho doanh nghiệp và người lao động tại Đồng Nai.',
+      ogImageAlt: 'Nhận diện thương hiệu Golden Bee Vina — Trung tâm giới thiệu việc làm Đồng Nai',
+    },
+    nav: {
+      about: 'Giới thiệu',
+      services: 'Dịch vụ',
+      process: 'Quy trình',
+      contact: 'Liên hệ',
+      callNow: '0858 456 868',
+      skipToContent: 'Chuyển tới nội dung chính',
+      languageLabel: 'Chọn ngôn ngữ',
+    },
+    chapters: {
+      hero: 'Tổng quan',
+      about: 'Giới thiệu',
+      services: 'Dịch vụ',
+      process: 'Quy trình',
+      contact: 'Liên hệ',
+    },
+    hero: {
+      brandTag: 'Ong Vàng Vina · Đồng Nai',
+      headlineLine1: 'Kết nối đúng nhân lực,',
+      headlineLine2: 'vững nhịp vận hành.',
+      subheadline:
+        'Trung tâm giới thiệu việc làm đồng hành cùng doanh nghiệp và người lao động tại khu vực Long Đức, Bình An, Đồng Nai.',
+      primaryCta: 'Khám phá dịch vụ',
+      secondaryCta: 'Liên hệ ngay',
+      scrollPrompt: 'Cuộn để khám phá',
+    },
+    about: {
+      eyebrow: 'Giới thiệu',
+      title: 'Gắn kết nhân lực cùng nhịp sản xuất công nghiệp',
+      lead: 'Công ty TNHH Giải Pháp Doanh Nghiệp Ong Vàng Vina đặt trụ sở tại Đồng Nai, tập trung cung cấp dịch vụ giới thiệu việc làm minh bạch và sát nhu cầu thực tế của doanh nghiệp.',
+      toggleExploded: 'Tách lớp 3D',
+      toggleAssembled: 'Hợp nhất 3D',
+      layerBee: 'Ong vàng · Nhân lực',
+      layerGear: 'Bánh răng · Quy trình',
+      layerFactory: 'Nhà máy · Đồng Nai',
+      labelLegalName: 'Tên pháp lý',
+      labelCharterCapital: 'Vốn điều lệ',
+      labelRepresentative: 'Giám đốc',
+      labelHeadquarters: 'Trụ sở chính',
+    },
+    services: {
+      eyebrow: 'Dịch vụ trọng tâm',
+      title: 'Hoạt động giới thiệu việc làm',
+      lead: 'Chạm vào từng khối 3D hoặc thanh chọn bên dưới để xem chi tiết bốn mảng kết nối nhân sự.',
+      targetAudienceLabel: 'Đối tượng phục vụ',
+      deliverablesLabel: 'Hạng mục triển khai',
+      contactForModuleCta: 'Gọi tư vấn trực tiếp',
+      resetCameraLabel: 'Toàn cảnh',
+      drawerCloseLabel: 'Đóng chi tiết',
+    },
+    process: {
+      eyebrow: 'Quy trình phối hợp',
+      title: 'Ba nhịp kết nối rõ ràng và đồng bộ',
+      lead: 'Từ yêu cầu tuyển dụng đến ngày nhận việc, mọi bước đều được truyền đạt trực tiếp và minh bạch.',
+    },
+    faq: {
+      title: 'Câu hỏi thường gặp',
+    },
+    contact: {
+      eyebrow: 'Liên hệ trực tiếp',
+      title: 'Đồng hành tuyển dụng tại Đồng Nai',
+      lead: 'Kết nối ngay với đội ngũ Golden Bee qua hotline, email hoặc văn phòng tại Khu Tái Định Cư Long Đức.',
+      hotlineTitle: 'Hotline',
+      hotlineAction: 'Gọi ngay',
+      emailTitle: 'Email',
+      emailAction: 'Gửi email',
+      addressTitle: 'Trụ sở',
+      addressAction: 'Google Maps',
+      copyLabel: 'Sao chép',
+      copiedLabel: 'Đã chép',
+    },
+    footer: {
+      legalLine: 'CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA',
+    },
+    fallback: {
+      webglNotice: 'Chế độ hiển thị tiêu chuẩn đang bật.',
+    },
+  },
+
+  en: {
+    seo: {
+      title: 'GOLDEN BEE — Golden Bee Vina Business Solutions | Employment Placement Center in Dong Nai',
+      description:
+        'GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED (GOLDEN BEE) — Employment placement center (VSIC 7810) in Long Duc, Binh An, Dong Nai, Vietnam. Connecting factory, technical, office, and management talent. Hotline: +84 858 456 868.',
+      keywords: [
+        'Golden Bee Vina Business Solutions',
+        'employment agency Dong Nai Vietnam',
+        'Long Duc recruitment center',
+        'factory workforce placement Dong Nai',
+        'VSIC 7810',
+      ],
+      ogTitle: 'GOLDEN BEE — Employment Placement Center in Dong Nai',
+      ogDescription:
+        'Golden Bee Vina Business Solutions — disciplined employment placement connecting enterprises and talent in Dong Nai, Vietnam.',
+      ogImageAlt: 'Golden Bee Vina Brand Identity — Employment Placement Center in Dong Nai',
+    },
+    nav: {
+      about: 'About',
+      services: 'Services',
+      process: 'Process',
+      contact: 'Contact',
+      callNow: '0858 456 868',
+      skipToContent: 'Skip to main content',
+      languageLabel: 'Select language',
+    },
+    chapters: {
+      hero: 'Overview',
+      about: 'About',
+      services: 'Services',
+      process: 'Process',
+      contact: 'Contact',
+    },
+    hero: {
+      brandTag: 'Golden Bee Vina · Dong Nai',
+      headlineLine1: 'Right talent matched,',
+      headlineLine2: 'every engine moving.',
+      subheadline:
+        'An employment placement center connecting hiring enterprises and skilled talent across Long Duc, Binh An, Dong Nai.',
+      primaryCta: 'Explore services',
+      secondaryCta: 'Direct contact',
+      scrollPrompt: 'Scroll to explore',
+    },
+    about: {
+      eyebrow: 'About us',
+      title: 'Built around industrial precision and people',
+      lead: 'Headquartered in Dong Nai, Golden Bee Vina Business Solutions delivers transparent, criteria-driven employment placement tailored to real factory and corporate needs.',
+      toggleExploded: 'Explode 3D',
+      toggleAssembled: 'Assemble 3D',
+      layerBee: 'Bee · Workforce',
+      layerGear: 'Gear · Screening',
+      layerFactory: 'Factory · Dong Nai',
+      labelLegalName: 'Legal entity',
+      labelCharterCapital: 'Charter capital',
+      labelRepresentative: 'Director',
+      labelHeadquarters: 'Headquarters',
+    },
+    services: {
+      eyebrow: 'Core service',
+      title: 'Employment placement services',
+      lead: 'Click any 3D module or choose from the dock below to inspect our four placement capabilities.',
+      targetAudienceLabel: 'Who we serve',
+      deliverablesLabel: 'Core scope',
+      contactForModuleCta: 'Call directly',
+      resetCameraLabel: 'Overview',
+      drawerCloseLabel: 'Close details',
+    },
+    process: {
+      eyebrow: 'How we work',
+      title: 'Three synchronized stages to hire right',
+      lead: 'Clear communication from initial role intake through screening and direct interviews.',
+    },
+    faq: {
+      title: 'Frequently asked questions',
+    },
+    contact: {
+      eyebrow: 'Direct contact',
+      title: 'Connect with our Dong Nai office',
+      lead: 'Reach Golden Bee directly by phone, email, or visit our headquarters in Long Duc Resettlement Area.',
+      hotlineTitle: 'Hotline',
+      hotlineAction: 'Call now',
+      emailTitle: 'Email',
+      emailAction: 'Send email',
+      addressTitle: 'Office',
+      addressAction: 'Google Maps',
+      copyLabel: 'Copy',
+      copiedLabel: 'Copied',
+    },
+    footer: {
+      legalLine: 'GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED',
+    },
+    fallback: {
+      webglNotice: 'Standard visual mode active.',
+    },
+  },
+
+  zh: {
+    seo: {
+      title: 'GOLDEN BEE — 金蜂维纳企业解决方案有限公司 | 越南同奈省职业介绍服务中心',
+      description:
+        '金蜂维纳企业解决方案有限公司（GOLDEN BEE）位于越南同奈省平安社隆德安置区，专注职业介绍与就业服务（VSIC 7810），精准对接生产、技术、办公及管理人才。热线：+84 858 456 868。',
+      keywords: [
+        '金蜂维纳企业解决方案有限公司',
+        'Golden Bee Vina',
+        '越南同奈省招聘中介',
+        '同奈隆德职业介绍中心',
+        'VSIC 7810',
+      ],
+      ogTitle: 'GOLDEN BEE — 越南同奈省职业介绍服务中心',
+      ogDescription:
+        '金蜂维纳企业解决方案有限公司 — 立足同奈省，精准连接企业用工需求与适配人才。',
+      ogImageAlt: '金蜂维纳 Golden Bee 品牌标识 — 越南同奈省职业介绍服务中心',
+    },
+    nav: {
+      about: '关于我们',
+      services: '核心服务',
+      process: '合作流程',
+      contact: '联系我们',
+      callNow: '0858 456 868',
+      skipToContent: '跳至正文',
+      languageLabel: '切换语言',
+    },
+    chapters: {
+      hero: '总览',
+      about: '关于',
+      services: '服务',
+      process: '流程',
+      contact: '联系',
+    },
+    hero: {
+      brandTag: '金蜂维纳 · 越南同奈省',
+      headlineLine1: '精准对接人力，',
+      headlineLine2: '稳健驱动运营。',
+      subheadline:
+        '扎根越南同奈省隆德平安区域的职业介绍中心，高效连接用工企业与优质求职者。',
+      primaryCta: '探索核心服务',
+      secondaryCta: '立即联系',
+      scrollPrompt: '向下滚动探索',
+    },
+    about: {
+      eyebrow: '关于金蜂维纳',
+      title: '立足产业一线，专注精准人才对接',
+      lead: '金蜂维纳企业解决方案有限公司总部位于越南同奈省，聚焦透明、务实的职业介绍服务，助力本地与外资工厂稳健用工。',
+      toggleExploded: '展开 3D 分层',
+      toggleAssembled: '聚合 3D 徽标',
+      layerBee: '金蜂 · 人才',
+      layerGear: '齿轮 · 筛选',
+      layerFactory: '工厂 · 同奈',
+      labelLegalName: '注册名称',
+      labelCharterCapital: '注册资本',
+      labelRepresentative: '总经理',
+      labelHeadquarters: '公司总部',
+    },
+    services: {
+      eyebrow: '核心主营',
+      title: '职业介绍与人才匹配服务',
+      lead: '点击舞台中的 3D 模块或下方选项栏，深入了解四大招聘对接方向。',
+      targetAudienceLabel: '服务对象',
+      deliverablesLabel: '核心内容',
+      contactForModuleCta: '立即致电咨询',
+      resetCameraLabel: '返回全景',
+      drawerCloseLabel: '关闭详情',
+    },
+    process: {
+      eyebrow: '协作流程',
+      title: '三步精密咬合，高效完成人岗匹配',
+      lead: '从用工需求沟通到面试入职，全流程清晰透明、直连响应。',
+    },
+    faq: {
+      title: '常见问题',
+    },
+    contact: {
+      eyebrow: '直接联系',
+      title: '即刻对接同奈省总部团队',
+      lead: '欢迎直接致电热线、发送邮件，或亲临同奈省隆德安置区办公室面谈。',
+      hotlineTitle: '联系电话',
+      hotlineAction: '立即拨打',
+      emailTitle: '企业邮箱',
+      emailAction: '发送邮件',
+      addressTitle: '总部地址',
+      addressAction: 'Google 地图',
+      copyLabel: '复制',
+      copiedLabel: '已复制',
+    },
+    footer: {
+      legalLine: '金蜂维纳企业解决方案有限公司 · GOLDEN BEE',
+    },
+    fallback: {
+      webglNotice: '当前以标准视图显示。',
+    },
+  },
+};
+
+export function getTranslation(locale: LocaleCode): TranslationDictionary {
+  return TRANSLATIONS[locale];
+}
