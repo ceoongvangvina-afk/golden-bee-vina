@@ -1,6 +1,7 @@
 'use client';
 
 import { Mail, MapPin, Phone } from 'lucide-react';
+import { useSceneState } from '@/application/context/SceneStateContext';
 import { useClipboardCopy } from '@/application/hooks/useClipboardCopy';
 import { COMPANY_PROFILE, FAQ_ITEMS } from '@/domain/data/company.data';
 import { getTranslation } from '@/domain/data/translations.data';
@@ -16,6 +17,7 @@ interface ContactSectionProps {
 export function ContactSection({ locale }: ContactSectionProps) {
   const t = getTranslation(locale);
   const { copiedKey, copyText } = useClipboardCopy();
+  const { triggerBeaconPing } = useSceneState();
 
   return (
     <section
@@ -25,7 +27,13 @@ export function ContactSection({ locale }: ContactSectionProps) {
     >
       <div className={styles.container}>
         <div id="contact" className={styles.contactBlock} data-ui-panel="true">
-          <div className={styles.contactHeader} data-liquid-glass="true">
+          <div
+            className={styles.contactHeader}
+            data-liquid-glass="true"
+            data-liquid-tilt="true"
+            data-reveal="pending"
+            onClick={triggerBeaconPing}
+          >
             <span className={styles.eyebrow}>{t.contact.eyebrow}</span>
             <h2 id="contact-heading" className={styles.heading}>
               {t.contact.title}
@@ -33,7 +41,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
             <p className={styles.lead}>{t.contact.lead}</p>
           </div>
 
-          <address className={styles.addressMeta}>
+          <address className={styles.addressMeta} data-reveal="pending">
             <div className={styles.cardsGrid}>
               <ContactCard
                 icon={<Phone size={17} />}
@@ -44,7 +52,11 @@ export function ContactSection({ locale }: ContactSectionProps) {
                 copied={copiedKey === 'phone'}
                 copyLabel={t.contact.copyLabel}
                 copiedLabel={t.contact.copiedLabel}
-                onCopy={() => void copyText('phone', COMPANY_PROFILE.phoneDisplay)}
+                onInteract={triggerBeaconPing}
+                onCopy={() => {
+                  triggerBeaconPing();
+                  void copyText('phone', COMPANY_PROFILE.phoneDisplay);
+                }}
               />
 
               <ContactCard
@@ -56,7 +68,11 @@ export function ContactSection({ locale }: ContactSectionProps) {
                 copied={copiedKey === 'email'}
                 copyLabel={t.contact.copyLabel}
                 copiedLabel={t.contact.copiedLabel}
-                onCopy={() => void copyText('email', COMPANY_PROFILE.email)}
+                onInteract={triggerBeaconPing}
+                onCopy={() => {
+                  triggerBeaconPing();
+                  void copyText('email', COMPANY_PROFILE.email);
+                }}
               />
 
               <ContactCard
@@ -69,13 +85,17 @@ export function ContactSection({ locale }: ContactSectionProps) {
                 copied={copiedKey === 'address'}
                 copyLabel={t.contact.copyLabel}
                 copiedLabel={t.contact.copiedLabel}
-                onCopy={() => void copyText('address', COMPANY_PROFILE.address[locale])}
+                onInteract={triggerBeaconPing}
+                onCopy={() => {
+                  triggerBeaconPing();
+                  void copyText('address', COMPANY_PROFILE.address[locale]);
+                }}
               />
             </div>
           </address>
         </div>
 
-        <div id="faq" className={styles.faqBlock} data-ui-panel="true">
+        <div id="faq" className={styles.faqBlock} data-ui-panel="true" data-reveal="pending">
           <h3 className={styles.faqHeading}>{t.faq.title}</h3>
           <FaqAccordion items={FAQ_ITEMS} locale={locale} />
         </div>

@@ -55,21 +55,14 @@ button {
   outline-offset: 3px;
 }
 
-@keyframes liquidCausticDrift {
-  0%,
-  100% {
-    background-position: 18% 12%, 82% 88%;
-  }
-  50% {
-    background-position: 34% 26%, 66% 74%;
-  }
-}
-
-/* Shared Living Liquid Glass optical reflection layer & readability shadow */
+/* Shared Liquid Glass optical reflection & interactive 3D tilt (zero idle repaints) */
 [data-liquid-glass='true'] {
   --lg-x: 24%;
   --lg-y: 16%;
   --lg-glow: 0;
+  --lg-rx: 0deg;
+  --lg-ry: 0deg;
+  --lg-press: 1;
 }
 
 [data-liquid-glass='true'] p,
@@ -81,28 +74,27 @@ button {
     0 1px 2px rgba(4, 9, 20, 0.9);
 }
 
+/* GPU-composited cursor specular droplet (activates smoothly on hover, idle cost = 0) */
 [data-liquid-glass='true']::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background-image:
+  background:
     radial-gradient(
-      240px circle at var(--lg-x) var(--lg-y),
-      rgba(255, 253, 245, 0.24) 0%,
-      rgba(194, 232, 255, 0.09) 34%,
-      rgba(245, 199, 93, 0.08) 54%,
+      260px circle at var(--lg-x) var(--lg-y),
+      rgba(255, 253, 245, 0.28) 0%,
+      rgba(194, 232, 255, 0.11) 32%,
+      rgba(245, 199, 93, 0.1) 52%,
       transparent 74%
     ),
     radial-gradient(
-      140% 90% at 14% 0%,
-      rgba(255, 255, 255, 0.14) 0%,
+      140% 85% at 14% 0%,
+      rgba(255, 255, 255, 0.13) 0%,
       transparent 52%
     );
-  background-size: 100% 100%, 140% 140%;
-  opacity: calc(0.46 + var(--lg-glow) * 0.54);
-  transition: opacity 280ms var(--ease-luxury);
-  animation: liquidCausticDrift 14s ease-in-out infinite;
+  opacity: calc(0.32 + var(--lg-glow) * 0.68);
+  transition: opacity 260ms var(--ease-luxury);
   pointer-events: none;
   z-index: 0;
 }
@@ -110,6 +102,68 @@ button {
 [data-liquid-glass='true'] > * {
   position: relative;
   z-index: 1;
+}
+
+/* 3D Magnetic Tilt & Tactile Press Physics for Interactive Liquid Glass Containers */
+[data-liquid-tilt='true'] {
+  transform: perspective(1050px) rotateX(var(--lg-rx)) rotateY(var(--lg-ry)) scale(var(--lg-press));
+  transform-style: preserve-3d;
+  transition:
+    transform 240ms var(--ease-luxury),
+    box-shadow var(--duration-fast) var(--ease-luxury),
+    background var(--duration-fast) var(--ease-luxury);
+}
+
+[data-liquid-tilt='true']:hover {
+  will-change: transform;
+  box-shadow: var(--glass-shadow-liquid-hover);
+}
+
+/* Keep expanded FAQ cards flat & steady while reading */
+details[open][data-liquid-tilt='true'] {
+  transform: none;
+}
+
+/* One-shot tactile liquid shockwave ring on click */
+@keyframes liquidClickRipple {
+  0% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+.liquid-ripple-wave {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 240, 0.48) 0%,
+    rgba(245, 199, 93, 0.24) 44%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: liquidClickRipple 560ms var(--ease-luxury) forwards;
+}
+
+/* Scroll staggered GPU entrance reveal */
+[data-reveal='pending'] {
+  opacity: 0;
+  translate: 0 20px;
+}
+
+[data-reveal='visible'] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 540ms var(--ease-luxury),
+    translate 540ms var(--ease-luxury);
 }
 
 .skip-link {
@@ -132,6 +186,13 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  [data-liquid-tilt='true'],
+  [data-reveal='pending'] {
+    transform: none !important;
+    opacity: 1 !important;
+    translate: 0 0 !important;
   }
 
   *,

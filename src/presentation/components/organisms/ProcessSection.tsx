@@ -12,12 +12,18 @@ interface ProcessSectionProps {
 
 export function ProcessSection({ locale }: ProcessSectionProps) {
   const t = getTranslation(locale);
-  const { activeProcessStep, setActiveProcessStep } = useSceneState();
+  const { activeProcessStep, setActiveProcessStep, triggerGearTorqueBoost } = useSceneState();
 
   return (
     <section id="process" className={styles.section} aria-labelledby="process-heading">
       <div className={styles.container}>
-        <div className={styles.headerBlock} data-ui-panel="true" data-liquid-glass="true">
+        <div
+          className={styles.headerBlock}
+          data-ui-panel="true"
+          data-liquid-glass="true"
+          data-liquid-tilt="true"
+          data-reveal="pending"
+        >
           <span className={styles.eyebrow}>{t.process.eyebrow}</span>
           <h2 id="process-heading" className={styles.heading}>
             {t.process.title}
@@ -27,7 +33,7 @@ export function ProcessSection({ locale }: ProcessSectionProps) {
 
         <div className={styles.gearViewport} aria-hidden="true" />
 
-        <ol className={styles.stepStrip} data-ui-panel="true">
+        <ol className={styles.stepStrip} data-ui-panel="true" data-reveal="pending">
           {PROCESS_STEPS.map((step) => {
             const isActive = activeProcessStep === step.gearIndex;
             return (
@@ -36,10 +42,14 @@ export function ProcessSection({ locale }: ProcessSectionProps) {
                   type="button"
                   aria-pressed={isActive}
                   data-liquid-glass="true"
+                  data-liquid-tilt="true"
                   className={`${styles.stepBtn} ${isActive ? styles.stepActive : ''}`}
                   onMouseEnter={() => setActiveProcessStep(step.gearIndex)}
                   onFocus={() => setActiveProcessStep(step.gearIndex)}
-                  onClick={() => setActiveProcessStep(step.gearIndex)}
+                  onClick={() => {
+                    setActiveProcessStep(step.gearIndex);
+                    triggerGearTorqueBoost();
+                  }}
                 >
                   <div className={styles.stepHeader}>
                     <span className={styles.stepNumber}>{step.stepNumber}</span>

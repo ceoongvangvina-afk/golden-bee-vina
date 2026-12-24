@@ -41,6 +41,11 @@ export interface ThreeStageEngineOptions {
   readonly onReady: () => void;
 }
 
+const HIGH_MAX_DPR = 1.5;
+const ECO_MAX_DPR = 1.1;
+const SLOW_FRAME_THRESHOLD_MS = 25;
+const GOVERNOR_SAMPLE_FRAMES = 90;
+
 export class ThreeStageEngine {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene: THREE.Scene;
@@ -63,6 +68,12 @@ export class ThreeStageEngine {
   private lastTimestamp = 0;
   private elapsedSeconds = 0;
   private pulseBoost = 0;
+
+  // Silent rolling-FPS governor automatically steps down heavy bloom/DPR on constrained GPUs.
+  private autoEcoFallback = false;
+  private sampledFrames = 0;
+  private sampledMsAccum = 0;
+
   private readonly canvas: HTMLCanvasElement;
   private readonly onContextLostCallback: () => void;
 
@@ -80,7 +91,7 @@ export class ThreeStageEngine {
       alpha: false,
       powerPreference: 'high-performance',
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.applyPixelRatio();
     this.renderer.setSize(width, height, false);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.15;
@@ -91,7 +102,7 @@ export class ThreeStageEngine {
     this.scene.fog = new THREE.FogExp2('#070e1a', 0.042);
 
     this.camera = new THREE.PerspectiveCamera(42, width / Math.max(1, height), 0.1, 90);
-    this.camera.position.set(-1.35, 0.15, 7.6);
+    this.camera.position.set(-1.3, 0.12, 7.6);
 
     this.materials = createGoldenBeeMaterials();
     this.lightingRig = createLightingRig(this.renderer, this.scene);
@@ -135,6 +146,18 @@ export class ThreeStageEngine {
     this.startLoop();
   }
 
+  private getEffectiveQualityTier(): SceneQualityTier {
+    if (this.autoEcoFallback) {
+      return 'eco';
+    }
+    return this.state.qualityTier;
+  }
+
+  private applyPixelRatio(): void {
+    const maxDpr = this.getEffectiveQualityTier() === 'high' ? HIGH_MAX_DPR : ECO_MAX_DPR;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+  }
+
   private async loadEmblemAsync(onReady: () => void): Promise<void> {
     try {
       const builtEmblem = await buildGoldenBeeEmblem(SITE_CONFIG.logoSvgPath, this.materials);
@@ -152,7 +175,6 @@ export class ThreeStageEngine {
       this.syncResponsivePlacement();
       onReady();
     } catch {
-      // Even if SVG fails unexpectedly, keep the rest of the 3D stage running cleanly.
       onReady();
     }
   }
@@ -167,13 +189,20 @@ export class ThreeStageEngine {
 
   public syncState(nextState: EngineExternalState): void {
     this.state = { ...nextState };
-    const maxDpr = nextState.qualityTier === 'high' ? 2 : 1.25;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+    this.applyPixelRatio();
   }
 
   public triggerGoldenPulse(): void {
     this.pulseBoost = 1.0;
     this.honeycombField.triggerPulse();
+  }
+
+  public triggerGearTorqueBoost(): void {
+    this.gearTrain.triggerTorqueBoost();
+  }
+
+  public triggerBeaconPing(): void {
+    this.locationBeacon.triggerRadarPing();
   }
 
   private readonly handleResize = (): void => {
@@ -184,6 +213,7 @@ export class ThreeStageEngine {
     const height = Math.max(1, window.innerHeight);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
+    this.applyPixelRatio();
     this.renderer.setSize(width, height, false);
     this.postProcessing.resize(width, height);
     this.syncResponsivePlacement();
@@ -202,6 +232,23 @@ export class ThreeStageEngine {
     this.onContextLostCallback();
   };
 
+  private evaluatePerformanceGovernor(frameMs: number): void {
+    if (this.autoEcoFallback || this.state.qualityTier === 'eco') {
+      return;
+    }
+    this.sampledFrames += 1;
+    this.sampledMsAccum += frameMs;
+    if (this.sampledFrames >= GOVERNOR_SAMPLE_FRAMES) {
+      const avgMs = this.sampledMsAccum / this.sampledFrames;
+      if (avgMs > SLOW_FRAME_THRESHOLD_MS) {
+        this.autoEcoFallback = true;
+        this.applyPixelRatio();
+      }
+      this.sampledFrames = 0;
+      this.sampledMsAccum = 0;
+    }
+  }
+
   private startLoop(): void {
     this.lastTimestamp = performance.now();
     const tick = (now: number): void => {
@@ -213,12 +260,14 @@ export class ThreeStageEngine {
         return;
       }
 
-      const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTimestamp) / 1000));
+      const rawFrameMs = now - this.lastTimestamp;
       this.lastTimestamp = now;
+      const dt = Math.min(0.05, Math.max(0.001, rawFrameMs / 1000));
       this.elapsedSeconds += dt;
       this.pulseBoost = Math.max(0, this.pulseBoost - dt * 0.72);
 
-      this.interaction.update(dt);
+      this.evaluatePerformanceGovernor(rawFrameMs);
+      this.interaction.update(dt, this.state.activeChapter);
 
       const isMobile = window.innerWidth < 900;
       const focusedModulePos = this.state.selectedModuleId
@@ -236,54 +285,80 @@ export class ThreeStageEngine {
         this.state.prefersReducedMotion
       );
 
+      const camY = this.camera.position.y;
       this.lightingRig.updatePointerLight(
         this.interaction.pointerNdc.x,
         this.interaction.pointerNdc.y,
-        this.camera.position.y,
+        camY,
         dt
       );
 
+      // Camera-band zone visibility culling: only update and render zones near the viewport.
+      const showEmblemZone = camY > -9.5;
+      const showServicesZone = camY < -3 && camY > -19;
+      const showProcessZone = camY < -14 && camY > -30;
+      const showContactZone = camY < -23;
+
       if (this.emblem) {
-        this.emblem.update(
+        this.emblem.rootGroup.visible = showEmblemZone;
+        if (showEmblemZone) {
+          this.emblem.update(
+            this.elapsedSeconds,
+            dt,
+            this.state.isExplodedView,
+            this.state.highlightedEmblemLayer,
+            this.state.prefersReducedMotion,
+            this.pulseBoost,
+            this.interaction.dragYaw,
+            this.interaction.dragPitch,
+            this.interaction.pointerNdc.x,
+            this.interaction.pointerNdc.y
+          );
+        }
+      }
+
+      this.honeycombField.group.visible = showEmblemZone;
+      if (showEmblemZone) {
+        this.honeycombField.update(
           this.elapsedSeconds,
           dt,
-          this.state.isExplodedView,
-          this.state.highlightedEmblemLayer,
-          this.state.prefersReducedMotion,
-          this.pulseBoost,
-          this.interaction.dragYaw,
-          this.interaction.dragPitch,
-          this.interaction.pointerNdc.x,
-          this.interaction.pointerNdc.y
+          this.interaction.pointerNdc.x * 7.5,
+          this.interaction.pointerNdc.y * 4.5,
+          this.state.prefersReducedMotion
         );
       }
 
-      this.honeycombField.update(
-        this.elapsedSeconds,
-        dt,
-        this.interaction.pointerNdc.x * 7.5,
-        this.interaction.pointerNdc.y * 4.5,
-        this.state.prefersReducedMotion
-      );
+      this.serviceCluster.group.visible = showServicesZone;
+      if (showServicesZone) {
+        this.serviceCluster.update(
+          this.elapsedSeconds,
+          dt,
+          this.state.selectedModuleId,
+          this.state.hoveredModuleId,
+          this.state.prefersReducedMotion
+        );
+      }
 
-      this.serviceCluster.update(
-        this.elapsedSeconds,
-        dt,
-        this.state.selectedModuleId,
-        this.state.hoveredModuleId,
-        this.state.prefersReducedMotion
-      );
+      this.gearTrain.group.visible = showProcessZone;
+      if (showProcessZone) {
+        this.gearTrain.update(
+          this.elapsedSeconds,
+          dt,
+          this.state.activeProcessStep,
+          this.state.prefersReducedMotion
+        );
+      }
 
-      this.gearTrain.update(
-        this.elapsedSeconds,
-        dt,
-        this.state.activeProcessStep,
-        this.state.prefersReducedMotion
-      );
+      this.locationBeacon.group.visible = showContactZone;
+      if (showContactZone) {
+        this.locationBeacon.update(
+          this.elapsedSeconds,
+          dt,
+          this.state.prefersReducedMotion
+        );
+      }
 
-      this.locationBeacon.update(this.elapsedSeconds, this.state.prefersReducedMotion);
-
-      this.postProcessing.render(this.state.qualityTier);
+      this.postProcessing.render(this.getEffectiveQualityTier());
     };
 
     this.rafId = window.requestAnimationFrame(tick);

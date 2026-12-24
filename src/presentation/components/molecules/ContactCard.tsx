@@ -15,6 +15,7 @@ interface ContactCardProps {
   readonly copied: boolean;
   readonly copyLabel: string;
   readonly copiedLabel: string;
+  readonly onInteract?: () => void;
   readonly onCopy: () => void;
 }
 
@@ -28,10 +29,18 @@ export function ContactCard({
   copied,
   copyLabel,
   copiedLabel,
+  onInteract,
   onCopy,
 }: ContactCardProps) {
   return (
-    <article className={styles.card} data-ui-panel="true" data-liquid-glass="true">
+    <article
+      className={`${styles.card} ${copied ? styles.cardCopied : ''}`}
+      data-ui-panel="true"
+      data-liquid-glass="true"
+      data-liquid-tilt="true"
+      onMouseEnter={onInteract}
+      onClick={onInteract}
+    >
       <div className={styles.header}>
         <span className={styles.iconBox} aria-hidden="true">
           {icon}

@@ -33,8 +33,11 @@
 }
 
 .card:hover {
-  transform: translateY(-3px);
   box-shadow: var(--glass-shadow-liquid-hover);
+}
+
+.cardCopied::before {
+  background: var(--glass-rim-active);
 }
 
 .header {

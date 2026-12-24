@@ -24,6 +24,8 @@ export function ThreeCanvasStage() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<ThreeStageEngine | null>(null);
   const lastPulseRef = useRef<number>(0);
+  const lastGearBoostRef = useRef<number>(0);
+  const lastBeaconPingRef = useRef<number>(0);
 
   const {
     activeChapter,
@@ -36,6 +38,8 @@ export function ThreeCanvasStage() {
     prefersReducedMotion,
     isWebGLAvailable,
     pulseSequence,
+    gearBoostSequence,
+    beaconPingSequence,
     setHoveredModule,
     selectModule,
     setWebGLAvailable,
@@ -139,6 +143,20 @@ export function ThreeCanvasStage() {
       engineRef.current?.triggerGoldenPulse();
     }
   }, [pulseSequence]);
+
+  useEffect(() => {
+    if (gearBoostSequence > lastGearBoostRef.current) {
+      lastGearBoostRef.current = gearBoostSequence;
+      engineRef.current?.triggerGearTorqueBoost();
+    }
+  }, [gearBoostSequence]);
+
+  useEffect(() => {
+    if (beaconPingSequence > lastBeaconPingRef.current) {
+      lastBeaconPingRef.current = beaconPingSequence;
+      engineRef.current?.triggerBeaconPing();
+    }
+  }, [beaconPingSequence]);
 
   if (!isWebGLAvailable) {
     return <WebGLFallbackHero />;

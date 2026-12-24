@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { ServiceModuleId } from '@/domain/types/company.types';
+import type { SceneChapterId } from '@/domain/types/scene.types';
 
 export interface InteractionCallbacks {
   readonly onHoverModule: (moduleId: ServiceModuleId | null) => void;
@@ -12,10 +13,14 @@ export interface InteractionController {
   readonly dragYaw: number;
   readonly dragPitch: number;
   setInteractiveTargets(emblemHitbox: THREE.Mesh | null, moduleHitboxes: readonly THREE.Mesh[]): void;
-  update(dt: number): void;
+  update(dt: number, activeChapter: SceneChapterId): void;
   dispose(): void;
 }
 
+/**
+ * Throttles 3D hover raycasting to at most once per animation frame and scopes
+ * service-module raycasting strictly to the `services` chapter for minimal CPU overhead.
+ */
 export function createInteractionController(
   camera: THREE.PerspectiveCamera,
   callbacks: InteractionCallbacks
@@ -27,6 +32,8 @@ export function createInteractionController(
   let moduleHitboxes: THREE.Object3D[] = [];
   let lastHoveredModule: ServiceModuleId | null = null;
 
+  let pointerDirty = false;
+  let pointerOverUi = false;
   let isDragging = false;
   let dragMovedDistance = 0;
   let lastPointerX = 0;
@@ -48,6 +55,14 @@ export function createInteractionController(
   function updateNdc(clientX: number, clientY: number): void {
     pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
     pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
+  }
+
+  function clearHoverIfNeeded(): void {
+    if (lastHoveredModule !== null) {
+      lastHoveredModule = null;
+      callbacks.onHoverModule(null);
+      document.body.style.cursor = '';
+    }
   }
 
   function performHoverRaycast(): void {
@@ -80,13 +95,8 @@ export function createInteractionController(
       return;
     }
 
-    if (!isUiInteractiveTarget(event.target)) {
-      performHoverRaycast();
-    } else if (lastHoveredModule !== null) {
-      lastHoveredModule = null;
-      callbacks.onHoverModule(null);
-      document.body.style.cursor = '';
-    }
+    pointerOverUi = isUiInteractiveTarget(event.target);
+    pointerDirty = true;
   };
 
   const handlePointerDown = (event: PointerEvent): void => {
@@ -96,7 +106,7 @@ export function createInteractionController(
     updateNdc(event.clientX, event.clientY);
     raycaster.setFromCamera(pointerNdc, camera);
 
-    if (emblemHitbox) {
+    if (emblemHitbox && emblemHitbox.visible) {
       const emblemHits = raycaster.intersectObject(emblemHitbox, false);
       if (emblemHits.length > 0) {
         isDragging = true;
@@ -151,15 +161,29 @@ export function createInteractionController(
       emblemHitbox = nextEmblem;
       moduleHitboxes = [...nextModules];
     },
-    update(dt: number): void {
+    update(dt: number, activeChapter: SceneChapterId): void {
       const damp = 1 - Math.exp(-5 * dt);
       if (!isDragging) {
-        // Gently spring back to neutral facing over time after manual 360-degree inspection.
         targetDragYaw *= Math.exp(-0.55 * dt);
         targetDragPitch *= Math.exp(-0.9 * dt);
       }
       currentDragYaw += (targetDragYaw - currentDragYaw) * damp;
       currentDragPitch += (targetDragPitch - currentDragPitch) * damp;
+
+      if (activeChapter !== 'services') {
+        clearHoverIfNeeded();
+        pointerDirty = false;
+        return;
+      }
+
+      if (pointerDirty) {
+        pointerDirty = false;
+        if (pointerOverUi) {
+          clearHoverIfNeeded();
+        } else {
+          performHoverRaycast();
+        }
+      }
     },
     dispose(): void {
       window.removeEventListener('pointermove', handlePointerMove);

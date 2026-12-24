@@ -22,7 +22,13 @@ export function ServiceDetailDrawer({
   const t = getTranslation(locale);
 
   return (
-    <article className={styles.drawer} aria-live="polite" data-ui-panel="true" data-liquid-glass="true">
+    <article
+      className={styles.drawer}
+      aria-live="polite"
+      data-ui-panel="true"
+      data-liquid-glass="true"
+      data-liquid-tilt="true"
+    >
       <div className={styles.topBar}>
         <h3 className={styles.title}>{module.title[locale]}</h3>
         <button

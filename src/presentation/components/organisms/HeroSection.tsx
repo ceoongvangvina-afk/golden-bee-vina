@@ -13,13 +13,30 @@ interface HeroSectionProps {
 
 export function HeroSection({ locale }: HeroSectionProps) {
   const t = getTranslation(locale);
-  const { isWebGLAvailable } = useSceneState();
+  const { isWebGLAvailable, triggerGoldenPulse } = useSceneState();
 
   return (
     <section id="hero" className={styles.section} aria-labelledby="hero-heading">
       <div className={styles.container}>
-        <div className={styles.copyColumn} data-ui-panel="true" data-liquid-glass="true">
-          <span className={styles.brandTag}>{t.hero.brandTag}</span>
+        <div
+          className={styles.copyColumn}
+          data-ui-panel="true"
+          data-liquid-glass="true"
+          data-liquid-tilt="true"
+          onClick={(event) => {
+            if (!(event.target instanceof Element) || !event.target.closest('a, button')) {
+              triggerGoldenPulse();
+            }
+          }}
+        >
+          <button
+            type="button"
+            className={styles.brandTagBtn}
+            onClick={triggerGoldenPulse}
+          >
+            <span className={styles.brandDot} aria-hidden="true" />
+            <span>{t.hero.brandTag}</span>
+          </button>
 
           <h1 id="hero-heading" className={styles.heading}>
             <span className={styles.headingLine}>{t.hero.headlineLine1}</span>
@@ -48,7 +65,13 @@ export function HeroSection({ locale }: HeroSectionProps) {
         </div>
       </div>
 
-      <a href="#about" className={styles.scrollCue} data-ui-panel="true" data-liquid-glass="true">
+      <a
+        href="#about"
+        className={styles.scrollCue}
+        data-ui-panel="true"
+        data-liquid-glass="true"
+        data-liquid-tilt="true"
+      >
         <span>{t.hero.scrollPrompt}</span>
         <ArrowDown size={14} aria-hidden="true" />
       </a>

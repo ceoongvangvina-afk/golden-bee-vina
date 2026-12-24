@@ -16,7 +16,12 @@ export function FaqAccordion({ items, locale }: FaqAccordionProps) {
   return (
     <div className={styles.accordion} data-ui-panel="true">
       {items.map((item) => (
-        <details key={item.id} className={styles.item} data-liquid-glass="true">
+        <details
+          key={item.id}
+          className={styles.item}
+          data-liquid-glass="true"
+          data-liquid-tilt="true"
+        >
           <summary className={styles.summary}>
             <span>{item.question[locale]}</span>
             <ChevronDown size={17} className={styles.chevron} aria-hidden="true" />

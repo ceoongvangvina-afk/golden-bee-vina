@@ -114,7 +114,7 @@
 .stepActive {
   background: var(--glass-bg-liquid-active);
   box-shadow: var(--glass-shadow-liquid-hover);
-  transform: translateY(-3px);
+  translate: 0 -3px;
 }
 
 .stepActive::before {

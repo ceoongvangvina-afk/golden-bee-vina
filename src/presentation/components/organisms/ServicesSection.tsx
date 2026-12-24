@@ -42,7 +42,13 @@ export function ServicesSection({ locale }: ServicesSectionProps) {
   return (
     <section id="services" className={styles.section} aria-labelledby="services-heading">
       <div className={styles.container}>
-        <div className={styles.headerBlock} data-ui-panel="true" data-liquid-glass="true">
+        <div
+          className={styles.headerBlock}
+          data-ui-panel="true"
+          data-liquid-glass="true"
+          data-liquid-tilt="true"
+          data-reveal="pending"
+        >
           <span className={styles.eyebrow}>{t.services.eyebrow}</span>
           <h2 id="services-heading" className={styles.heading}>
             {t.services.title}
@@ -70,6 +76,7 @@ export function ServicesSection({ locale }: ServicesSectionProps) {
                 type="button"
                 aria-pressed={isSelected}
                 data-liquid-glass="true"
+                data-liquid-tilt="true"
                 className={`${styles.dockTab} ${
                   isSelected || isHovered ? styles.dockTabActive : ''
                 }`}

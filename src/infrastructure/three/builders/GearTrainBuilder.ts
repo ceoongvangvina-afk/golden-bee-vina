@@ -6,6 +6,7 @@ export const CONTACT_ZONE_Y = -33.0;
 
 export interface GearTrainController {
   readonly group: THREE.Group;
+  triggerTorqueBoost(): void;
   update(elapsed: number, dt: number, activeStep: 0 | 1 | 2, reducedMotion: boolean): void;
   dispose(): void;
 }
@@ -125,13 +126,19 @@ export function createGearTrain(materials: GoldenBeeMaterialSet): GearTrainContr
   }
 
   let angle = 0;
+  let torqueBoost = 0;
 
   return {
     group,
+    triggerTorqueBoost(): void {
+      torqueBoost = 1.0;
+    },
     update(elapsed: number, dt: number, activeStep: 0 | 1 | 2, reducedMotion: boolean): void {
       const motionScale = reducedMotion ? 0.15 : 1.0;
       const damp = 1 - Math.exp(-6 * dt);
-      angle += 0.42 * motionScale * dt;
+      torqueBoost = Math.max(0, torqueBoost - dt * 1.35);
+      const angularVelocity = (0.42 + torqueBoost * 2.2) * motionScale;
+      angle += angularVelocity * dt;
 
       // Exact counter-rotating gear ratios based on tooth counts (16 : 12 : 16).
       gearMeshes[0].rotation.z = angle;
@@ -145,8 +152,12 @@ export function createGearTrain(materials: GoldenBeeMaterialSet): GearTrainContr
         const gearMat = gearMeshes[i].material as THREE.MeshStandardMaterial;
         const hubMat = hubRings[i].material as THREE.MeshStandardMaterial;
 
-        const targetGearEmissive = isActive ? 0.82 : i === 1 ? 0.32 : 0.22;
-        const targetHubEmissive = isActive ? 1.85 : 0.35;
+        const targetGearEmissive = isActive
+          ? 0.85 + torqueBoost * 0.65
+          : i === 1
+            ? 0.32
+            : 0.22;
+        const targetHubEmissive = isActive ? 1.9 + torqueBoost * 1.1 : 0.35;
 
         gearMat.emissiveIntensity += (targetGearEmissive - gearMat.emissiveIntensity) * damp;
         hubMat.emissiveIntensity += (targetHubEmissive - hubMat.emissiveIntensity) * damp;
@@ -165,7 +176,8 @@ export function createGearTrain(materials: GoldenBeeMaterialSet): GearTrainContr
 
 export interface LocationBeaconController {
   readonly group: THREE.Group;
-  update(elapsed: number, reducedMotion: boolean): void;
+  triggerRadarPing(): void;
+  update(elapsed: number, dt: number, reducedMotion: boolean): void;
   dispose(): void;
 }
 
@@ -257,19 +269,30 @@ export function createLocationBeacon(
     radarRings.push({ mesh: rMesh, mat: rMat, phaseOffset: i / 3 });
   }
 
+  let pingBoost = 0;
+  let radarTime = 0;
+
   return {
     group,
-    update(elapsed: number, reducedMotion: boolean): void {
+    triggerRadarPing(): void {
+      pingBoost = 1.0;
+    },
+    update(elapsed: number, dt: number, reducedMotion: boolean): void {
       const motionScale = reducedMotion ? 0.2 : 1.0;
+      pingBoost = Math.max(0, pingBoost - dt * 1.15);
+      radarTime += dt * (0.32 + pingBoost * 0.72) * motionScale;
+
       group.rotation.y = elapsed * 0.08 * motionScale;
-      orb.rotation.y = elapsed * 0.9 * motionScale;
-      orb.position.y = 2.15 + Math.sin(elapsed * 2.1) * 0.14 * motionScale;
+      orb.rotation.y = elapsed * (0.9 + pingBoost * 2.4) * motionScale;
+      orb.position.y = 2.15 + Math.sin(elapsed * 2.1) * 0.14 * motionScale + pingBoost * 0.25;
+      orb.scale.setScalar(1 + pingBoost * 0.28);
+      beamMat.opacity = 0.36 + pingBoost * 0.44;
 
       for (const ring of radarRings) {
-        const cycle = (elapsed * 0.32 * motionScale + ring.phaseOffset) % 1;
+        const cycle = (radarTime + ring.phaseOffset) % 1;
         const scale = 1 + cycle * 6.5;
         ring.mesh.scale.set(scale, 1, scale);
-        ring.mat.opacity = (1 - cycle) * 0.65;
+        ring.mat.opacity = (1 - cycle) * (0.65 + pingBoost * 0.32);
       }
     },
     dispose(): void {

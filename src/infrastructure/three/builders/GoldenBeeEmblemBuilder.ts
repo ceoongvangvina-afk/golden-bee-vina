@@ -39,7 +39,7 @@ function normalizeSvgShape(
   originY: number,
   scale: number
 ): THREE.Shape {
-  const outerRaw = rawShape.getPoints(14);
+  const outerRaw = rawShape.getPoints(10);
   const outerPts = outerRaw.map(
     (p) => new THREE.Vector2((p.x - originX) * scale, (originY - p.y) * scale)
   );
@@ -52,7 +52,7 @@ function normalizeSvgShape(
 
   for (const hole of rawShape.holes) {
     const holePts = hole
-      .getPoints(12)
+      .getPoints(8)
       .map((p) => new THREE.Vector2((p.x - originX) * scale, (originY - p.y) * scale));
     if (!THREE.ShapeUtils.isClockWise(holePts)) {
       holePts.reverse();
@@ -189,8 +189,8 @@ export async function buildGoldenBeeEmblem(
           bevelEnabled: true,
           bevelThickness: 0.035,
           bevelSize: 0.025,
-          bevelSegments: 3,
-          curveSegments: 10,
+          bevelSegments: 2,
+          curveSegments: 8,
         });
         geo.translate(0, 0, -0.12);
         const mesh = new THREE.Mesh(geo, gearMat);
@@ -203,8 +203,8 @@ export async function buildGoldenBeeEmblem(
           bevelEnabled: true,
           bevelThickness: 0.03,
           bevelSize: 0.02,
-          bevelSegments: 3,
-          curveSegments: 10,
+          bevelSegments: 2,
+          curveSegments: 8,
         });
         geo.translate(0, 0, -0.06);
         const mesh = new THREE.Mesh(geo, beeBodyMat);
@@ -228,8 +228,8 @@ export async function buildGoldenBeeEmblem(
             bevelEnabled: true,
             bevelThickness: 0.022,
             bevelSize: 0.018,
-            bevelSegments: 3,
-            curveSegments: 10,
+            bevelSegments: 2,
+            curveSegments: 8,
           });
           wingGeo.translate(0, 0, 0.01);
 
@@ -251,8 +251,8 @@ export async function buildGoldenBeeEmblem(
             bevelEnabled: true,
             bevelThickness: 0.032,
             bevelSize: 0.022,
-            bevelSegments: 3,
-            curveSegments: 10,
+            bevelSegments: 2,
+            curveSegments: 8,
           });
           geo.translate(0, 0, -0.02);
           const mesh = new THREE.Mesh(geo, beeGoldMat);

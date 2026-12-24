@@ -31,6 +31,8 @@ export interface SceneStateContextValue {
   readonly prefersReducedMotion: boolean;
   readonly isWebGLAvailable: boolean;
   readonly pulseSequence: number;
+  readonly gearBoostSequence: number;
+  readonly beaconPingSequence: number;
   readonly setActiveChapter: (chapter: SceneChapterId) => void;
   readonly selectModule: (moduleId: ServiceModuleId | null) => void;
   readonly setHoveredModule: (moduleId: ServiceModuleId | null) => void;
@@ -41,6 +43,8 @@ export interface SceneStateContextValue {
   readonly toggleQualityTier: () => void;
   readonly setWebGLAvailable: (available: boolean) => void;
   readonly triggerGoldenPulse: () => void;
+  readonly triggerGearTorqueBoost: () => void;
+  readonly triggerBeaconPing: () => void;
 }
 
 const SceneStateContext = createContext<SceneStateContextValue | null>(null);
@@ -62,6 +66,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
   const [qualityTier, setQualityTier] = useState<SceneQualityTier>('high');
   const [isWebGLAvailable, setIsWebGLAvailable] = useState<boolean>(true);
   const [pulseSequence, setPulseSequence] = useState<number>(0);
+  const [gearBoostSequence, setGearBoostSequence] = useState<number>(0);
+  const [beaconPingSequence, setBeaconPingSequence] = useState<number>(0);
 
   // Automatically select balanced Eco mode on narrow touch screens for sustained 60fps.
   useEffect(() => {
@@ -116,6 +122,14 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
     setPulseSequence((prev) => prev + 1);
   }, []);
 
+  const triggerGearTorqueBoost = useCallback(() => {
+    setGearBoostSequence((prev) => prev + 1);
+  }, []);
+
+  const triggerBeaconPing = useCallback(() => {
+    setBeaconPingSequence((prev) => prev + 1);
+  }, []);
+
   const value = useMemo<SceneStateContextValue>(
     () => ({
       activeChapter,
@@ -129,6 +143,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       prefersReducedMotion,
       isWebGLAvailable,
       pulseSequence,
+      gearBoostSequence,
+      beaconPingSequence,
       setActiveChapter,
       selectModule,
       setHoveredModule,
@@ -139,6 +155,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       toggleQualityTier,
       setWebGLAvailable,
       triggerGoldenPulse,
+      triggerGearTorqueBoost,
+      triggerBeaconPing,
     }),
     [
       activeChapter,
@@ -151,6 +169,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       prefersReducedMotion,
       isWebGLAvailable,
       pulseSequence,
+      gearBoostSequence,
+      beaconPingSequence,
       setActiveChapter,
       selectModule,
       setHoveredModule,
@@ -159,6 +179,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       toggleQualityTier,
       setWebGLAvailable,
       triggerGoldenPulse,
+      triggerGearTorqueBoost,
+      triggerBeaconPing,
     ]
   );
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useLiquidGlassPointer } from '@/application/hooks/useLiquidGlassPointer';
+import { useLiquidGlassPhysics } from '@/application/hooks/useLiquidGlassPhysics';
 import { useScrollChoreography } from '@/application/hooks/useScrollChoreography';
 import { getTranslation } from '@/domain/data/translations.data';
 import type { LocaleCode } from '@/domain/types/i18n.types';
@@ -20,7 +20,7 @@ interface LandingPageViewProps {
 
 export function LandingPageView({ locale }: LandingPageViewProps) {
   useScrollChoreography();
-  useLiquidGlassPointer();
+  useLiquidGlassPhysics();
   const t = getTranslation(locale);
 
   return (
