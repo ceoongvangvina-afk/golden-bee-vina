@@ -1,0 +1,11 @@
+{
+  // Serves the Next.js static export (`out/`) as Workers Static Assets.
+  // Having this file disables Wrangler auto-config, which would otherwise try an SSR build.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "golden-bee-vina",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
