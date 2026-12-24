@@ -37,7 +37,7 @@ export function NavigationBar({ locale }: NavigationBarProps) {
           <span className={styles.brandMark}>
             <img
               src={SITE_CONFIG.logoSvgPath}
-              alt="Golden Bee Logo"
+              alt=""
               className={styles.brandImage}
               width={30}
               height={30}
@@ -48,7 +48,7 @@ export function NavigationBar({ locale }: NavigationBarProps) {
           </span>
         </a>
 
-        <nav className={styles.navLinks} aria-label="Primary navigation">
+        <nav className={styles.navLinks} aria-label={t.nav.primaryNavigation}>
           <a
             href="#about"
             className={styles.navLink}

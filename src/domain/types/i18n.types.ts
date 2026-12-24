@@ -23,6 +23,9 @@ export interface TranslationDictionary {
     readonly callNow: string;
     readonly skipToContent: string;
     readonly languageLabel: string;
+    readonly primaryNavigation: string;
+    readonly mobileNavigation: string;
+    readonly sectionProgress: string;
   };
   readonly chapters: {
     readonly hero: string;
@@ -52,7 +55,7 @@ export interface TranslationDictionary {
   readonly services: {
     readonly eyebrow: string;
     readonly title: string;
-    readonly scrollHint: string;
+    readonly lead: string;
     readonly targetAudienceLabel: string;
     readonly deliverablesLabel: string;
     readonly contactCta: string;
@@ -60,7 +63,7 @@ export interface TranslationDictionary {
   readonly process: {
     readonly eyebrow: string;
     readonly title: string;
-    readonly scrollHint: string;
+    readonly lead: string;
     readonly stepLabel: string;
   };
   readonly contact: {

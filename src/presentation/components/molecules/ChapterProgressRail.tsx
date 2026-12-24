@@ -23,7 +23,7 @@ export function ChapterProgressRail({ locale }: ChapterProgressRailProps) {
   const t = getTranslation(locale);
 
   return (
-    <aside className={styles.rail} aria-label="Section progress" data-ui-panel="true" data-liquid-glass="true">
+    <aside className={styles.rail} aria-label={t.nav.sectionProgress} data-ui-panel="true" data-liquid-glass="true">
       {CHAPTERS.map((chapter) => {
         const isActive = activeChapter === chapter;
         return (

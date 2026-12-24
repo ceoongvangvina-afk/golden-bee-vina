@@ -114,7 +114,7 @@ export function ServicesSection({ locale }: ServicesSectionProps) {
             <h2 id="services-heading" className={styles.heading}>
               {t.services.title}
             </h2>
-            <p className={styles.scrollHint}>{t.services.scrollHint}</p>
+            <p className={styles.sectionLead}>{t.services.lead}</p>
           </div>
 
           <div className={styles.mobileChipStrip} data-ui-panel="true">

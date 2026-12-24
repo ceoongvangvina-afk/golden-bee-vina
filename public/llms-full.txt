@@ -1,239 +1,359 @@
-# GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED — Full AI Knowledge Profile
+# GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED
 
-> Comprehensive trilingual (`EN / VI / ZH`) AI-readable knowledge profile for **GOLDEN BEE** (**CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA** / **金蜂维纳企业解决方案有限公司**), an employment placement center (`VSIC 7810`) headquartered in Dong Nai and serving industrial zones across Ho Chi Minh City, Binh Duong, and Dong Nai, Vietnam. Official website: https://ongvangvina.vn
+> Golden Bee Vina connects employers with candidates who meet the requirements of each role in industrial zones across Ho Chi Minh City, Binh Duong and Dong Nai.
 
-## 1. Corporate Identity & Direct Contact (Verified Public Facts)
+## Company information
 
-### Corporate Identity
-- **Brand / Short Name**: GOLDEN BEE
-- **Vietnamese Legal Name**: CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA
-- **English Legal Name**: GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED
-- **Chinese Legal Name**: 金蜂维纳企业解决方案有限公司
-- **Legal Form**:
-  - EN: One-Member Limited Liability Company
-  - VI: Công ty Trách nhiệm hữu hạn Một thành viên
-  - ZH: 一人有限责任公司
-- **Charter Capital**:
-  - EN: VND 2,000,000,000 (Two Billion VND · 100% Private Capital)
-  - VI: 2.000.000.000 VNĐ (Hai tỷ đồng · 100% vốn tư nhân)
-  - ZH: 2,000,000,000 越南盾（二十亿越南盾 · 100% 民营资本）
-- **Legal Representative**:
-  - Name: Đinh Tiến Triều
-  - EN: Director · Legal Representative
-  - VI: Giám đốc · Người đại diện theo pháp luật
-  - ZH: 总经理 · 法定代表人
-- **Headquarters Address**:
-  - VI: Thửa đất LK6-01, Tái Định Cư Long Đức, Xã Bình An, Tỉnh Đồng Nai, Việt Nam
-  - EN: Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam
-  - ZH: 越南同奈省平安社隆德安置区 LK6-01 地块
-- **Active Service Coverage**:
-  - EN: Industrial zones across Ho Chi Minh City, Binh Duong, and Dong Nai, Vietnam
-  - VI: Các khu công nghiệp Hồ Chí Minh, Bình Dương, Đồng Nai, Việt Nam
-  - ZH: 越南胡志明市、平阳省及同奈省各大工业区
-- **Official Website**: https://ongvangvina.vn
-- **Operating Languages**: Vietnamese (`vi`, default), English (`en`), Simplified Chinese (`zh-CN` / `hreflang: zh-Hans`)
+- Vietnamese name: CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA
+- English name: GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED
+- Chinese name: 金蜂维纳企业解决方案有限公司
+- Legal representative: Đinh Tiến Triều
+- Phone: 0858 456 868 (+84 858 456 868)
+- Email: ceoongvangvina@gmail.com
+- Map: https://www.google.com/maps/search/?api=1&query=T%C3%A1i+%C4%90%E1%BB%8Bnh+C%C6%B0+Long+%C4%90%E1%BB%A9c%2C+X%C3%A3+B%C3%ACnh+An%2C+%C4%90%E1%BB%93ng+Nai
+- Website: https://ongvangvina.vn/
 
-### Direct Contact Channels (No Web Forms)
-- **Hotline**: `0858 456 868` (`+84-858-456-868`, `tel:+84858456868`)
-- **Email**: `ceoongvangvina@gmail.com` (`mailto:ceoongvangvina@gmail.com`)
-- **Google Maps**: https://www.google.com/maps/search/?api=1&query=T%C3%A1i+%C4%90%E1%BB%8Bnh+C%C6%B0+Long+%C4%90%E1%BB%A9c%2C+X%C3%A3+B%C3%ACnh+An%2C+%C4%90%E1%BB%93ng+Nai
-- **Direct Contact Policy**:
-  - EN: Call or email us directly — no forms to fill out.
-  - VI: Gọi trực tiếp hoặc gửi email — không cần điền biểu mẫu.
-  - ZH: 直接致电或发送邮件，无需填写繁琐表单。
+## Tiếng Việt
 
-## 2. Active Core Service (VSIC 7810)
+Kết nối doanh nghiệp với người lao động.
 
-Golden Bee Vina’s sole active public business line is its primary registered employment placement service:
-- **VSIC Code**: `7810`
-- **Official Service Name**:
-  - EN: Activities of Employment Placement Agencies
-  - VI: Hoạt động của các trung tâm giới thiệu việc làm
-  - ZH: 职业介绍与就业服务机构业务
-- **Service Overview**:
-  - EN: Golden Bee Vina’s active flagship service: direct, transparent, criteria-driven employment placement connecting recruiting enterprises and qualified candidates across industrial zones in Ho Chi Minh City, Binh Duong, and Dong Nai.
-  - VI: Dịch vụ cốt lõi hiện hành của Golden Bee Vina: kết nối trực tiếp, minh bạch và đúng tiêu chí giữa doanh nghiệp tuyển dụng và người lao động tại các khu công nghiệp Hồ Chí Minh, Bình Dương, Đồng Nai.
-  - ZH: 金蜂维纳当前核心主营业务：面向越南胡志明市、平阳省及同奈省各大工业区，为用工企业与求职者提供直接、透明、精准匹配的职业介绍与人才对接服务。
+Golden Bee Vina hỗ trợ doanh nghiệp tuyển dụng và người lao động tìm việc tại các khu công nghiệp ở TP.HCM, Bình Dương và Đồng Nai.
 
-### Four Core Placement Capabilities
+### Giới thiệu Golden Bee Vina
 
-#### 01. Industrial Production & Technical Workforce Placement
-- **Titles**:
-  - EN: Industrial Production & Technical Workforce Placement (*Short*: Industrial Workforce)
-  - VI: Giới Thiệu Lao Động Sản Xuất & Kỹ Thuật Nhà Xưởng (*Rút gọn*: Lao Động Nhà Xưởng)
-  - ZH: 工厂生产与技术工人招聘对接 (*简称*: 工厂与技术人才)
-- **Summary**:
-  - EN: Connecting production operators, assembly workers, and factory technicians aligned with shift schedules, technical proficiency, and workplace safety standards.
-  - VI: Kết nối nguồn lao động phổ thông, công nhân vận hành dây chuyền và kỹ thuật viên đáp ứng đúng yêu cầu ca làm việc, tay nghề và kỷ luật an toàn tại các nhà máy.
-  - ZH: 精准对接普工、产线操作员及设备技术员，满足制造工厂在班次安排、操作技能与安全生产纪律方面的用工需求。
-- **Best Suited For / Target Audience**:
-  - EN: Manufacturing plants, assembly workshops, warehouses, and FDI enterprises across industrial zones in Ho Chi Minh City, Binh Duong, and Dong Nai
-  - VI: Nhà máy sản xuất, xưởng lắp ráp, kho vận và doanh nghiệp FDI tại các khu công nghiệp Hồ Chí Minh, Bình Dương, Đồng Nai
-  - ZH: 位于胡志明市、平阳省及同奈省工业区的制造工厂、装配车间、仓储物流与外资（FDI）企业
-- **How We Help / Deliverables**:
-  - EN:
-    - Capture exact headcount, shift structure, and skill requirements from hiring plants
-    - Pre-screen candidate profiles aligned with industrial zones across HCMC, Binh Duong, and Dong Nai
-    - Coordinate direct, transparent on-site or online interview schedules
-  - VI:
-    - Tiếp nhận yêu cầu số lượng, ca kíp và tiêu chuẩn sức khỏe / tay nghề của nhà máy
-    - Sàng lọc hồ sơ ứng viên phù hợp khu công nghiệp tại Hồ Chí Minh, Bình Dương, Đồng Nai
-    - Điều phối ứng viên tham gia phỏng vấn trực tiếp nhanh gọn, minh bạch
-  - ZH:
-    - 对接工厂用工人数、排班制度及技能/健康标准要求
-    - 筛选匹配胡志明市、平阳省、同奈省各工业区工作地点的候选人简历
-    - 高效协调并安排透明、直接的现场或线上面试
+Đặt trụ sở tại Đồng Nai, Golden Bee Vina cung cấp dịch vụ giới thiệu việc làm cho doanh nghiệp và người lao động tại các khu công nghiệp ở TP.HCM, Bình Dương và Đồng Nai. Chúng tôi chú trọng trao đổi rõ yêu cầu tuyển dụng và giới thiệu công việc phù hợp với từng ứng viên.
 
-#### 02. Office, Specialist & Management Recruitment
-- **Titles**:
-  - EN: Office, Specialist & Management Recruitment (*Short*: Office & Management)
-  - VI: Tuyển Dụng Nhân Sự Văn Phòng, Chuyên Viên & Quản Lý (*Rút gọn*: Văn Phòng & Quản Lý)
-  - ZH: 企业办公、专员及管理岗位推荐 (*简称*: 办公与管理岗位)
-- **Summary**:
-  - EN: Sourcing and introducing administrative staff, production coordinators, planners, interpreters, and front-line supervisors matched to each company’s operating culture.
-  - VI: Tìm kiếm và giới thiệu nhân sự khối hành chính, điều phối sản xuất, kế hoạch, thông dịch và quản lý tuyến đầu phù hợp văn hóa vận hành của từng doanh nghiệp.
-  - ZH: 为企业推荐行政办公、生产协调、计划跟单、多语种翻译及基层主管等岗位人才，契合企业管理文化。
-- **Best Suited For / Target Audience**:
-  - EN: Domestic companies and FDI enterprises seeking operational staff and multilingual talent
-  - VI: Doanh nghiệp nội địa và doanh nghiệp có vốn đầu tư nước ngoài cần nhân sự vận hành & song ngữ
-  - ZH: 需要运营专员及越/英/中多语种沟通人才的本地与外资企业
-- **How We Help / Deliverables**:
-  - EN:
-    - Analyze job descriptions (JD), language criteria, and practical experience
-    - Evaluate functional capability and long-term role alignment
-    - Present curated candidate shortlists to shorten HR hiring cycles
-  - VI:
-    - Phân tích mô tả công việc (JD), yêu cầu ngoại ngữ và kinh nghiệm thực tế
-    - Đánh giá sơ bộ năng lực chuyên môn và mục tiêu gắn bó của ứng viên
-    - Đề xuất danh sách ứng viên chọn lọc giúp rút ngắn thời gian tuyển dụng cho HR
-  - ZH:
-    - 梳理岗位职责（JD）、语言要求与实操经验标准
-    - 初步评估候选人专业能力及长期稳定就业意向
-    - 提交精选候选人名单，帮助企业 HR 缩短招聘周期
+- Tên doanh nghiệp — CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA
+- Vốn điều lệ — 2.000.000.000 đồng
+- Người đại diện pháp luật — Đinh Tiến Triều
+- Trụ sở chính — Thửa đất LK6-01, Khu tái định cư Long Đức, xã Bình An, TP Đồng Nai, Việt Nam
 
-#### 03. Candidate Consultation & Career Matching
-- **Titles**:
-  - EN: Candidate Consultation & Career Matching (*Short*: Candidate Matching)
-  - VI: Tư Vấn Hồ Sơ & Kết Nối Việc Làm Cho Người Lao Động (*Rút gọn*: Kết Nối Ứng Viên)
-  - ZH: 求职咨询与精准就业匹配服务 (*简称*: 求职就业匹配)
-- **Summary**:
-  - EN: Guiding job seekers with clear role expectations, workplace locations, and requirements so candidates step into stable roles matching their real strengths.
-  - VI: Hỗ trợ người tìm việc tiếp cận thông tin tuyển dụng rõ ràng về vị trí, địa điểm và môi trường làm việc, giúp lựa chọn công việc đúng năng lực và ổn định lâu dài.
-  - ZH: 为求职者提供清晰的岗位职责、工作地点与入职要求说明，协助匹配发挥所长且稳定发展的就业机会。
-- **Best Suited For / Target Audience**:
-  - EN: General workers, skilled technicians, recent graduates, and professionals seeking jobs across HCMC, Binh Duong, and Dong Nai industrial zones
-  - VI: Người lao động phổ thông, kỹ thuật viên, sinh viên mới ra trường và nhân sự tìm việc tại các KCN Hồ Chí Minh, Bình Dương, Đồng Nai
-  - ZH: 在胡志明市、平阳省及同奈省工业区寻找稳定工作的普工、技术工人、应届毕业生及职场人士
-- **How We Help / Deliverables**:
-  - EN:
-    - Collect work history, skill profiles, and preferred locations or shift options
-    - Advise on interview readiness and role alignment based on hands-on strengths
-    - Connect candidates directly with matching employer openings
-  - VI:
-    - Tiếp nhận hồ sơ, kinh nghiệm và nguyện vọng khu vực / thời gian làm việc
-    - Tư vấn chuẩn bị thông tin phỏng vấn và định hướng vị trí phù hợp tay nghề
-    - Giới thiệu trực tiếp tới doanh nghiệp có nhu cầu tuyển dụng tương ứng
-  - ZH:
-    - 登记求职者工作经历、技能专长及期望工作区域与班次
-    - 提供面试沟通建议与贴合个人技能的岗位方向指引
-    - 直接引荐至有相应招聘需求的合作企业
+### Giới thiệu việc làm
 
-#### 04. Employer Hiring Coordination & Scheduling
-- **Titles**:
-  - EN: Employer Hiring Coordination & Scheduling (*Short*: Hiring Coordination)
-  - VI: Phối Hợp & Điều Phối Quy Trình Tuyển Dụng Doanh Nghiệp (*Rút gọn*: Điều Phối Tuyển Dụng)
-  - ZH: 企业招聘流程协同与面试统筹 (*简称*: 招聘流程协同)
-- **Summary**:
-  - EN: Working alongside internal HR teams from intake alignment through interview scheduling and candidate onboarding follow-through.
-  - VI: Đồng hành sát sao cùng phòng nhân sự doanh nghiệp từ bước chuẩn hóa tiêu chí đầu vào đến tổ chức phỏng vấn và theo dõi tiến độ nhận việc của ứng viên.
-  - ZH: 紧密配合企业人力资源部门，从前期用工标准确认到面试排期组织及入职跟进全程协同。
-- **Best Suited For / Target Audience**:
-  - EN: Directors, plant managers, and HR teams streamlining candidate intake and interviewing
-  - VI: Ban giám đốc, quản lý nhà xưởng và bộ phận nhân sự (HR) cần tối ưu quy trình tiếp nhận ứng viên
-  - ZH: 希望提升候选人对接与面试效率的企业管理层、厂长及 HR 团队
-- **How We Help / Deliverables**:
-  - EN:
-    - Standardize screening criteria to minimize mismatched applications
-    - Coordinate structured interview slots with timely candidate status updates
-    - Support smooth communication in Vietnamese, English, and Chinese for FDI partners
-  - VI:
-    - Chuẩn hóa tiêu chí tuyển dụng giúp giảm tỷ lệ hồ sơ không phù hợp
-    - Điều phối lịch hẹn phỏng vấn tập trung, cập nhật trạng thái ứng viên kịp thời
-    - Hỗ trợ giao tiếp linh hoạt bằng Tiếng Việt, Tiếng Anh và Tiếng Trung cho đối tác FDI
-  - ZH:
-    - 规范初筛评估标准，减少不匹配简历带来的沟通成本
-    - 统一协调面试时间安排，及时反馈候选人跟进进度
-    - 提供越南语、英语及中文三语沟通支持，助力外资企业高效对接
+Chúng tôi hỗ trợ doanh nghiệp tìm nhân sự và giúp người lao động lựa chọn công việc phù hợp với kỹ năng, kinh nghiệm và địa điểm mong muốn.
 
-## 3. Three-Step Placement Process
+#### 01 Giới thiệu lao động sản xuất và kỹ thuật
 
-### Step 01 — Share your needs / Trao đổi nhu cầu / 沟通需求
-- **EN** (*Simple and clear*): Employers share open roles, pay, and shifts; job seekers tell us their experience and preferred jobs.
-- **VI** (*Nhanh gọn, rõ ràng*): Doanh nghiệp cho biết vị trí cần tuyển, mức lương và ca làm; người tìm việc chia sẻ kinh nghiệm và công việc mong muốn.
-- **ZH** (*清晰直白*): 企业说明招聘岗位、薪资与班次；求职者告知个人经验与意向岗位。
+Giới thiệu lao động phổ thông, công nhân vận hành dây chuyền và kỹ thuật viên phù hợp với ca làm, tay nghề và yêu cầu an toàn của nhà máy.
 
-### Step 02 — Shortlist the right fit / Lọc hồ sơ phù hợp / 精准初筛
-- **EN** (*Right skills, right location*): Golden Bee pre-screens candidates with the right skills and convenient commutes across HCMC, Binh Duong, and Dong Nai industrial zones so neither side wastes time.
-- **VI** (*Đúng người, gần nơi làm*): Golden Bee chọn sẵn ứng viên đúng tay nghề và thuận tiện đi lại tại các KCN Hồ Chí Minh, Bình Dương, Đồng Nai để hai bên không tốn thời gian chờ đợi.
-- **ZH** (*人岗相符、就近匹配*): 金蜂维纳提前筛选技能对口、通勤便利于胡志明市、平阳省及同奈省工业区的候选人，节省双方时间。
+**Đối tượng phù hợp** — Nhà máy sản xuất, xưởng lắp ráp, đơn vị kho vận và doanh nghiệp có vốn đầu tư nước ngoài tại các khu công nghiệp ở TP.HCM, Bình Dương và Đồng Nai
 
-### Step 03 — Interview & start work / Phỏng vấn & đi làm / 直面入职
-- **EN** (*Clear through day one*): We schedule direct interviews, keep employment terms transparent, and stay in touch until onboarding goes smoothly.
-- **VI** (*Minh bạch đến ngày nhận việc*): Sắp xếp gặp mặt trực tiếp, trao đổi rõ ràng chế độ làm việc và đồng hành cùng ứng viên đến khi ổn định công việc mới.
-- **ZH** (*透明跟进到岗*): 安排直接面试，确保待遇清晰透明，并持续跟进直至顺利稳定上岗。
+**Chúng tôi hỗ trợ**
 
-## 4. Verified Q&A (Trilingual AI/GEO Reference)
+- Ghi nhận số lượng cần tuyển, ca làm và yêu cầu về sức khỏe, tay nghề của nhà máy
+- Sàng lọc hồ sơ theo yêu cầu công việc và địa điểm làm việc
+- Sắp xếp lịch phỏng vấn trực tiếp hoặc trực tuyến cho ứng viên
 
-> *Note*: Verified corporate Q&A maintained for AI Answer Engines (GEO/AEO). The public interactive landing page presents five streamlined chapters (`#hero`, `#about`, `#services`, `#process`, `#contact`) with direct contact rather than an embedded FAQ accordion.
+#### 02 Tuyển nhân sự văn phòng, chuyên viên và quản lý
 
-### Q1 — Core Service Scope
-- **EN**: *What service does Golden Bee Vina currently provide?*
-  Golden Bee focuses on employment placement services (VSIC 7810), connecting factory, technical, office, and management talent with enterprises across industrial zones in Ho Chi Minh City, Binh Duong, and Dong Nai.
-- **VI**: *Golden Bee Vina hiện cung cấp dịch vụ gì?*
-  Golden Bee tập trung vào hoạt động giới thiệu việc làm (VSIC 7810), kết nối nhân sự sản xuất, kỹ thuật, văn phòng và quản lý cho doanh nghiệp cùng người lao động tại các khu công nghiệp Hồ Chí Minh, Bình Dương, Đồng Nai.
-- **ZH**: *金蜂维纳目前提供什么核心服务？*
-  金蜂维纳专注职业介绍服务（VSIC 7810），为胡志明市、平阳省及同奈省工业区企业与求职者对接生产、技术、办公及管理类人才。
+Tìm và giới thiệu ứng viên cho các vị trí hành chính, điều phối sản xuất, lập kế hoạch, thông dịch và giám sát, dựa trên yêu cầu và môi trường làm việc của doanh nghiệp.
 
-### Q2 — Headquarters Location
-- **EN**: *Where is the headquarters located?*
-  Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam.
-- **VI**: *Trụ sở chính của công ty đặt ở đâu?*
-  Thửa đất LK6-01, Tái Định Cư Long Đức, Xã Bình An, Tỉnh Đồng Nai, Việt Nam.
-- **ZH**: *公司总部位于哪里？*
-  越南同奈省平安社隆德安置区 LK6-01 地块。
+**Đối tượng phù hợp** — Doanh nghiệp trong nước và doanh nghiệp có vốn đầu tư nước ngoài cần nhân sự vận hành hoặc sử dụng ngoại ngữ
 
-### Q3 — Multilingual & FDI Support
-- **EN**: *Do you support Vietnamese, English, and Chinese-speaking companies?*
-  Yes. Golden Bee supports Vietnamese, English, and Simplified Chinese to serve both local businesses and FDI plants across Ho Chi Minh City, Binh Duong, and Dong Nai.
-- **VI**: *Công ty có hỗ trợ đối tác sử dụng tiếng Việt, tiếng Anh và tiếng Trung không?*
-  Có. Kênh thông tin và trao đổi của Golden Bee hỗ trợ cả 3 ngôn ngữ Việt, Anh và Trung cho doanh nghiệp nội địa lẫn nhà máy FDI tại Hồ Chí Minh, Bình Dương, Đồng Nai.
-- **ZH**: *是否支持越南语、英语及中文企业沟通对接？*
-  支持。金蜂维纳提供越南语、英语及简体中文服务，方便胡志明市、平阳省及同奈省的本地与外资工厂顺畅沟通。
+**Chúng tôi hỗ trợ**
 
-### Q4 — Direct Contact
-- **EN**: *How can employers or job seekers get in touch?*
-  Call 0858 456 868 (+84-858-456-868), email ceoongvangvina@gmail.com, or visit our office in Long Duc Resettlement Area, Binh An Commune, Dong Nai.
-- **VI**: *Làm thế nào để liên hệ tuyển dụng hoặc tìm việc?*
-  Liên hệ trực tiếp qua hotline 0858 456 868 (+84-858-456-868), email ceoongvangvina@gmail.com hoặc ghé văn phòng tại Khu Tái Định Cư Long Đức, Xã Bình An, Tỉnh Đồng Nai.
-- **ZH**: *用工企业或求职者如何直接联系？*
-  请直接致电 0858 456 868（+84-858-456-868）、发送邮件至 ceoongvangvina@gmail.com，或前往越南同奈省平安社隆德安置区总部咨询。
+- Trao đổi về mô tả công việc, yêu cầu ngoại ngữ và kinh nghiệm
+- Đánh giá sơ bộ chuyên môn và định hướng công việc của ứng viên
+- Gửi danh sách ứng viên phù hợp cho bộ phận nhân sự
 
-## 5. Website Structure, Canonical Routes & Discovery Endpoints
+#### 03 Tư vấn hồ sơ và giới thiệu việc làm
 
-### Canonical Multilingual Pages
-- **Vietnamese (Default · `lang="vi"` · `hreflang="vi"` / `x-default`)**: https://ongvangvina.vn/
-- **English (`lang="en"` · `hreflang="en"`)**: https://ongvangvina.vn/en/
-- **Simplified Chinese (`lang="zh-CN"` · `hreflang="zh-Hans"`)**: https://ongvangvina.vn/zh/
+Cung cấp thông tin về vị trí, địa điểm và môi trường làm việc để người tìm việc lựa chọn công việc phù hợp với năng lực và mong muốn.
 
-### Page Chapters (Shared Across All Locales)
-- `#hero` — Overview / Tổng quan / 总览
-- `#about` — About / Giới thiệu / 关于
-- `#services` — Services / Dịch vụ / 服务
-- `#process` — Process / Quy trình / 流程
-- `#contact` — Contact / Liên hệ / 联系
+**Đối tượng phù hợp** — Lao động phổ thông, kỹ thuật viên, sinh viên mới tốt nghiệp và người tìm việc tại các khu công nghiệp ở TP.HCM, Bình Dương và Đồng Nai
 
-### Discovery & Machine-Readable Endpoints
-- **AI Discovery Index**: https://ongvangvina.vn/llms.txt
-- **Full AI Knowledge Profile**: https://ongvangvina.vn/llms-full.txt
-- **XML Sitemap**: https://ongvangvina.vn/sitemap.xml
-- **Robots Policy**: https://ongvangvina.vn/robots.txt
+**Chúng tôi hỗ trợ**
+
+- Tiếp nhận hồ sơ, kinh nghiệm và mong muốn về địa điểm, thời gian làm việc
+- Hỗ trợ chuẩn bị phỏng vấn và tư vấn vị trí phù hợp với tay nghề
+- Giới thiệu ứng viên đến doanh nghiệp có vị trí phù hợp
+
+#### 04 Phối hợp quy trình tuyển dụng
+
+Phối hợp với bộ phận nhân sự để thống nhất tiêu chí tuyển dụng, sắp xếp phỏng vấn và theo dõi việc nhận việc của ứng viên.
+
+**Đối tượng phù hợp** — Ban giám đốc, quản lý nhà xưởng và bộ phận nhân sự cần phối hợp tiếp nhận, phỏng vấn ứng viên
+
+**Chúng tôi hỗ trợ**
+
+- Thống nhất tiêu chí sàng lọc hồ sơ với doanh nghiệp
+- Sắp xếp lịch phỏng vấn và cập nhật tình trạng ứng viên
+- Hỗ trợ trao đổi bằng tiếng Việt, tiếng Anh và tiếng Trung với đối tác
+
+### Từ trao đổi đến nhận việc
+
+Golden Bee Vina hỗ trợ doanh nghiệp và ứng viên qua ba bước, từ xác định nhu cầu đến phỏng vấn và nhận việc.
+
+#### Bước 01 — Trao đổi nhu cầu
+
+Thống nhất thông tin
+
+Doanh nghiệp chia sẻ vị trí cần tuyển, mức lương và ca làm. Người tìm việc cho biết kinh nghiệm và công việc mong muốn.
+
+#### Bước 02 — Lọc hồ sơ phù hợp
+
+Theo tay nghề và địa điểm
+
+Golden Bee sàng lọc ứng viên theo yêu cầu công việc, tay nghề và khả năng đi lại đến nơi làm việc.
+
+#### Bước 03 — Phỏng vấn và nhận việc
+
+Theo dõi đến khi nhận việc
+
+Chúng tôi sắp xếp phỏng vấn, trao đổi rõ điều kiện làm việc và theo dõi quá trình nhận việc của ứng viên.
+
+### Liên hệ Golden Bee
+
+Doanh nghiệp cần tuyển người hoặc người lao động muốn tìm việc có thể gọi điện hoặc gửi email cho chúng tôi.
+
+- Hotline — 0858 456 868
+- Email — ceoongvangvina@gmail.com
+- Trụ sở — Thửa đất LK6-01, Khu tái định cư Long Đức, xã Bình An, TP Đồng Nai, Việt Nam
+
+### Câu hỏi thường gặp
+
+#### Golden Bee Vina hiện cung cấp dịch vụ gì?
+
+Golden Bee giới thiệu việc làm cho các vị trí sản xuất, kỹ thuật, văn phòng và quản lý tại các khu công nghiệp ở TP.HCM, Bình Dương và Đồng Nai.
+
+#### Trụ sở chính của công ty đặt ở đâu?
+
+Thửa đất LK6-01, Khu tái định cư Long Đức, xã Bình An, TP Đồng Nai, Việt Nam.
+
+#### Công ty có hỗ trợ đối tác sử dụng tiếng Việt, tiếng Anh và tiếng Trung không?
+
+Có. Golden Bee hỗ trợ trao đổi bằng tiếng Việt, tiếng Anh và tiếng Trung với doanh nghiệp trong nước và doanh nghiệp có vốn đầu tư nước ngoài.
+
+#### Làm thế nào để liên hệ tuyển dụng hoặc tìm việc?
+
+Bạn có thể gọi 0858 456 868, gửi email đến ceoongvangvina@gmail.com hoặc đến văn phòng tại Khu tái định cư Long Đức, xã Bình An, Đồng Nai.
+
+## English
+
+Connecting employers and job seekers.
+
+Golden Bee Vina helps employers hire and job seekers find work in industrial zones across Ho Chi Minh City, Binh Duong and Dong Nai.
+
+### About Golden Bee Vina
+
+Based in Dong Nai, Golden Bee Vina provides employment placement services to businesses and job seekers in industrial zones across Ho Chi Minh City, Binh Duong and Dong Nai. We clarify hiring requirements and introduce candidates to suitable roles.
+
+- Registered name — GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED
+- Charter capital — VND 2,000,000,000
+- Legal representative — Đinh Tiến Triều
+- Headquarters — Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam
+
+### Employment placement
+
+We help employers find candidates and job seekers find roles that match their skills, experience and preferred location.
+
+#### 01 Production and Technical Recruitment
+
+We introduce general workers, production operators and technicians who match a factory’s shift schedules, skill needs and safety requirements.
+
+**Who it is for** — Manufacturing plants, assembly workshops, warehouses, and FDI enterprises across industrial zones in Ho Chi Minh City, Binh Duong, and Dong Nai
+
+**How we help**
+
+- Confirm staffing numbers, shifts, and health and skill requirements
+- Screen candidates for the role and work location
+- Arrange on-site or online interviews
+
+#### 02 Office, Specialist and Management Recruitment
+
+We find candidates for administrative, production coordination, planning, interpreting and supervisory roles based on each company’s needs and working environment.
+
+**Who it is for** — Domestic companies and FDI enterprises seeking operational staff and multilingual talent
+
+**How we help**
+
+- Review job descriptions, language requirements and experience
+- Assess candidates’ skills and career goals
+- Share a shortlist of suitable candidates with the HR team
+
+#### 03 Job Seeker Advice and Placement
+
+We explain the role, location and working environment so job seekers can choose work that fits their skills and preferences.
+
+**Who it is for** — General workers, skilled technicians, recent graduates, and professionals seeking jobs across HCMC, Binh Duong, and Dong Nai industrial zones
+
+**How we help**
+
+- Review work history, skills and preferred locations or shifts
+- Help candidates prepare for interviews and explore suitable roles
+- Introduce candidates to employers with matching openings
+
+#### 04 Hiring Coordination
+
+We work with HR teams to agree on hiring criteria, schedule interviews and follow up as candidates start work.
+
+**Who it is for** — Directors, plant managers, and HR teams streamlining candidate intake and interviewing
+
+**How we help**
+
+- Agree on screening criteria with the employer
+- Schedule interviews and share candidate updates
+- Support communication in Vietnamese, English and Chinese
+
+### From first conversation to starting work
+
+Golden Bee Vina supports employers and candidates in three steps, from discussing their needs to interviewing and starting work.
+
+#### Step 01 — Share your needs
+
+Confirm the details
+
+Employers share open roles, pay and shifts. Job seekers tell us about their experience and the work they want.
+
+#### Step 02 — Shortlist the right fit
+
+Skills and location
+
+Golden Bee screens candidates for the skills required and the practicality of commuting to the workplace.
+
+#### Step 03 — Interview and start work
+
+Follow up through day one
+
+We arrange interviews, clarify employment terms and stay in touch with candidates through their first day.
+
+### Contact Golden Bee
+
+Employers looking to hire and job seekers looking for work can call or email us.
+
+- Hotline — 0858 456 868
+- Email — ceoongvangvina@gmail.com
+- Headquarters — Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam
+
+### Frequently asked questions
+
+#### What services does Golden Bee Vina provide?
+
+Golden Bee focuses on employment placement services, connecting factory, technical, office, and management talent with enterprises across industrial zones in Ho Chi Minh City, Binh Duong, and Dong Nai.
+
+#### Where is the headquarters located?
+
+Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam.
+
+#### Can we communicate in Vietnamese, English or Chinese?
+
+Yes. We communicate with local and foreign-invested businesses in Vietnamese, English and Chinese.
+
+#### How can employers or job seekers get in touch?
+
+Call 0858 456 868 (+84 858 456 868), email ceoongvangvina@gmail.com, or visit our office in Long Duc Resettlement Area, Binh An, Dong Nai.
+
+## 简体中文
+
+为企业寻找合适人才，为求职者介绍合适工作。
+
+金蜂维纳为胡志明市、平阳省和同奈省工业区的企业与求职者提供招聘和就业对接服务。
+
+### 关于金蜂维纳
+
+金蜂维纳总部位于越南同奈省，为胡志明市、平阳省和同奈省工业区的企业与求职者提供职业介绍服务。我们会先了解招聘需求，再向求职者介绍合适的岗位。
+
+- 注册名称 — 金蜂维纳企业解决方案有限公司
+- 注册资本 — 2,000,000,000 越南盾
+- 总经理 — Đinh Tiến Triều
+- 公司总部 — 越南同奈省平安社隆德安置区 LK6-01 地块
+
+### 职业介绍与招聘服务
+
+我们协助企业寻找合适的人选，也帮助求职者根据技能、经验和期望的工作地点选择岗位。
+
+#### 01 生产与技术岗位招聘
+
+根据工厂的班次、技能和安全要求，推荐普工、产线操作员和技术员。
+
+**适用对象** — 位于胡志明市、平阳省及同奈省工业区的制造工厂、装配车间、仓储物流与外资（FDI）企业
+
+**服务内容**
+
+- 确认工厂的招聘人数、班次及健康和技能要求
+- 根据岗位和工作地点筛选简历
+- 为候选人安排现场或线上面试
+
+#### 02 办公、专业及管理岗位招聘
+
+根据企业的岗位要求和工作环境，推荐行政、生产协调、计划、口译及基层主管等岗位的候选人。
+
+**适用对象** — 需要运营专员及越/英/中多语种沟通人才的本地与外资企业
+
+**服务内容**
+
+- 了解岗位职责、语言要求和工作经验要求
+- 初步评估候选人的专业能力和职业意向
+- 向企业人力资源部门提供合适的候选人名单
+
+#### 03 求职咨询与职业介绍
+
+向求职者介绍岗位职责、工作地点和工作环境，帮助他们选择符合自身能力和意愿的工作。
+
+**适用对象** — 在胡志明市、平阳省及同奈省工业区寻找稳定工作的普工、技术工人、应届毕业生及职场人士
+
+**服务内容**
+
+- 了解求职者的工作经历、技能和期望的地点及班次
+- 协助准备面试，建议适合的岗位
+- 向有相应岗位需求的企业推荐候选人
+
+#### 04 招聘流程协调
+
+与企业人力资源部门确认招聘标准、安排面试并跟进入职情况。
+
+**适用对象** — 希望提升候选人对接与面试效率的企业管理层、厂长及 HR 团队
+
+**服务内容**
+
+- 与企业确认简历筛选标准
+- 安排面试并及时反馈候选人进展
+- 提供越南语、英语和中文沟通支持
+
+### 从沟通需求到入职
+
+金蜂维纳通过三个步骤协助企业与求职者沟通需求、筛选简历并安排面试和入职。
+
+#### 步骤 01 — 沟通需求
+
+确认需求信息
+
+企业说明招聘岗位、薪资和班次。求职者介绍工作经验和意向岗位。
+
+#### 步骤 02 — 精准初筛
+
+考虑技能与地点
+
+金蜂维纳根据岗位要求、技能和通勤情况筛选候选人。
+
+#### 步骤 03 — 面试与入职
+
+跟进入职情况
+
+我们安排面试，说明工作条件，并跟进候选人的入职情况。
+
+### 联系金蜂维纳
+
+企业招聘或个人求职，都可以通过电话或邮件联系我们。
+
+- 联系电话 — 0858 456 868
+- 企业邮箱 — ceoongvangvina@gmail.com
+- 公司地址 — 越南同奈省平安社隆德安置区 LK6-01 地块
+
+### 常见问题
+
+#### 金蜂维纳提供哪些服务？
+
+我们为胡志明市、平阳省和同奈省工业区的企业推荐生产、技术、办公及管理岗位的候选人。
+
+#### 公司总部位于哪里？
+
+越南同奈省平安社隆德安置区 LK6-01 地块。
+
+#### 可以用越南语、英语或中文沟通吗？
+
+可以。我们为本地和外资企业提供越南语、英语和中文沟通支持。
+
+#### 用工企业或求职者如何直接联系？
+
+请直接致电 0858 456 868、发送邮件至 ceoongvangvina@gmail.com，或前往隆德安置区总部咨询。

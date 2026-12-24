@@ -43,7 +43,7 @@ export function MobileBottomDock({ locale }: MobileBottomDockProps) {
   return (
     <nav
       className={styles.dockWrapper}
-      aria-label="Mobile section navigation"
+      aria-label={t.nav.mobileNavigation}
       data-ui-panel="true"
     >
       <div className={styles.dock} data-liquid-glass="true">

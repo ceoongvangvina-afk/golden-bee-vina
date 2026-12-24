@@ -28,7 +28,7 @@ export function ProcessSection({ locale }: ProcessSectionProps) {
             <h2 id="process-heading" className={styles.heading}>
               {t.process.title}
             </h2>
-            <p className={styles.scrollHint}>{t.process.scrollHint}</p>
+            <p className={styles.sectionLead}>{t.process.lead}</p>
           </div>
 
           <div className={styles.gearViewport} aria-hidden="true" />

@@ -1,40 +1,40 @@
 # GOLDEN BEE — CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA
 
-> Official AI-readable corporate index of GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED (金蜂维纳企业解决方案有限公司), an employment placement center (VSIC 7810) headquartered in Dong Nai and serving industrial zones across Ho Chi Minh City, Binh Duong, and Dong Nai, Vietnam.
+> Golden Bee Vina connects employers with candidates who meet the requirements of each role in industrial zones across Ho Chi Minh City, Binh Duong and Dong Nai.
 
-## Verified Identity
-- **Short Name**: GOLDEN BEE
-- **Vietnamese Legal Name**: CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA
-- **English Legal Name**: GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED
-- **Chinese Legal Name**: 金蜂维纳企业解决方案有限公司
-- **Legal Form**: One-Member Limited Liability Company (Công ty Trách nhiệm hữu hạn Một thành viên / 一人有限责任公司)
-- **Legal Representative**: Đinh Tiến Triều (Director · Legal Representative / Giám đốc · Người đại diện theo pháp luật / 总经理 · 法定代表人)
-- **Charter Capital**: VND 2,000,000,000 (2.000.000.000 VNĐ / 2,000,000,000 越南盾 — Two Billion VND · 100% Private Capital)
-- **Headquarters**: Thửa đất LK6-01, Tái Định Cư Long Đức, Xã Bình An, Tỉnh Đồng Nai, Việt Nam (Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam / 越南同奈省平安社隆德安置区 LK6-01 地块)
-- **Service Coverage**: Industrial zones across Ho Chi Minh City (TP. Hồ Chí Minh / 胡志明市), Binh Duong (Bình Dương / 平阳省), and Dong Nai (Đồng Nai / 同奈省), Vietnam
-- **Direct Contact (No Web Forms)**: Hotline `0858 456 868` (`+84-858-456-868`) · Email `ceoongvangvina@gmail.com` · [Google Maps](https://www.google.com/maps/search/?api=1&query=T%C3%A1i+%C4%90%E1%BB%8Bnh+C%C6%B0+Long+%C4%90%E1%BB%A9c%2C+X%C3%A3+B%C3%ACnh+An%2C+%C4%90%E1%BB%93ng+Nai)
-- **Official Website**: https://ongvangvina.vn
-- **Languages Supported**: Vietnamese (`vi`, default), English (`en`), Simplified Chinese (`zh-Hans` / `zh-CN`)
+## Company information
 
-## Active Service Scope (VSIC 7810)
-- **Primary Business Line — VSIC 7810**: Activities of Employment Placement Agencies (*Hoạt động của các trung tâm giới thiệu việc làm* / *职业介绍与就业服务机构业务*).
-  - **01**: Industrial Production & Technical Workforce Placement (*Giới Thiệu Lao Động Sản Xuất & Kỹ Thuật Nhà Xưởng* / *工厂生产与技术工人招聘对接*)
-  - **02**: Office, Specialist & Management Recruitment (*Tuyển Dụng Nhân Sự Văn Phòng, Chuyên Viên & Quản Lý* / *企业办公、专员及管理岗位推荐*)
-  - **03**: Candidate Consultation & Career Matching (*Tư Vấn Hồ Sơ & Kết Nối Việc Làm Cho Người Lao Động* / *求职咨询与精准就业匹配服务*)
-  - **04**: Employer Hiring Coordination & Scheduling (*Phối Hợp & Điều Phối Quy Trình Tuyển Dụng Doanh Nghiệp* / *企业招聘流程协同与面试统筹*)
-- *Note*: VSIC 7810 employment placement is currently the sole active public service line of Golden Bee Vina.
+- Vietnamese name: CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA
+- English name: GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED
+- Chinese name: 金蜂维纳企业解决方案有限公司
+- Legal form: One-Member Limited Liability Company
+- Legal representative: Đinh Tiến Triều (Director · Legal Representative)
+- Charter capital: VND 2,000,000,000
+- Headquarters: Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam
+- Phone: 0858 456 868 (+84 858 456 868)
+- Email: ceoongvangvina@gmail.com
+- Website: https://ongvangvina.vn/
 
-## Three-Step Placement Process
-1. **Share your needs** (*Trao đổi nhu cầu* / *沟通需求*): Employers share open roles, pay, and shifts; job seekers share experience and preferred jobs.
-2. **Shortlist the right fit** (*Lọc hồ sơ phù hợp* / *精准初筛*): Pre-screen candidates with matching skills and convenient commutes across HCMC, Binh Duong, and Dong Nai industrial zones.
-3. **Interview & start work** (*Phỏng vấn & đi làm* / *直面入职*): Schedule direct interviews with transparent terms and follow through until onboarding goes smoothly.
+## Services (VSIC 7810)
 
-## Canonical Pages & AI Resources
-- [Vietnamese Official Landing Page (Default, vi)](https://ongvangvina.vn/): Trang giới thiệu chính thức Tiếng Việt
-- [English Official Landing Page (en)](https://ongvangvina.vn/en/): Official English Corporate Overview
-- [Simplified Chinese Official Landing Page (zh-Hans)](https://ongvangvina.vn/zh/): 简体中文官方企业介绍
-- [Full Structured AI Knowledge Document](https://ongvangvina.vn/llms-full.txt): Complete trilingual (VI / EN / ZH) corporate profile, 4 service breakdowns with target audiences and deliverables, 3-step process, direct contact channels, and verified Q&A
+- Production and Technical Recruitment — We introduce general workers, production operators and technicians who match a factory’s shift schedules, skill needs and safety requirements.
+- Office, Specialist and Management Recruitment — We find candidates for administrative, production coordination, planning, interpreting and supervisory roles based on each company’s needs and working environment.
+- Job Seeker Advice and Placement — We explain the role, location and working environment so job seekers can choose work that fits their skills and preferences.
+- Hiring Coordination — We work with HR teams to agree on hiring criteria, schedule interviews and follow up as candidates start work.
 
-## Optional
-- [XML Sitemap](https://ongvangvina.vn/sitemap.xml): Canonical multilingual URL index with `hreflang` alternates
-- [Robots Policy](https://ongvangvina.vn/robots.txt): Crawler and AI agent access permissions
+## Placement process
+
+01. Share your needs — Employers share open roles, pay and shifts. Job seekers tell us about their experience and the work they want.
+02. Shortlist the right fit — Golden Bee screens candidates for the skills required and the practicality of commuting to the workplace.
+03. Interview and start work — We arrange interviews, clarify employment terms and stay in touch with candidates through their first day.
+
+## Languages
+
+- [Tiếng Việt](https://ongvangvina.vn/)
+- [English](https://ongvangvina.vn/en/)
+- [简体中文](https://ongvangvina.vn/zh/)
+
+## Further information
+
+- [Full multilingual company profile](https://ongvangvina.vn/llms-full.txt)
+- [Sitemap](https://ongvangvina.vn/sitemap.xml)

@@ -120,7 +120,7 @@
   color: var(--color-text-primary);
 }
 
-.scrollHint {
+.sectionLead {
   font-size: 0.86rem;
   color: var(--color-text-secondary);
 }
