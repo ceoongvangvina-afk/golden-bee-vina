@@ -1,6 +1,6 @@
 import type { LocaleCode } from '../types/i18n.types';
 
-const DEFAULT_FALLBACK_SITE_URL = 'https://goldenbeevina.vn';
+const DEFAULT_FALLBACK_SITE_URL = 'https://ongvangvina.vn';
 
 function resolveSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();

@@ -13,7 +13,7 @@
 - **Headquarters**: Thửa đất LK6-01, Tái Định Cư Long Đức, Xã Bình An, Tỉnh Đồng Nai, Việt Nam (Plot LK6-01, Long Duc Resettlement Area, Binh An Commune, Dong Nai, Vietnam / 越南同奈省平安社隆德安置区 LK6-01 地块)
 - **Service Coverage**: Industrial zones across Ho Chi Minh City (TP. Hồ Chí Minh / 胡志明市), Binh Duong (Bình Dương / 平阳省), and Dong Nai (Đồng Nai / 同奈省), Vietnam
 - **Direct Contact (No Web Forms)**: Hotline `0858 456 868` (`+84-858-456-868`) · Email `ceoongvangvina@gmail.com` · [Google Maps](https://www.google.com/maps/search/?api=1&query=T%C3%A1i+%C4%90%E1%BB%8Bnh+C%C6%B0+Long+%C4%90%E1%BB%A9c%2C+X%C3%A3+B%C3%ACnh+An%2C+%C4%90%E1%BB%93ng+Nai)
-- **Official Website**: https://goldenbeevina.vn
+- **Official Website**: https://ongvangvina.vn
 - **Languages Supported**: Vietnamese (`vi`, default), English (`en`), Simplified Chinese (`zh-Hans` / `zh-CN`)
 
 ## Active Service Scope (VSIC 7810)
@@ -30,11 +30,11 @@
 3. **Interview & start work** (*Phỏng vấn & đi làm* / *直面入职*): Schedule direct interviews with transparent terms and follow through until onboarding goes smoothly.
 
 ## Canonical Pages & AI Resources
-- [Vietnamese Official Landing Page (Default, vi)](https://goldenbeevina.vn/): Trang giới thiệu chính thức Tiếng Việt
-- [English Official Landing Page (en)](https://goldenbeevina.vn/en/): Official English Corporate Overview
-- [Simplified Chinese Official Landing Page (zh-Hans)](https://goldenbeevina.vn/zh/): 简体中文官方企业介绍
-- [Full Structured AI Knowledge Document](https://goldenbeevina.vn/llms-full.txt): Complete trilingual (VI / EN / ZH) corporate profile, 4 service breakdowns with target audiences and deliverables, 3-step process, direct contact channels, and verified Q&A
+- [Vietnamese Official Landing Page (Default, vi)](https://ongvangvina.vn/): Trang giới thiệu chính thức Tiếng Việt
+- [English Official Landing Page (en)](https://ongvangvina.vn/en/): Official English Corporate Overview
+- [Simplified Chinese Official Landing Page (zh-Hans)](https://ongvangvina.vn/zh/): 简体中文官方企业介绍
+- [Full Structured AI Knowledge Document](https://ongvangvina.vn/llms-full.txt): Complete trilingual (VI / EN / ZH) corporate profile, 4 service breakdowns with target audiences and deliverables, 3-step process, direct contact channels, and verified Q&A
 
 ## Optional
-- [XML Sitemap](https://goldenbeevina.vn/sitemap.xml): Canonical multilingual URL index with `hreflang` alternates
-- [Robots Policy](https://goldenbeevina.vn/robots.txt): Crawler and AI agent access permissions
+- [XML Sitemap](https://ongvangvina.vn/sitemap.xml): Canonical multilingual URL index with `hreflang` alternates
+- [Robots Policy](https://ongvangvina.vn/robots.txt): Crawler and AI agent access permissions

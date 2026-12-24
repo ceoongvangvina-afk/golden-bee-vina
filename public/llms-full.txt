@@ -1,6 +1,6 @@
 # GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED — Full AI Knowledge Profile
 
-> Comprehensive trilingual (`EN / VI / ZH`) AI-readable knowledge profile for **GOLDEN BEE** (**CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA** / **金蜂维纳企业解决方案有限公司**), an employment placement center (`VSIC 7810`) headquartered in Dong Nai and serving industrial zones across Ho Chi Minh City, Binh Duong, and Dong Nai, Vietnam. Official website: https://goldenbeevina.vn
+> Comprehensive trilingual (`EN / VI / ZH`) AI-readable knowledge profile for **GOLDEN BEE** (**CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA** / **金蜂维纳企业解决方案有限公司**), an employment placement center (`VSIC 7810`) headquartered in Dong Nai and serving industrial zones across Ho Chi Minh City, Binh Duong, and Dong Nai, Vietnam. Official website: https://ongvangvina.vn
 
 ## 1. Corporate Identity & Direct Contact (Verified Public Facts)
 
@@ -30,7 +30,7 @@
   - EN: Industrial zones across Ho Chi Minh City, Binh Duong, and Dong Nai, Vietnam
   - VI: Các khu công nghiệp Hồ Chí Minh, Bình Dương, Đồng Nai, Việt Nam
   - ZH: 越南胡志明市、平阳省及同奈省各大工业区
-- **Official Website**: https://goldenbeevina.vn
+- **Official Website**: https://ongvangvina.vn
 - **Operating Languages**: Vietnamese (`vi`, default), English (`en`), Simplified Chinese (`zh-CN` / `hreflang: zh-Hans`)
 
 ### Direct Contact Channels (No Web Forms)
@@ -221,9 +221,9 @@ Golden Bee Vina’s sole active public business line is its primary registered e
 ## 5. Website Structure, Canonical Routes & Discovery Endpoints
 
 ### Canonical Multilingual Pages
-- **Vietnamese (Default · `lang="vi"` · `hreflang="vi"` / `x-default`)**: https://goldenbeevina.vn/
-- **English (`lang="en"` · `hreflang="en"`)**: https://goldenbeevina.vn/en/
-- **Simplified Chinese (`lang="zh-CN"` · `hreflang="zh-Hans"`)**: https://goldenbeevina.vn/zh/
+- **Vietnamese (Default · `lang="vi"` · `hreflang="vi"` / `x-default`)**: https://ongvangvina.vn/
+- **English (`lang="en"` · `hreflang="en"`)**: https://ongvangvina.vn/en/
+- **Simplified Chinese (`lang="zh-CN"` · `hreflang="zh-Hans"`)**: https://ongvangvina.vn/zh/
 
 ### Page Chapters (Shared Across All Locales)
 - `#hero` — Overview / Tổng quan / 总览
@@ -233,7 +233,7 @@ Golden Bee Vina’s sole active public business line is its primary registered e
 - `#contact` — Contact / Liên hệ / 联系
 
 ### Discovery & Machine-Readable Endpoints
-- **AI Discovery Index**: https://goldenbeevina.vn/llms.txt
-- **Full AI Knowledge Profile**: https://goldenbeevina.vn/llms-full.txt
-- **XML Sitemap**: https://goldenbeevina.vn/sitemap.xml
-- **Robots Policy**: https://goldenbeevina.vn/robots.txt
+- **AI Discovery Index**: https://ongvangvina.vn/llms.txt
+- **Full AI Knowledge Profile**: https://ongvangvina.vn/llms-full.txt
+- **XML Sitemap**: https://ongvangvina.vn/sitemap.xml
+- **Robots Policy**: https://ongvangvina.vn/robots.txt
