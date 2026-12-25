@@ -1,4 +1,5 @@
 import type {
+  AboutPillar,
   BusinessLineRegistration,
   CompanyProfile,
   FaqItem,
@@ -319,6 +320,180 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
     },
   },
 ];
+
+export const ABOUT_PILLARS: readonly AboutPillar[] = [
+  {
+    id: 'about-us',
+    indexCode: '01',
+    icon: 'building',
+    linkedLayer: null,
+    label: {
+      vi: 'Về chúng tôi',
+      en: 'About us',
+      zh: '关于我们',
+    },
+    heading: {
+      vi: 'Về Golden Bee Vina',
+      en: 'About Golden Bee Vina',
+      zh: '关于金蜂维纳',
+    },
+    summary: {
+      vi: 'Đặt trụ sở tại Đồng Nai, Công ty TNHH Giải Pháp Doanh Nghiệp Ong Vàng Vina (Golden Bee) hoạt động trong lĩnh vực giới thiệu việc làm, kết nối doanh nghiệp tuyển dụng và người lao động tại các khu công nghiệp ở TP.HCM, Bình Dương và Đồng Nai. Chúng tôi làm việc trực tiếp, trao đổi rõ yêu cầu từ đầu để giúp doanh nghiệp tìm đúng người và người lao động chọn được công việc ổn định.',
+      en: 'Headquartered in Dong Nai, Golden Bee Vina Business Solutions Company Limited (Golden Bee) provides employment placement services connecting recruiting businesses and workers across industrial zones in Ho Chi Minh City, Binh Duong and Dong Nai. We work directly with both sides and clarify expectations upfront so employers hire the right people and workers step into stable roles.',
+      zh: '金蜂维纳企业解决方案有限公司（Golden Bee）总部位于越南同奈省，专注职业介绍服务，连接胡志明市、平阳省和同奈省各大工业区的用工企业与求职者。我们坚持直接沟通、前期明确岗位要求，帮助企业找到合适人才，也协助求职者获得稳定工作。',
+    },
+    showLegalFacts: true,
+  },
+  {
+    id: 'vision',
+    indexCode: '02',
+    icon: 'compass',
+    linkedLayer: 'bee',
+    label: {
+      vi: 'Tầm nhìn',
+      en: 'Vision',
+      zh: '企业愿景',
+    },
+    heading: {
+      vi: 'Trở thành cầu nối nhân lực đáng tin cậy tại các khu công nghiệp phía Nam',
+      en: 'To become a trusted workforce bridge across Southern Vietnam industrial zones',
+      zh: '成为越南南部工业区值得信赖的人才对接桥梁',
+    },
+    summary: {
+      vi: 'Xây dựng trung tâm giới thiệu việc làm uy tín tại vùng kinh tế công nghiệp TP.HCM, Bình Dương và Đồng Nai — nơi doanh nghiệp trong nước lẫn nhà máy FDI luôn yên tâm khi cần bổ sung nhân lực, và người lao động dễ dàng tiếp cận cơ hội nghề nghiệp rõ ràng, bền vững.',
+      en: 'We aim to build a dependable employment placement center across the Ho Chi Minh City, Binh Duong and Dong Nai industrial corridor — where domestic companies and FDI plants can rely on steady hiring support, and workers can access clear, sustainable job opportunities.',
+      zh: '致力于在胡志明市、平阳省和同奈省工业经济带打造值得信赖的职业介绍中心——让本地企业与外资（FDI）工厂在补充人力时省心可靠，让求职者轻松对接清晰、稳定的就业机会。',
+    },
+  },
+  {
+    id: 'mission',
+    indexCode: '03',
+    icon: 'target',
+    linkedLayer: 'gear',
+    label: {
+      vi: 'Sứ mệnh',
+      en: 'Mission',
+      zh: '企业使命',
+    },
+    heading: {
+      vi: 'Đúng người cho doanh nghiệp, đúng việc cho người lao động',
+      en: 'The right people for employers, the right roles for workers',
+      zh: '为企业匹配合适人才，为劳动者对接合适岗位',
+    },
+    summary: {
+      vi: 'Chúng tôi tạo ra kết nối thực chất giữa nhu cầu vận hành của nhà máy, doanh nghiệp với năng lực và nguyện vọng công việc của từng ứng viên.',
+      en: 'We create practical matches between the operational needs of factories and businesses and the real skills and goals of each candidate.',
+      zh: '我们将工厂和企业的实际用工需求与每位求职者的技能和就业意向务实对接。',
+    },
+    missionItems: [
+      {
+        id: 'for-employers',
+        title: {
+          vi: 'Với doanh nghiệp',
+          en: 'For employers',
+          zh: '面向企业',
+        },
+        description: {
+          vi: 'Lắng nghe kỹ nhu cầu ca kíp, tay nghề và môi trường làm việc để sàng lọc sẵn ứng viên phù hợp, rút ngắn thời gian tuyển dụng và ổn định vận hành.',
+          en: 'Listen carefully to shift schedules, skill needs and workplace standards to pre-screen fitting candidates, shorten hiring cycles and stabilize operations.',
+          zh: '深入了解班次安排、技能要求与工作环境，提前筛选适配候选人，缩短招聘周期并助力稳健运营。',
+        },
+      },
+      {
+        id: 'for-workers',
+        title: {
+          vi: 'Với người lao động',
+          en: 'For job seekers',
+          zh: '面向求职者',
+        },
+        description: {
+          vi: 'Cung cấp thông tin vị trí, chế độ và địa điểm làm việc minh bạch, đồng hành từ lúc tư vấn hồ sơ đến khi nhận việc thuận lợi.',
+          en: 'Provide clear role details, employment terms and workplace locations, supporting candidates from initial consultation through a smooth start.',
+          zh: '提供透明的岗位信息、待遇条件与工作地点说明，从简历咨询到顺利入职全程陪伴支持。',
+        },
+      },
+    ],
+  },
+  {
+    id: 'core-values',
+    indexCode: '04',
+    icon: 'shieldCheck',
+    linkedLayer: 'factory',
+    label: {
+      vi: 'Giá trị cốt lõi',
+      en: 'Core values',
+      zh: '核心价值观',
+    },
+    heading: {
+      vi: '4 nguyên tắc trong từng kết nối',
+      en: '4 principles behind every placement',
+      zh: '每一次人才对接坚持的四项原则',
+    },
+    summary: {
+      vi: 'Mọi hoạt động tư vấn và giới thiệu việc làm tại Golden Bee Vina đều dựa trên 4 giá trị xuyên suốt.',
+      en: 'Every consultation and placement at Golden Bee Vina is guided by four consistent principles.',
+      zh: '金蜂维纳的每一项求职咨询与岗位推荐均围绕以下四项核心原则开展。',
+    },
+    coreValues: [
+      {
+        id: 'transparency',
+        title: {
+          vi: 'Minh bạch',
+          en: 'Transparency',
+          zh: '公开透明',
+        },
+        description: {
+          vi: 'Thông tin công việc, yêu cầu tuyển dụng và quyền lợi được trao đổi rõ ràng giữa các bên.',
+          en: 'Job details, hiring criteria and employment terms are communicated openly to all parties.',
+          zh: '岗位详情、招聘要求与薪资福利在各方之间清晰透明沟通。',
+        },
+      },
+      {
+        id: 'accuracy',
+        title: {
+          vi: 'Chính xác',
+          en: 'Accuracy',
+          zh: '精准匹配',
+        },
+        description: {
+          vi: 'Ưu tiên sự phù hợp thực tế về kỹ năng, ca làm và khoảng cách đi lại thay vì giới thiệu đại trà.',
+          en: 'Prioritize practical alignment on skills, shifts and commute distance over mass referrals.',
+          zh: '重视技能、班次与通勤距离的实际匹配，不做盲目推荐。',
+        },
+      },
+      {
+        id: 'dedication',
+        title: {
+          vi: 'Tận tâm',
+          en: 'Dedication',
+          zh: '用心服务',
+        },
+        description: {
+          vi: 'Hỗ trợ sát sao cho cả bộ phận nhân sự doanh nghiệp lẫn ứng viên trong suốt quá trình phỏng vấn.',
+          en: 'Stay responsive and supportive for both HR teams and candidates throughout interviews.',
+          zh: '在面试与对接全流程中，细心服务企业人事团队与每一位候选人。',
+        },
+      },
+      {
+        id: 'partnership',
+        title: {
+          vi: 'Đồng hành',
+          en: 'Partnership',
+          zh: '长期同行',
+        },
+        description: {
+          vi: 'Hướng tới mối quan hệ hợp tác lâu dài cùng doanh nghiệp và sự ổn định nghề nghiệp của người lao động.',
+          en: 'Focus on lasting employer partnerships and long-term career stability for workers.',
+          zh: '着眼于与企业建立长期合作关系，助力劳动者实现稳定职业发展。',
+        },
+      },
+    ],
+  },
+];
+
+export function getAboutPillars(): readonly AboutPillar[] {
+  return ABOUT_PILLARS;
+}
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {

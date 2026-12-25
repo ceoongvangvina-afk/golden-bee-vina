@@ -21,7 +21,7 @@ export interface ServiceClusterController {
   update(
     elapsed: number,
     dt: number,
-    selectedModuleId: ServiceModuleId | null,
+    serviceProgress: number,
     hoveredModuleId: ServiceModuleId | null,
     reducedMotion: boolean
   ): void;
@@ -184,16 +184,15 @@ export function createServiceCluster(
   const hitboxMat = new THREE.MeshBasicMaterial({ visible: false });
   extraMaterials.push(hitboxMat);
 
-  const orbitRadiusX = 3.25;
-  const orbitRadiusZ = 2.05;
+  // Symmetrical circular turntable orbit so each active service sculpture glides cleanly front-center.
+  const orbitRadius = 2.65;
 
   modules.forEach((mod, index) => {
-    // Distribute active modules dynamically around the central core (supports future additions).
     const angle = (index / modules.length) * Math.PI * 2 + Math.PI / 4;
     const pos = new THREE.Vector3(
-      Math.cos(angle) * orbitRadiusX,
-      Math.sin(angle * 2) * 0.25,
-      Math.sin(angle) * orbitRadiusZ
+      Math.cos(angle) * orbitRadius,
+      Math.sin(angle * 2) * 0.18,
+      Math.sin(angle) * orbitRadius
     );
 
     const nodeGroup = new THREE.Group();
@@ -247,6 +246,12 @@ export function createServiceCluster(
     hitboxes.push(hitbox);
   });
 
+  let currentTurntableYaw = -Math.PI / 4;
+  const gaussian = (x: number, center: number, spread: number): number => {
+    const d = x - center;
+    return Math.exp(-(d * d) / (2 * spread * spread));
+  };
+
   return {
     group,
     hitboxes,
@@ -262,40 +267,49 @@ export function createServiceCluster(
     update(
       elapsed: number,
       dt: number,
-      selectedModuleId: ServiceModuleId | null,
+      serviceProgress: number,
       hoveredModuleId: ServiceModuleId | null,
       reducedMotion: boolean
     ): void {
       const motionScale = reducedMotion ? 0.2 : 1.0;
-      const damp = 1 - Math.exp(-6 * dt);
+      const damp = 1 - Math.exp(-5.8 * dt);
+      const clampedProgress = Math.max(0, Math.min(1, serviceProgress));
+      const maxIndex = Math.max(1, nodes.length - 1);
+      const continuousIndex = clampedProgress * maxIndex;
+
+      // Rotate the entire 4-node cluster like a precision watch turntable so the active sculpture
+      // glides front-and-center (+Z) smoothly with horizontal scroll progress.
+      const targetYaw = continuousIndex * (Math.PI / 2) - Math.PI / 4;
+      currentTurntableYaw += (targetYaw - currentTurntableYaw) * damp;
+      group.rotation.y = currentTurntableYaw;
 
       coreSpire.rotation.y = elapsed * 0.7 * motionScale;
       coreSpire.position.y = 0.74 + Math.sin(elapsed * 2.0) * 0.09 * motionScale;
       coreRing.rotation.y = -elapsed * 0.22 * motionScale;
 
-      for (const node of nodes) {
-        const isSelected = selectedModuleId === node.id;
+      nodes.forEach((node, idx) => {
+        const proximityFocus = gaussian(continuousIndex, idx, 0.56);
         const isHovered = hoveredModuleId === node.id;
-        const activeBoost = isSelected ? 1.0 : isHovered ? 0.6 : 0;
+        const activeBoost = Math.max(proximityFocus, isHovered ? 0.72 : 0);
 
         const targetY =
           node.basePosition.y +
-          Math.sin(elapsed * 1.4 + node.orbitAngle) * 0.1 * motionScale +
-          activeBoost * 0.45;
+          Math.sin(elapsed * 1.4 + node.orbitAngle) * 0.09 * motionScale +
+          activeBoost * 0.52;
         node.group.position.y += (targetY - node.group.position.y) * damp;
 
-        const targetScale = 1 + activeBoost * 0.14;
+        const targetScale = 0.94 + activeBoost * 0.24;
         const nextScale = node.group.scale.x + (targetScale - node.group.scale.x) * damp;
         node.group.scale.setScalar(nextScale);
 
-        const spinSpeed = (0.28 + activeBoost * 0.85) * motionScale;
+        const spinSpeed = (0.28 + activeBoost * 0.9) * motionScale;
         node.ringMesh.rotation.y += spinSpeed * dt;
-        node.coreSculpture.rotation.y += (0.35 + activeBoost * 0.5) * motionScale * dt;
+        node.coreSculpture.rotation.y += (0.35 + activeBoost * 0.55) * motionScale * dt;
 
-        const targetEmissive = isSelected ? 1.2 : isHovered ? 0.78 : 0.25;
+        const targetEmissive = 0.22 + activeBoost * 0.88;
         node.rimMaterial.emissiveIntensity +=
           (targetEmissive - node.rimMaterial.emissiveIntensity) * damp;
-      }
+      });
     },
     dispose(): void {
       for (const geo of geometries) {

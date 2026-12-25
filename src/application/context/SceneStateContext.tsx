@@ -19,8 +19,12 @@ import type { SmoothScrollController } from '../scroll/SmoothScrollController';
 export interface SceneStateContextValue {
   readonly activeChapter: SceneChapterId;
   readonly scrollProgressRef: MutableRefObject<number>;
+  readonly scrollVelocityRef: MutableRefObject<number>;
   readonly stageTimelineRef: MutableRefObject<number>;
   readonly aboutExplodeRef: MutableRefObject<number>;
+  readonly aboutProgressRef: MutableRefObject<number>;
+  readonly serviceProgressRef: MutableRefObject<number>;
+  readonly processProgressRef: MutableRefObject<number>;
   readonly scrollControllerRef: MutableRefObject<SmoothScrollController | null>;
   readonly selectedModuleId: ServiceModuleId | null;
   readonly hoveredModuleId: ServiceModuleId | null;
@@ -54,8 +58,12 @@ interface SceneStateProviderProps {
 export function SceneStateProvider({ children }: SceneStateProviderProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const scrollProgressRef = useRef<number>(0);
+  const scrollVelocityRef = useRef<number>(0);
   const stageTimelineRef = useRef<number>(0);
   const aboutExplodeRef = useRef<number>(0);
+  const aboutProgressRef = useRef<number>(0);
+  const serviceProgressRef = useRef<number>(0);
+  const processProgressRef = useRef<number>(0);
   const scrollControllerRef = useRef<SmoothScrollController | null>(null);
 
   const [activeChapter, setActiveChapterState] = useState<SceneChapterId>('hero');
@@ -74,6 +82,9 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
     setActiveChapterState((prev) => (prev === chapter ? prev : chapter));
     if (chapter !== 'services') {
       setHoveredModuleId(null);
+    }
+    if (chapter !== 'about') {
+      setHighlightedEmblemLayer(null);
     }
   }, []);
 
@@ -104,6 +115,7 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
   // Unified conflict-free navigation helpers: update target state + locked smooth rAF scroll.
   const navigateToChapter = useCallback((chapter: SceneChapterId) => {
     setActiveChapterState(chapter);
+    setHighlightedEmblemLayer(null);
     const controller = scrollControllerRef.current;
     if (controller) {
       controller.scrollToY(controller.getChapterTargetY(chapter));
@@ -118,6 +130,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
     }
     setActiveChapterState('services');
     setSelectedModuleId(moduleId);
+    const maxIdx = Math.max(1, modules.length - 1);
+    serviceProgressRef.current = index / maxIdx;
     const controller = scrollControllerRef.current;
     if (controller) {
       controller.scrollToY(controller.getServiceBeatTargetY(index));
@@ -138,8 +152,12 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
     () => ({
       activeChapter,
       scrollProgressRef,
+      scrollVelocityRef,
       stageTimelineRef,
       aboutExplodeRef,
+      aboutProgressRef,
+      serviceProgressRef,
+      processProgressRef,
       scrollControllerRef,
       selectedModuleId,
       hoveredModuleId,

@@ -35,8 +35,13 @@ export interface EngineExternalState {
 export interface ThreeStageEngineOptions {
   readonly canvas: HTMLCanvasElement;
   readonly initialState: EngineExternalState;
+  readonly getScrollVelocity: () => number;
+  readonly decayScrollVelocity: (factor: number) => void;
   readonly getStageTimeline: () => number;
   readonly getAboutExplodeFactor: () => number;
+  readonly getAboutProgress: () => number;
+  readonly getServiceProgress: () => number;
+  readonly getProcessProgress: () => number;
   readonly callbacks: InteractionCallbacks;
   readonly onContextLost: () => void;
   readonly onReady: () => void;
@@ -73,15 +78,25 @@ export class ThreeStageEngine {
   private lastViewportHeight: number;
 
   private readonly canvas: HTMLCanvasElement;
+  private readonly getScrollVelocity: () => number;
+  private readonly decayScrollVelocity: (factor: number) => void;
   private readonly getStageTimeline: () => number;
   private readonly getAboutExplodeFactor: () => number;
+  private readonly getAboutProgress: () => number;
+  private readonly getServiceProgress: () => number;
+  private readonly getProcessProgress: () => number;
   private readonly onContextLostCallback: () => void;
 
   constructor(options: ThreeStageEngineOptions) {
     this.canvas = options.canvas;
     this.state = { ...options.initialState };
+    this.getScrollVelocity = options.getScrollVelocity;
+    this.decayScrollVelocity = options.decayScrollVelocity;
     this.getStageTimeline = options.getStageTimeline;
     this.getAboutExplodeFactor = options.getAboutExplodeFactor;
+    this.getAboutProgress = options.getAboutProgress;
+    this.getServiceProgress = options.getServiceProgress;
+    this.getProcessProgress = options.getProcessProgress;
     this.onContextLostCallback = options.onContextLost;
 
     const width = window.innerWidth;
@@ -305,18 +320,23 @@ export class ThreeStageEngine {
       this.interaction.update(dt, this.state.activeChapter);
 
       const isMobile = window.innerWidth < MOBILE_BREAKPOINT_PX;
-      const focusedModulePos = this.state.selectedModuleId
-        ? this.serviceCluster.getModuleWorldPosition(this.state.selectedModuleId)
-        : null;
+      const scrollVelocity = this.getScrollVelocity();
+      this.decayScrollVelocity(Math.exp(-7.2 * dt));
+
+      const stageTimeline = this.getStageTimeline();
+      const aboutProgress = this.getAboutProgress();
+      const serviceProgress = this.getServiceProgress();
+      const processProgress = this.getProcessProgress();
 
       this.cameraChoreographer.update(
         dt,
-        this.getStageTimeline(),
+        stageTimeline,
+        aboutProgress,
+        serviceProgress,
+        processProgress,
         isMobile,
         this.interaction.pointerNdc.x,
         this.interaction.pointerNdc.y,
-        focusedModulePos,
-        this.state.selectedModuleId,
         this.state.prefersReducedMotion
       );
 
@@ -341,6 +361,8 @@ export class ThreeStageEngine {
             this.elapsedSeconds,
             dt,
             this.getAboutExplodeFactor(),
+            aboutProgress,
+            scrollVelocity,
             this.state.highlightedEmblemLayer,
             this.state.prefersReducedMotion,
             this.pulseBoost,
@@ -359,6 +381,7 @@ export class ThreeStageEngine {
           dt,
           this.interaction.pointerNdc.x * 7.5,
           this.interaction.pointerNdc.y * 4.5,
+          scrollVelocity,
           this.state.prefersReducedMotion
         );
       }
@@ -368,7 +391,7 @@ export class ThreeStageEngine {
         this.serviceCluster.update(
           this.elapsedSeconds,
           dt,
-          this.state.selectedModuleId,
+          serviceProgress,
           this.state.hoveredModuleId,
           this.state.prefersReducedMotion
         );
@@ -379,7 +402,8 @@ export class ThreeStageEngine {
         this.gearTrain.update(
           this.elapsedSeconds,
           dt,
-          this.state.activeProcessStep,
+          processProgress,
+          scrollVelocity,
           this.state.prefersReducedMotion
         );
       }

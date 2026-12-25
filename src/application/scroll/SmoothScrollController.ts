@@ -8,9 +8,13 @@ export interface SectionMetric {
 
 export interface ScrollEvaluation {
   readonly scrollY: number;
+  readonly scrollVelocity: number; // Signed normalized velocity (-1 .. +1)
   readonly normalizedProgress: number;
   readonly timeline: number; // Continuous 0.0 (Hero) -> 1.0 (About) -> 2.0 (Services) -> 3.0 (Process) -> 4.0 (Contact)
   readonly aboutExplode: number; // Continuous 0 -> 1 -> 0
+  readonly aboutProgress: number; // Continuous 0.0 -> 1.0 across the About narrative
+  readonly serviceProgress: number; // Continuous 0.0 -> 1.0 across the Services horizontal glide
+  readonly processProgress: number; // Continuous 0.0 -> 1.0 across the Process gear-crank cascade
   readonly chapter: SceneChapterId;
   readonly serviceBeatIndex: number | null;
   readonly processBeatIndex: 0 | 1 | 2 | null;
@@ -71,6 +75,8 @@ export class SmoothScrollController {
   private disposed = false;
   private lastResizeWidth = 0;
   private lastResizeHeight = 0;
+  private lastScrollY = 0;
+  private lastEvalTime = 0;
 
   constructor(options: {
     readonly serviceCount: number;
@@ -87,6 +93,8 @@ export class SmoothScrollController {
       );
       this.lastResizeWidth = window.innerWidth;
       this.lastResizeHeight = window.innerHeight;
+      this.lastScrollY = window.scrollY;
+      this.lastEvalTime = performance.now();
       this.measureSections();
       this.bindListeners();
       this.emitEvaluation();
@@ -131,30 +139,24 @@ export class SmoothScrollController {
     const svc = this.metrics.services;
     const vh = Math.max(1, window.innerHeight);
     if (window.innerWidth < 960) {
-      const card = document.querySelector<HTMLElement>(`[data-service-beat="${index}"]`);
-      if (card) {
-        return Math.max(0, card.getBoundingClientRect().top + window.scrollY - 82);
-      }
-      return svc.top;
+      return Math.max(0, svc.top);
     }
     const travel = Math.max(1, svc.height - vh);
-    const clampedIdx = clamp(index, 0, this.serviceCount - 1);
-    return svc.top + (travel * (clampedIdx + 0.12)) / this.serviceCount;
+    const maxIdx = Math.max(1, this.serviceCount - 1);
+    const clampedIdx = clamp(index, 0, maxIdx);
+    return svc.top + (travel * clampedIdx) / maxIdx;
   }
 
   public getProcessBeatTargetY(index: 0 | 1 | 2): number {
     this.measureSections();
-    const proc = this.metrics.process;
-    const vh = Math.max(1, window.innerHeight);
-    if (window.innerWidth < 960) {
-      const card = document.querySelector<HTMLElement>(`[data-process-beat="${index}"]`);
-      if (card) {
-        return Math.max(0, card.getBoundingClientRect().top + window.scrollY - 82);
-      }
-      return proc.top;
+    const card = document.querySelector<HTMLElement>(`[data-process-beat="${index}"]`);
+    if (card) {
+      const rect = card.getBoundingClientRect();
+      const vh = Math.max(1, window.innerHeight);
+      const offset = window.innerWidth >= 960 ? vh * 0.46 - rect.height * 0.5 : 86;
+      return Math.max(0, rect.top + window.scrollY - offset);
     }
-    const travel = Math.max(1, proc.height - vh);
-    return proc.top + (travel * (index + 0.14)) / this.processCount;
+    return this.metrics.process.top;
   }
 
   public scrollToY(
@@ -234,23 +236,14 @@ export class SmoothScrollController {
   }
 
   private getSnapTargets(): number[] {
-    const vh = Math.max(1, window.innerHeight);
-    const targets: number[] = [0, this.metrics.about.top, this.metrics.contact.top];
-
-    if (window.innerWidth >= 960) {
-      const svcTravel = Math.max(1, this.metrics.services.height - vh);
-      for (let i = 0; i < this.serviceCount; i += 1) {
-        targets.push(this.metrics.services.top + (svcTravel * (i + 0.08)) / this.serviceCount);
-      }
-      const procTravel = Math.max(1, this.metrics.process.height - vh);
-      for (let i = 0; i < this.processCount; i += 1) {
-        targets.push(this.metrics.process.top + (procTravel * (i + 0.1)) / this.processCount);
-      }
-    } else {
-      targets.push(this.metrics.services.top, this.metrics.process.top);
-    }
-
-    return targets;
+    // Only offer gentle desktop chapter-entry settle — never catch mid-flow inside About/Services/Process.
+    return [
+      0,
+      this.metrics.about.top,
+      this.metrics.services.top,
+      this.metrics.process.top,
+      this.metrics.contact.top,
+    ];
   }
 
   private isTouchOrMobileViewport(): boolean {
@@ -300,19 +293,34 @@ export class SmoothScrollController {
   private computeContinuousTimeline(scrollY: number, vh: number): {
     timeline: number;
     chapter: SceneChapterId;
+    aboutProgress: number;
+    serviceProgress: number;
+    processProgress: number;
     serviceBeatIndex: number | null;
     processBeatIndex: 0 | 1 | 2 | null;
   } {
     const heroTop = this.metrics.hero.top;
     const aboutTop = this.metrics.about.top;
+    const aboutEnd = Math.max(aboutTop + 1, aboutTop + this.metrics.about.height - vh);
     const svcTop = this.metrics.services.top;
     const svcEnd = Math.max(svcTop + 1, svcTop + this.metrics.services.height - vh);
     const procTop = this.metrics.process.top;
     const procEnd = Math.max(procTop + 1, procTop + this.metrics.process.height - vh);
     const contactTop = this.metrics.contact.top;
 
+    // Continuous mechanical crank progress starts turning gently as Process approaches and runs through exit.
+    const procSpanStart = procTop - vh * 0.55;
+    const procSpanEnd = procTop + this.metrics.process.height - vh * 0.35;
+    const processProgress = clamp(
+      (scrollY - procSpanStart) / Math.max(1, procSpanEnd - procSpanStart),
+      0,
+      1
+    );
+
     let timeline = 0;
     let chapter: SceneChapterId = 'hero';
+    let aboutProgress = 0;
+    let serviceProgress = 0;
     let serviceBeatIndex: number | null = null;
     let processBeatIndex: 0 | 1 | 2 | null = null;
 
@@ -320,50 +328,90 @@ export class SmoothScrollController {
       const span = Math.max(1, aboutTop - heroTop);
       timeline = clamp((scrollY - heroTop) / span, 0, 1);
       chapter = timeline < 0.55 ? 'hero' : 'about';
+      aboutProgress = 0;
+      serviceProgress = 0;
+    } else if (scrollY <= aboutEnd) {
+      timeline = 1;
+      chapter = 'about';
+      aboutProgress = clamp((scrollY - aboutTop) / Math.max(1, aboutEnd - aboutTop), 0, 1);
+      serviceProgress = 0;
     } else if (scrollY <= svcTop) {
-      const span = Math.max(1, svcTop - aboutTop);
-      timeline = 1 + clamp((scrollY - aboutTop) / span, 0, 1);
+      const span = Math.max(1, svcTop - aboutEnd);
+      timeline = 1 + clamp((scrollY - aboutEnd) / span, 0, 1);
       chapter = timeline < 1.55 ? 'about' : 'services';
+      aboutProgress = 1;
+      serviceProgress = 0;
     } else if (scrollY <= svcEnd) {
       timeline = 2;
       chapter = 'services';
-      const progress = clamp((scrollY - svcTop) / Math.max(1, svcEnd - svcTop), 0, 0.9999);
+      aboutProgress = 1;
+      serviceProgress = clamp((scrollY - svcTop) / Math.max(1, svcEnd - svcTop), 0, 1);
       serviceBeatIndex = Math.min(
         this.serviceCount - 1,
-        Math.floor(progress * this.serviceCount)
+        Math.round(serviceProgress * (this.serviceCount - 1))
       );
     } else if (scrollY <= procTop) {
       const span = Math.max(1, procTop - svcEnd);
       timeline = 2 + clamp((scrollY - svcEnd) / span, 0, 1);
       chapter = timeline < 2.55 ? 'services' : 'process';
+      aboutProgress = 1;
+      serviceProgress = 1;
       if (chapter === 'services') {
         serviceBeatIndex = this.serviceCount - 1;
       }
     } else if (scrollY <= procEnd) {
       timeline = 3;
       chapter = 'process';
-      const progress = clamp((scrollY - procTop) / Math.max(1, procEnd - procTop), 0, 0.9999);
-      processBeatIndex = Math.min(2, Math.floor(progress * this.processCount)) as 0 | 1 | 2;
+      aboutProgress = 1;
+      serviceProgress = 1;
+      processBeatIndex = Math.min(
+        2,
+        Math.round(processProgress * (this.processCount - 1))
+      ) as 0 | 1 | 2;
     } else {
       const span = Math.max(1, contactTop - procEnd);
       timeline = 3 + clamp((scrollY - procEnd) / span, 0, 1);
       chapter = timeline < 3.45 ? 'process' : 'contact';
+      aboutProgress = 1;
+      serviceProgress = 1;
       if (chapter === 'process') {
         processBeatIndex = 2;
       }
     }
 
-    return { timeline, chapter, serviceBeatIndex, processBeatIndex };
+    return {
+      timeline,
+      chapter,
+      aboutProgress,
+      serviceProgress,
+      processProgress,
+      serviceBeatIndex,
+      processBeatIndex,
+    };
   }
 
   private emitEvaluation(): void {
+    const now = performance.now();
     const vh = Math.max(1, window.innerHeight);
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     const scrollY = window.scrollY;
     const normalizedProgress = clamp(scrollY / maxScroll, 0, 1);
 
-    const { timeline, chapter, serviceBeatIndex, processBeatIndex } =
-      this.computeContinuousTimeline(scrollY, vh);
+    const dtMs = Math.max(8, now - this.lastEvalTime);
+    const pxPerSec = ((scrollY - this.lastScrollY) / dtMs) * 1000;
+    const scrollVelocity = clamp(pxPerSec / 2200, -1, 1);
+    this.lastScrollY = scrollY;
+    this.lastEvalTime = now;
+
+    const {
+      timeline,
+      chapter,
+      aboutProgress,
+      serviceProgress,
+      processProgress,
+      serviceBeatIndex,
+      processBeatIndex,
+    } = this.computeContinuousTimeline(scrollY, vh);
 
     // Continuous 0 -> 1 -> 0 explode curve centered cleanly on About (timeline = 1.0).
     const distFromAbout = Math.abs(timeline - 1.0);
@@ -371,9 +419,13 @@ export class SmoothScrollController {
 
     this.onEvaluate({
       scrollY,
+      scrollVelocity,
       normalizedProgress,
       timeline,
       aboutExplode,
+      aboutProgress,
+      serviceProgress,
+      processProgress,
       chapter,
       serviceBeatIndex,
       processBeatIndex,

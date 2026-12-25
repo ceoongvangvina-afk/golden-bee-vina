@@ -29,8 +29,12 @@ export function ThreeCanvasStage() {
 
   const {
     activeChapter,
+    scrollVelocityRef,
     stageTimelineRef,
     aboutExplodeRef,
+    aboutProgressRef,
+    serviceProgressRef,
+    processProgressRef,
     selectedModuleId,
     hoveredModuleId,
     highlightedEmblemLayer,
@@ -77,8 +81,15 @@ export function ThreeCanvasStage() {
               activeProcessStep,
               prefersReducedMotion,
             },
+            getScrollVelocity: () => scrollVelocityRef.current,
+            decayScrollVelocity: (factor: number) => {
+              scrollVelocityRef.current *= factor;
+            },
             getStageTimeline: () => stageTimelineRef.current,
             getAboutExplodeFactor: () => aboutExplodeRef.current,
+            getAboutProgress: () => aboutProgressRef.current,
+            getServiceProgress: () => serviceProgressRef.current,
+            getProcessProgress: () => processProgressRef.current,
             callbacks: {
               onHoverModule: (moduleId) => setHoveredModule(moduleId),
               onSelectModule: (moduleId) => navigateToServiceModule(moduleId),

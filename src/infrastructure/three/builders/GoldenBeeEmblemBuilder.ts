@@ -22,6 +22,8 @@ export interface GoldenBeeEmblemController {
     elapsed: number,
     dt: number,
     explodeTarget: number,
+    aboutProgressTarget: number,
+    scrollVelocity: number,
     highlightedLayer: EmblemLayerId,
     reducedMotion: boolean,
     pulseBoost: number,
@@ -275,6 +277,35 @@ export async function buildGoldenBeeEmblem(
   disposables.materials.push(hitboxMat);
 
   let currentExplode = 0;
+  let currentAboutProgress = 0;
+  let smoothVelocity = 0;
+
+  // Mass-staggered damped harmonic springs for physical secondary follow-through across the 3 layers:
+  // lightweight Bee leads, medium Industrial Gear follows, grounded Factory Base settles last.
+  let beeZ = 0;
+  let beeZVel = 0;
+  let gearZ = 0;
+  let gearZVel = 0;
+  let factoryZ = -0.22;
+  let factoryZVel = 0;
+
+  const stepSpring = (
+    pos: number,
+    vel: number,
+    target: number,
+    stiffness: number,
+    damping: number,
+    dt: number
+  ): [number, number] => {
+    const accel = (target - pos) * stiffness - vel * damping;
+    const nextVel = vel + accel * dt;
+    return [pos + nextVel * dt, nextVel];
+  };
+
+  const gaussian = (x: number, center: number, spread: number): number => {
+    const delta = x - center;
+    return Math.exp(-(delta * delta) / (2 * spread * spread));
+  };
 
   return {
     rootGroup,
@@ -283,6 +314,8 @@ export async function buildGoldenBeeEmblem(
       elapsed: number,
       dt: number,
       explodeTarget: number,
+      aboutProgressTarget: number,
+      scrollVelocity: number,
       highlightedLayer: EmblemLayerId,
       reducedMotion: boolean,
       pulseBoost: number,
@@ -291,36 +324,84 @@ export async function buildGoldenBeeEmblem(
       pointerX: number,
       pointerY: number
     ): void {
-      const damp = 1 - Math.exp(-6.2 * dt);
-      const clampedTarget = Math.max(0, Math.min(1, explodeTarget));
-      currentExplode += (clampedTarget - currentExplode) * damp;
-
-      // Continuous scroll-driven Z-axis layer separation & automatic 3/4 sculptural tilt.
-      beeLayerGroup.position.z = currentExplode * 1.28;
-      gearLayerGroup.position.z = currentExplode * 0.08;
-      factoryBaseGroup.position.z = -0.22 - currentExplode * 1.15;
+      const damp = 1 - Math.exp(-5.4 * dt);
+      const clampedExplode = Math.max(0, Math.min(1, explodeTarget));
+      const clampedProgress = Math.max(0, Math.min(1, aboutProgressTarget));
+      currentExplode += (clampedExplode - currentExplode) * damp;
+      currentAboutProgress += (clampedProgress - currentAboutProgress) * damp;
+      smoothVelocity += (scrollVelocity - smoothVelocity) * (1 - Math.exp(-8.5 * dt));
 
       const motionScale = reducedMotion ? 0.15 : 1.0;
-      emblemPivot.position.y = Math.sin(elapsed * 1.1) * 0.12 * motionScale;
+      const depthBoost = 1 + Math.sin(currentAboutProgress * Math.PI) * 0.2 * motionScale;
 
-      const autoScrollTiltYaw = currentExplode * 0.42;
-      const autoScrollTiltPitch = -currentExplode * 0.15;
+      // Subtle aerodynamic velocity draft opens the layers slightly wider during brisk scroll glides.
+      const velocitySpread = Math.abs(smoothVelocity) * 0.18 * currentExplode * motionScale;
+      const targetBeeZ = currentExplode * 1.24 * depthBoost + velocitySpread;
+      const targetGearZ = currentExplode * 0.08;
+      const targetFactoryZ = -0.22 - currentExplode * 1.12 * depthBoost - velocitySpread * 0.6;
+
+      if (reducedMotion) {
+        beeZ = targetBeeZ;
+        gearZ = targetGearZ;
+        factoryZ = targetFactoryZ;
+      } else {
+        [beeZ, beeZVel] = stepSpring(beeZ, beeZVel, targetBeeZ, 42, 11.8, dt);
+        [gearZ, gearZVel] = stepSpring(gearZ, gearZVel, targetGearZ, 24, 9.4, dt);
+        [factoryZ, factoryZVel] = stepSpring(factoryZ, factoryZVel, targetFactoryZ, 15, 7.8, dt);
+      }
+
+      beeLayerGroup.position.z = beeZ;
+      gearLayerGroup.position.z = gearZ;
+      factoryBaseGroup.position.z = factoryZ;
+
+      // Organic hovering float plus gentle vertical cushion against scroll momentum.
+      emblemPivot.position.y =
+        Math.sin(elapsed * 1.1) * 0.12 * motionScale -
+        smoothVelocity * 0.14 * currentExplode * motionScale;
+
+      // Pixel-scrubbed continuous orbital arc + aerodynamic banking into scroll velocity.
+      const orbitYaw =
+        currentExplode *
+        (0.26 +
+          Math.sin(currentAboutProgress * Math.PI * 1.15) * 0.34 * motionScale -
+          currentAboutProgress * 0.16 * motionScale);
+      const orbitPitch =
+        currentExplode *
+        (-0.07 -
+          Math.sin(currentAboutProgress * Math.PI) * 0.13 * motionScale +
+          currentAboutProgress * 0.15 * motionScale);
+      const velocityPitch = smoothVelocity * 0.2 * motionScale;
+      const velocityRoll = -smoothVelocity * 0.085 * currentExplode * motionScale;
+
       const targetYaw =
-        autoScrollTiltYaw +
+        orbitYaw +
         dragYaw +
         pointerX * 0.28 * motionScale +
         Math.sin(elapsed * 0.4) * 0.06 * motionScale;
-      const targetPitch = autoScrollTiltPitch + dragPitch - pointerY * 0.18 * motionScale;
+      const targetPitch = orbitPitch + velocityPitch + dragPitch - pointerY * 0.18 * motionScale;
+
       emblemPivot.rotation.y += (targetYaw - emblemPivot.rotation.y) * damp;
       emblemPivot.rotation.x += (targetPitch - emblemPivot.rotation.x) * damp;
+      emblemPivot.rotation.z += (velocityRoll - emblemPivot.rotation.z) * damp;
 
-      // Precision outer golden ring rotates continuously with mechanical poise.
-      precisionRing.rotation.z = elapsed * 0.18 * motionScale;
-      baseRimMesh.rotation.z = Math.PI / 6 - elapsed * 0.08 * motionScale;
+      // Precision outer golden ring glides naturally with scroll travel & inertia.
+      precisionRing.rotation.z =
+        elapsed * 0.18 * motionScale + currentAboutProgress * 0.95 * currentExplode * motionScale;
+      baseRimMesh.rotation.z =
+        Math.PI / 6 -
+        elapsed * 0.08 * motionScale -
+        currentAboutProgress * 0.68 * currentExplode * motionScale;
 
-      // Organic wing shimmer accelerated momentarily during Golden Pulse wave.
-      const wingFreq = 5.4 + pulseBoost * 10.0;
-      const wingAmp = (0.095 + pulseBoost * 0.16) * motionScale;
+      // Smooth Gaussian emissive crossfade across the 3 sculptural layers as user scrolls through About.
+      const beeScrollGlow = currentExplode * gaussian(currentAboutProgress, 0.34, 0.2);
+      const gearScrollGlow = currentExplode * gaussian(currentAboutProgress, 0.66, 0.2);
+      const factoryScrollGlow = currentExplode * gaussian(currentAboutProgress, 0.95, 0.22);
+
+      // Organic wing flutter softly accelerates when catching the scroll air current.
+      const velEnergy = Math.abs(smoothVelocity);
+      const wingFreq = 5.4 + pulseBoost * 10.0 + beeScrollGlow * 2.0 + velEnergy * 4.2;
+      const wingAmp =
+        (0.095 + pulseBoost * 0.16 + beeScrollGlow * 0.028 + velEnergy * 0.045) * motionScale;
       for (const wp of wingPivots) {
         const phase = wp.tier === 'upper' ? 0 : 0.65;
         const flap = Math.sin(elapsed * wingFreq + phase) * wingAmp;
@@ -328,13 +409,22 @@ export async function buildGoldenBeeEmblem(
         wp.group.rotation.z = (wp.side === 'left' ? 1 : -1) * flap * 0.25;
       }
 
-      // Layer highlight response when hovering Chapter 2 identity cards.
+      // Manual hover/pin on Beat 01 legal tiles overrides smoothly; otherwise follow continuous scroll light.
       const beeEmissiveTarget =
-        highlightedLayer === 'bee' ? 0.95 : 0.28 + pulseBoost * 0.65;
+        highlightedLayer === 'bee'
+          ? 0.78
+          : 0.24 + beeScrollGlow * 0.4 + pulseBoost * 0.55;
       const gearEmissiveTarget =
-        highlightedLayer === 'gear' ? 0.9 : 0.35 + pulseBoost * 0.3;
+        highlightedLayer === 'gear'
+          ? 0.82
+          : 0.3 + gearScrollGlow * 0.48 + pulseBoost * 0.28;
       const factoryEmissiveTarget =
-        highlightedLayer === 'factory' ? 3.2 : 1.85 + Math.sin(elapsed * 2.2) * 0.25 + pulseBoost * 1.4;
+        highlightedLayer === 'factory'
+          ? 2.8
+          : 1.7 +
+            factoryScrollGlow * 1.15 +
+            Math.sin(elapsed * 2.2) * 0.22 +
+            pulseBoost * 1.25;
 
       beeGoldMat.emissiveIntensity += (beeEmissiveTarget - beeGoldMat.emissiveIntensity) * damp;
       gearMat.emissiveIntensity += (gearEmissiveTarget - gearMat.emissiveIntensity) * damp;

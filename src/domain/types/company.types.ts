@@ -8,6 +8,31 @@ export type ServiceModuleId =
 
 export type ServiceIconKey = 'factory' | 'briefcase' | 'userCheck' | 'handshake';
 
+export type AboutPillarId = 'about-us' | 'vision' | 'mission' | 'core-values';
+
+export type AboutPillarIconKey = 'building' | 'compass' | 'target' | 'shieldCheck';
+
+export type AboutEmblemLayerKey = 'bee' | 'gear' | 'factory' | null;
+
+export interface AboutDetailItem {
+  readonly id: string;
+  readonly title: LocalizedText;
+  readonly description: LocalizedText;
+}
+
+export interface AboutPillar {
+  readonly id: AboutPillarId;
+  readonly indexCode: string;
+  readonly icon: AboutPillarIconKey;
+  readonly linkedLayer: AboutEmblemLayerKey;
+  readonly label: LocalizedText;
+  readonly heading: LocalizedText;
+  readonly summary: LocalizedText;
+  readonly showLegalFacts?: boolean;
+  readonly missionItems?: readonly AboutDetailItem[];
+  readonly coreValues?: readonly AboutDetailItem[];
+}
+
 export interface ServiceModule {
   readonly id: ServiceModuleId;
   readonly indexCode: string;

@@ -7,7 +7,13 @@ export const CONTACT_ZONE_Y = -33.0;
 export interface GearTrainController {
   readonly group: THREE.Group;
   triggerTorqueBoost(): void;
-  update(elapsed: number, dt: number, activeStep: 0 | 1 | 2, reducedMotion: boolean): void;
+  update(
+    elapsed: number,
+    dt: number,
+    processProgress: number,
+    scrollVelocity: number,
+    reducedMotion: boolean
+  ): void;
   dispose(): void;
 }
 
@@ -125,39 +131,59 @@ export function createGearTrain(materials: GoldenBeeMaterialSet): GearTrainContr
     hubRings.push(hubRing);
   }
 
-  let angle = 0;
+  let crankAngle = 0;
+  let idleAngle = 0;
   let torqueBoost = 0;
+
+  const gaussian = (x: number, center: number, spread: number): number => {
+    const d = x - center;
+    return Math.exp(-(d * d) / (2 * spread * spread));
+  };
 
   return {
     group,
     triggerTorqueBoost(): void {
       torqueBoost = 1.0;
     },
-    update(elapsed: number, dt: number, activeStep: 0 | 1 | 2, reducedMotion: boolean): void {
+    update(
+      elapsed: number,
+      dt: number,
+      processProgress: number,
+      scrollVelocity: number,
+      reducedMotion: boolean
+    ): void {
       const motionScale = reducedMotion ? 0.15 : 1.0;
-      const damp = 1 - Math.exp(-6 * dt);
+      const damp = 1 - Math.exp(-5.6 * dt);
+      const clampedProgress = Math.max(0, Math.min(1, processProgress));
+
       torqueBoost = Math.max(0, torqueBoost - dt * 1.35);
-      const angularVelocity = (0.42 + torqueBoost * 2.2) * motionScale;
-      angle += angularVelocity * dt;
 
-      // Exact counter-rotating gear ratios based on tooth counts (16 : 12 : 16).
-      gearMeshes[0].rotation.z = angle;
-      gearMeshes[1].rotation.z = -angle * (teethLeft / teethCenter) + Math.PI / teethCenter;
-      gearMeshes[2].rotation.z = angle * (teethLeft / teethRight);
+      // Direct mechanical crank coupling: scrolling through Process literally drives the 3 meshed gears
+      // in exact 16 : 12 : 16 tooth ratio with flywheel inertia and a gentle idle pulse.
+      const targetCrank = clampedProgress * Math.PI * 3.4 * motionScale;
+      crankAngle += (targetCrank - crankAngle) * damp;
+      idleAngle += (0.14 + torqueBoost * 2.1) * motionScale * dt;
 
-      group.position.y = PROCESS_ZONE_Y + Math.sin(elapsed * 0.9) * 0.09 * motionScale;
+      const totalAngle = crankAngle + idleAngle;
+
+      gearMeshes[0].rotation.z = totalAngle;
+      gearMeshes[1].rotation.z = -totalAngle * (teethLeft / teethCenter) + Math.PI / teethCenter;
+      gearMeshes[2].rotation.z = totalAngle * (teethLeft / teethRight);
+
+      group.position.y = PROCESS_ZONE_Y + Math.sin(elapsed * 0.9) * 0.08 * motionScale;
+
+      // Continuous molten-gold energy transfer wave from Gear 0 -> Gear 1 -> Gear 2 + scroll energy.
+      const centers = [0.22, 0.52, 0.82] as const;
+      const kineticGlow = Math.min(0.45, Math.abs(scrollVelocity) * 0.55);
 
       for (let i = 0; i < 3; i++) {
-        const isActive = i === activeStep;
+        const wave = gaussian(clampedProgress, centers[i], 0.22);
         const gearMat = gearMeshes[i].material as THREE.MeshStandardMaterial;
         const hubMat = hubRings[i].material as THREE.MeshStandardMaterial;
 
-        const targetGearEmissive = isActive
-          ? 0.85 + torqueBoost * 0.65
-          : i === 1
-            ? 0.32
-            : 0.22;
-        const targetHubEmissive = isActive ? 1.9 + torqueBoost * 1.1 : 0.35;
+        const baseGear = i === 1 ? 0.3 : 0.2;
+        const targetGearEmissive = baseGear + wave * 0.65 + kineticGlow * 0.25 + torqueBoost * 0.45;
+        const targetHubEmissive = 0.35 + wave * 1.55 + kineticGlow * 0.55 + torqueBoost * 0.9;
 
         gearMat.emissiveIntensity += (targetGearEmissive - gearMat.emissiveIntensity) * damp;
         hubMat.emissiveIntensity += (targetHubEmissive - hubMat.emissiveIntensity) * damp;

@@ -17,6 +17,7 @@ export interface HoneycombFieldController {
     dt: number,
     pointerWorldX: number,
     pointerWorldY: number,
+    scrollVelocity: number,
     reducedMotion: boolean
   ): void;
   dispose(): void;
@@ -139,6 +140,7 @@ export function createHoneycombField(
       dt: number,
       pointerWorldX: number,
       pointerWorldY: number,
+      scrollVelocity: number,
       reducedMotion: boolean
     ): void {
       pulseAge += dt;
@@ -148,10 +150,13 @@ export function createHoneycombField(
 
       const damp = 1 - Math.exp(-6.5 * dt);
       const pulseFrontRadius = pulseAge * 7.5;
+      const velocityWaveAmp = Math.min(0.45, Math.abs(scrollVelocity) * 0.5) * motionScale;
 
       for (let i = 0; i < cells.length; i++) {
         const cell = cells[i];
         const ambientWave = Math.sin(elapsed * 0.9 + cell.phase) * 0.12 * motionScale;
+        const scrollDraftWave =
+          Math.sin(cell.y * 0.65 - elapsed * 2.6 + cell.x * 0.25) * velocityWaveAmp;
 
         const ptrDist = Math.hypot(cell.x - pointerWorldX, cell.y - pointerWorldY);
         const pointerLift = Math.max(0, 1 - ptrDist / 3.4) * 0.95 * motionScale;
@@ -165,7 +170,7 @@ export function createHoneycombField(
           }
         }
 
-        const targetLift = ambientWave + pointerLift + pulseLift;
+        const targetLift = ambientWave + scrollDraftWave + pointerLift + pulseLift;
         cell.currentLift += (targetLift - cell.currentLift) * damp;
 
         dummy.position.set(cell.x, cell.y, cell.currentLift);

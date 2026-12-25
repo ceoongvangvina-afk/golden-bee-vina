@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import type { ServiceModuleId } from '@/domain/types/company.types';
 import { SERVICES_ZONE_Y } from '../builders/ServiceClusterBuilder';
 import { CONTACT_ZONE_Y, PROCESS_ZONE_Y } from '../builders/GearTrainBuilder';
 
@@ -19,12 +18,13 @@ const DESKTOP_KEYFRAMES: readonly CameraRigPose[] = [
     lookAt: new THREE.Vector3(0.45, 0.0, 0),
   },
   {
-    position: new THREE.Vector3(0, SERVICES_ZONE_Y + 3.45, 8.6),
-    lookAt: new THREE.Vector3(0, SERVICES_ZONE_Y - 0.15, 0),
+    // Services: Elevated panoramic angle frames the 360-degree rotating turntable cleanly above the horizontal ribbon.
+    position: new THREE.Vector3(0, SERVICES_ZONE_Y + 2.45, 8.35),
+    lookAt: new THREE.Vector3(0, SERVICES_ZONE_Y - 0.72, 1.05),
   },
   {
-    position: new THREE.Vector3(0, PROCESS_ZONE_Y + 0.45, 7.9),
-    lookAt: new THREE.Vector3(0, PROCESS_ZONE_Y - 0.15, -0.6),
+    position: new THREE.Vector3(0, PROCESS_ZONE_Y + 0.35, 8.15),
+    lookAt: new THREE.Vector3(0, PROCESS_ZONE_Y - 0.05, -0.6),
   },
   {
     position: new THREE.Vector3(-0.9, CONTACT_ZONE_Y + 2.95, 8.1),
@@ -44,9 +44,9 @@ const MOBILE_KEYFRAMES: readonly CameraRigPose[] = [
     lookAt: new THREE.Vector3(0, 0, 0),
   },
   {
-    // Services: Centered straight on the active service cluster hub.
-    position: new THREE.Vector3(0, SERVICES_ZONE_Y + 3.6, 10.6),
-    lookAt: new THREE.Vector3(0, SERVICES_ZONE_Y, 0),
+    // Services: Centered straight on the rotating 3D service turntable above/behind the swipeable mobile cards.
+    position: new THREE.Vector3(0, SERVICES_ZONE_Y + 2.55, 9.5),
+    lookAt: new THREE.Vector3(0, SERVICES_ZONE_Y - 0.55, 0.85),
   },
   {
     // Process: Centered straight on the 3 interlocking gears scaled cleanly for portrait width.
@@ -69,18 +69,19 @@ export interface CameraChoreographerController {
   update(
     dt: number,
     stageTimeline: number,
+    aboutProgress: number,
+    serviceProgress: number,
+    processProgress: number,
     isMobile: boolean,
     pointerX: number,
     pointerY: number,
-    focusedModuleWorldPos: THREE.Vector3 | null,
-    selectedModuleId: ServiceModuleId | null,
     reducedMotion: boolean
   ): void;
 }
 
 /**
- * Continuously interpolates the 3D camera along the scroll timeline (0.0 -> 4.0)
- * instead of discrete chapter jumps, eliminating scroll jolts across section boundaries.
+ * Continuously interpolates the 3D camera along the scroll timeline (0.0 -> 4.0) with subtle
+ * Steadicam orbital breathing inside About, Services, and Process for organic spatial flow.
  */
 export function createCameraChoreographer(
   camera: THREE.PerspectiveCamera,
@@ -90,18 +91,17 @@ export function createCameraChoreographer(
   const currentLookAt = initialKeyframes[0].lookAt.clone();
   const desiredPos = new THREE.Vector3();
   const desiredLookAt = new THREE.Vector3();
-  const focusPos = new THREE.Vector3();
-  const focusLookAt = new THREE.Vector3();
 
   return {
     update(
       dt: number,
       stageTimeline: number,
+      aboutProgress: number,
+      serviceProgress: number,
+      processProgress: number,
       isMobile: boolean,
       pointerX: number,
       pointerY: number,
-      focusedModuleWorldPos: THREE.Vector3 | null,
-      selectedModuleId: ServiceModuleId | null,
       reducedMotion: boolean
     ): void {
       const keyframes = isMobile ? MOBILE_KEYFRAMES : DESKTOP_KEYFRAMES;
@@ -109,47 +109,48 @@ export function createCameraChoreographer(
       const idx0 = Math.floor(clamped);
       const idx1 = Math.min(keyframes.length - 1, idx0 + 1);
       const blend = smoothstep(clamped - idx0);
+      const motionScale = reducedMotion ? 0.12 : 1.0;
 
       desiredPos.lerpVectors(keyframes[idx0].position, keyframes[idx1].position, blend);
       desiredLookAt.lerpVectors(keyframes[idx0].lookAt, keyframes[idx1].lookAt, blend);
 
-      // Smoothly blend into the active 3D Service node when near Services (timeline ~ 2.0).
-      const serviceProximity = 1 - Math.abs(clamped - 2.0) / 0.45;
-      if (serviceProximity > 0 && selectedModuleId && focusedModuleWorldPos) {
-        const focusWeight = smoothstep(serviceProximity);
-        if (isMobile) {
-          // Face the active service sculpture head-on along Z so it stays dead-center on mobile.
-          focusPos.set(
-            focusedModuleWorldPos.x,
-            focusedModuleWorldPos.y + 1.45,
-            focusedModuleWorldPos.z + 6.4
-          );
-          focusLookAt.set(
-            focusedModuleWorldPos.x,
-            focusedModuleWorldPos.y + 0.15,
-            focusedModuleWorldPos.z
-          );
-        } else {
-          focusPos.set(
-            focusedModuleWorldPos.x * 1.42,
-            focusedModuleWorldPos.y + 1.85,
-            focusedModuleWorldPos.z * 1.42 + 4.7
-          );
-          focusLookAt.set(
-            focusedModuleWorldPos.x + 0.95,
-            focusedModuleWorldPos.y + 0.2,
-            focusedModuleWorldPos.z
-          );
+      // Subtle Steadicam arc inside About (timeline ~ 1.0): breathes smoothly as user reads the 4 pillars.
+      const aboutWeight = smoothstep(1 - Math.abs(clamped - 1.0) / 0.55);
+      if (aboutWeight > 0.001) {
+        const arc = Math.sin(aboutProgress * Math.PI);
+        if (!isMobile) {
+          desiredPos.x += Math.sin(aboutProgress * Math.PI * 1.5) * 0.42 * aboutWeight * motionScale;
         }
-        desiredPos.lerp(focusPos, focusWeight);
-        desiredLookAt.lerp(focusLookAt, focusWeight);
+        desiredPos.y += (arc * 0.24 - aboutProgress * 0.16) * aboutWeight * motionScale;
+        desiredPos.z += (-arc * 0.32) * aboutWeight * motionScale;
       }
 
-      const parallaxScale = reducedMotion ? 0.04 : isMobile ? 0.04 : 0.3;
+      // Subtle breathing lift inside Services turntable (timeline ~ 2.0) synced to horizontal orbital glide.
+      const serviceWeight = smoothstep(1 - Math.abs(clamped - 2.0) / 0.55);
+      if (serviceWeight > 0.001) {
+        const wave = Math.sin(serviceProgress * Math.PI * 3);
+        desiredPos.y += wave * 0.14 * serviceWeight * motionScale;
+        desiredPos.z += Math.sin(serviceProgress * Math.PI) * -0.26 * serviceWeight * motionScale;
+      }
+
+      // Gentle diagonal tracking across Process's 3 meshed gears (Left -> Center -> Right on Desktop).
+      const processWeight = smoothstep(1 - Math.abs(clamped - 3.0) / 0.55);
+      if (processWeight > 0.001) {
+        const centered = processProgress - 0.5;
+        if (!isMobile) {
+          desiredPos.x += centered * 1.45 * processWeight * motionScale;
+          desiredLookAt.x += centered * 0.85 * processWeight * motionScale;
+          desiredPos.y += -centered * 0.42 * processWeight * motionScale;
+        } else {
+          desiredPos.z += -Math.sin(processProgress * Math.PI) * 0.35 * processWeight * motionScale;
+        }
+      }
+
+      const parallaxScale = reducedMotion ? 0.04 : isMobile ? 0.04 : 0.28;
       desiredPos.x += pointerX * parallaxScale;
       desiredPos.y += pointerY * parallaxScale * 0.55;
 
-      const damp = 1 - Math.exp(-6.2 * dt);
+      const damp = 1 - Math.exp(-5.8 * dt);
       camera.position.lerp(desiredPos, damp);
       currentLookAt.lerp(desiredLookAt, damp);
       camera.lookAt(currentLookAt);

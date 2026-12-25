@@ -1,10 +1,7 @@
 .section {
   position: relative;
-  min-height: 92dvh;
-  padding: calc(var(--nav-height) + 1.4rem) 1rem 3rem;
+  padding: calc(var(--nav-height) + 1.8rem) 1rem 3.5rem;
   scroll-margin-top: 0;
-  display: flex;
-  align-items: center;
   pointer-events: none;
 }
 
@@ -14,34 +11,144 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
-  align-items: center;
 }
 
-.panel {
-  max-width: 33rem;
+.narrativeColumn {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
-  pointer-events: auto;
+  gap: 1.45rem;
 }
 
-.introGlass {
+.sectionIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-left: 1.5rem;
+}
+
+.eyebrow {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-bright);
+  text-shadow: 0 2px 12px rgba(4, 9, 20, 0.85);
+}
+
+.heading {
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+
+.timelineFlow {
+  --spine-progress: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-left: 1.5rem;
+}
+
+.spineRail {
+  position: absolute;
+  top: 2.03rem;
+  bottom: 2.2rem;
+  left: 0.45rem;
+  width: 2px;
+  pointer-events: none;
+}
+
+.spineTrack {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+.spineFill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    180deg,
+    rgba(245, 199, 93, 0.35) 0%,
+    var(--color-gold-bright) 85%,
+    #fff4cc 100%
+  );
+  box-shadow: 0 0 14px rgba(245, 199, 93, 0.75);
+  transform: scaleY(var(--spine-progress));
+  transform-origin: top center;
+}
+
+.storyRow {
+  --story-focus: 1;
+  --story-drift: 0px;
+  position: relative;
+}
+
+.spineNode {
+  position: absolute;
+  top: 1.38rem;
+  left: calc(-1.7rem + 1px);
+  width: 1.3rem;
+  height: 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.spineNodeCore {
+  width: 0.56rem;
+  height: 0.56rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+  border: 1.5px solid rgba(245, 199, 93, calc(0.35 + var(--story-focus) * 0.65));
+  scale: calc(0.86 + var(--story-focus) * 0.46);
+  box-shadow: 0 0 calc(4px + var(--story-focus) * 14px)
+    rgba(245, 199, 93, calc(0.15 + var(--story-focus) * 0.75));
+  transition: background-color 220ms var(--ease-luxury);
+}
+
+.storyRow[data-focused='true'] .spineNodeCore {
+  background: var(--color-gold-bright);
+}
+
+/* Apply depth-focus directly on .storyCard (no opacity/transform ancestor) so backdrop-filter blurs WebGL cleanly */
+.storyCard {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  width: 100%;
   padding: 1.3rem 1.25rem;
   border-radius: var(--radius-lg);
-  background: var(--glass-bg-liquid);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  background: var(--glass-bg-liquid-strong);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  backdrop-filter: var(--glass-blur-heavy);
   box-shadow: var(--glass-shadow-liquid);
-  display: flex;
-  flex-direction: column;
-  gap: 0.72rem;
+  opacity: calc(0.36 + var(--story-focus) * 0.64);
+  scale: calc(0.955 + var(--story-focus) * 0.045);
+  translate: 0 var(--story-drift);
+  transform-origin: left center;
+  pointer-events: auto;
+  transition: box-shadow var(--duration-base) var(--ease-luxury);
 }
 
-.introGlass::before,
-.factsGrid::before {
+.storyRow[data-focused='true'] .storyCard {
+  box-shadow: var(--glass-shadow-liquid-hover);
+}
+
+.storyCard::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -56,51 +163,84 @@
   pointer-events: none;
 }
 
-.eyebrow {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+/* Continuous gold rim bloom driven directly by --story-focus */
+.cardActiveRim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: var(--glass-rim-active);
+  opacity: var(--story-focus);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cardIcon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(245, 199, 93, 0.16);
+  box-shadow: inset 0 1px 0.8px rgba(255, 255, 255, 0.45);
+  color: var(--color-gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pillarEyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-gold-bright);
 }
 
-.heading {
-  font-size: clamp(1.6rem, 2.75vw, 2.25rem);
+.cardTitle {
+  font-size: 1.18rem;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.3;
   color: var(--color-text-primary);
 }
 
-.lead {
-  font-size: 0.94rem;
+.cardSummary {
+  font-size: 0.9rem;
   color: var(--color-text-secondary);
-  line-height: 1.66;
+  line-height: 1.65;
 }
 
 .factsGrid {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.65rem;
-  padding: 0.85rem;
-  border-radius: var(--radius-lg);
-  background: var(--glass-bg-liquid);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-shadow-liquid);
+  gap: 0.6rem;
+  padding-top: 0.25rem;
 }
 
 .factTile {
   padding: 0.72rem 0.88rem;
-  border-radius: 1.05rem;
-  background: rgba(255, 255, 255, 0.04);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.16);
   display: flex;
   flex-direction: column;
-  gap: 0.24rem;
+  gap: 0.22rem;
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-luxury),
@@ -108,61 +248,110 @@
 }
 
 .factTileActive {
-  background: rgba(245, 199, 93, 0.12);
+  background: rgba(245, 199, 93, 0.14);
   box-shadow:
-    inset 0 1px 0.8px rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0.8px rgba(245, 199, 93, 0.34);
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0.8px rgba(245, 199, 93, 0.36);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .factTile:hover {
-    background: rgba(245, 199, 93, 0.1);
+    background: rgba(245, 199, 93, 0.11);
     box-shadow:
       inset 0 1px 0.8px rgba(255, 255, 255, 0.36),
-      inset 0 -1px 0.8px rgba(245, 199, 93, 0.28);
+      inset 0 -1px 0.8px rgba(245, 199, 93, 0.3);
   }
 }
 
 .dt {
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--color-text-muted);
 }
 
 .dd {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--color-text-primary);
-  line-height: 1.45;
+  line-height: 1.42;
+}
+
+.missionList,
+.valuesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.detailTile {
+  padding: 0.82rem 0.95rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.detailTitle {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-gold-bright);
+  letter-spacing: 0.01em;
+}
+
+.detailDesc {
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+  line-height: 1.56;
 }
 
 @media (min-width: 640px) {
-  .factsGrid {
+  .factsGrid,
+  .valuesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.8rem;
+    gap: 0.72rem;
   }
 }
 
 @media (min-width: 960px) {
   .section {
-    min-height: 100dvh;
-    padding: calc(var(--nav-height) + 2rem) 1.5rem 4rem;
-  }
-
-  .panel {
-    gap: 1.15rem;
-  }
-
-  .introGlass {
-    padding: 1.65rem 1.75rem;
-    gap: 0.85rem;
-  }
-
-  .factsGrid {
-    padding: 1rem;
+    padding: calc(var(--nav-height) + 4.5rem) 1.5rem 8.5rem;
   }
 
   .container {
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+  }
+
+  .sectionIntro {
+    padding-left: 2.35rem;
+  }
+
+  .timelineFlow {
+    gap: clamp(5.5rem, 16dvh, 9.5rem);
+    padding-left: 2.35rem;
+  }
+
+  .spineRail {
+    left: 0.72rem;
+  }
+
+  .spineNode {
+    left: calc(-2.28rem + 1px);
+  }
+
+  .storyCard {
+    padding: 1.6rem 1.75rem;
+    opacity: calc(0.28 + var(--story-focus) * 0.72);
+    scale: calc(0.94 + var(--story-focus) * 0.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storyCard {
+    opacity: 1 !important;
+    scale: 1 !important;
+    translate: 0 0 !important;
   }
 }

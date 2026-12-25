@@ -1,5 +1,6 @@
 import { getCanonicalUrl, SITE_CONFIG } from '../config/site.config';
 import {
+  ABOUT_PILLARS,
   COMPANY_PROFILE,
   getPrimaryBusinessLine,
 } from '../data/company.data';
@@ -27,6 +28,7 @@ export function buildLocaleJsonLd(locale: LocaleCode): JsonLdGraphDocument {
   const canonicalUrl = getCanonicalUrl(locale);
   const t = getTranslation(locale);
   const primaryService = getPrimaryBusinessLine();
+  const missionPillar = ABOUT_PILLARS.find((pillar) => pillar.id === 'mission');
   const orgId = `${SITE_CONFIG.siteUrl}/#organization`;
   const websiteId = `${SITE_CONFIG.siteUrl}/#website`;
   const serviceId = `${SITE_CONFIG.siteUrl}/#service-vsic-7810`;
@@ -53,6 +55,7 @@ export function buildLocaleJsonLd(locale: LocaleCode): JsonLdGraphDocument {
         },
         image: ogImageUrl,
         description: t.seo.description,
+        slogan: missionPillar ? missionPillar.heading[locale] : t.hero.headlineLine1,
         telephone: COMPANY_PROFILE.phoneE164,
         email: COMPANY_PROFILE.email,
         isicV4: primaryService.vsicCode,
