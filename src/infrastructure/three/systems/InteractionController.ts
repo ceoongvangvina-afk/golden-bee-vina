@@ -6,20 +6,27 @@ export interface InteractionCallbacks {
   readonly onHoverModule: (moduleId: ServiceModuleId | null) => void;
   readonly onSelectModule: (moduleId: ServiceModuleId) => void;
   readonly onEmblemClick: () => void;
+  readonly onBeaconClick: () => void;
 }
 
 export interface InteractionController {
   readonly pointerNdc: THREE.Vector2;
   readonly dragYaw: number;
   readonly dragPitch: number;
-  setInteractiveTargets(emblemHitbox: THREE.Mesh | null, moduleHitboxes: readonly THREE.Mesh[]): void;
+  readonly beaconDragYaw: number;
+  readonly beaconDragPitch: number;
+  setInteractiveTargets(
+    emblemHitbox: THREE.Mesh | null,
+    moduleHitboxes: readonly THREE.Mesh[],
+    beaconHitbox?: THREE.Mesh | null
+  ): void;
   update(dt: number, activeChapter: SceneChapterId): void;
   dispose(): void;
 }
 
 /**
  * Throttles 3D hover raycasting to at most once per animation frame and scopes
- * service-module raycasting strictly to the `services` chapter for minimal CPU overhead.
+ * service-module / contact-beacon raycasting strictly to their active chapters.
  */
 export function createInteractionController(
   camera: THREE.PerspectiveCamera,
@@ -29,22 +36,31 @@ export function createInteractionController(
   const pointerNdc = new THREE.Vector2(0, 0);
 
   let emblemHitbox: THREE.Mesh | null = null;
+  let beaconHitbox: THREE.Mesh | null = null;
   let moduleHitboxes: THREE.Object3D[] = [];
   let lastHoveredModule: ServiceModuleId | null = null;
+  let isHoveringBeacon = false;
 
   let pointerDirty = false;
   let pointerOverUi = false;
   let isDragging = false;
+  let isDraggingBeacon = false;
   let touchCandidate = false;
   let touchDownX = 0;
   let touchDownY = 0;
   let dragMovedDistance = 0;
   let lastPointerX = 0;
   let lastPointerY = 0;
+
   let targetDragYaw = 0;
   let targetDragPitch = 0;
   let currentDragYaw = 0;
   let currentDragPitch = 0;
+
+  let targetBeaconDragYaw = 0;
+  let targetBeaconDragPitch = 0;
+  let currentBeaconDragYaw = 0;
+  let currentBeaconDragPitch = 0;
 
   function isUiInteractiveTarget(target: EventTarget | null): boolean {
     if (!(target instanceof Element)) {
@@ -66,9 +82,15 @@ export function createInteractionController(
       callbacks.onHoverModule(null);
       document.body.style.cursor = '';
     }
+    if (isHoveringBeacon) {
+      isHoveringBeacon = false;
+      if (!isDraggingBeacon) {
+        document.body.style.cursor = '';
+      }
+    }
   }
 
-  function performHoverRaycast(): void {
+  function performServiceHoverRaycast(): void {
     if (moduleHitboxes.length === 0) {
       return;
     }
@@ -81,6 +103,19 @@ export function createInteractionController(
       lastHoveredModule = hitModuleId;
       callbacks.onHoverModule(hitModuleId);
       document.body.style.cursor = hitModuleId ? 'pointer' : '';
+    }
+  }
+
+  function performBeaconHoverRaycast(): void {
+    if (!beaconHitbox || !beaconHitbox.visible) {
+      return;
+    }
+    raycaster.setFromCamera(pointerNdc, camera);
+    const hits = raycaster.intersectObject(beaconHitbox, false);
+    const hovering = hits.length > 0;
+    if (hovering !== isHoveringBeacon) {
+      isHoveringBeacon = hovering;
+      document.body.style.cursor = hovering ? 'grab' : '';
     }
   }
 
@@ -97,6 +132,20 @@ export function createInteractionController(
       dragMovedDistance += Math.hypot(dx, dy);
       targetDragYaw += dx * 0.0085;
       targetDragPitch = Math.max(-0.55, Math.min(0.55, targetDragPitch + dy * 0.0055));
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      return;
+    }
+
+    if (isDraggingBeacon) {
+      const dx = event.clientX - lastPointerX;
+      const dy = event.clientY - lastPointerY;
+      dragMovedDistance += Math.hypot(dx, dy);
+      targetBeaconDragYaw += dx * 0.0095;
+      targetBeaconDragPitch = Math.max(
+        -0.45,
+        Math.min(0.45, targetBeaconDragPitch + dy * 0.005)
+      );
       lastPointerX = event.clientX;
       lastPointerY = event.clientY;
       return;
@@ -129,6 +178,18 @@ export function createInteractionController(
         dragMovedDistance = 0;
         lastPointerX = event.clientX;
         lastPointerY = event.clientY;
+        return;
+      }
+    }
+
+    if (beaconHitbox && beaconHitbox.visible) {
+      const beaconHits = raycaster.intersectObject(beaconHitbox, false);
+      if (beaconHits.length > 0) {
+        isDraggingBeacon = true;
+        dragMovedDistance = 0;
+        lastPointerX = event.clientX;
+        lastPointerY = event.clientY;
+        document.body.style.cursor = 'grabbing';
       }
     }
   };
@@ -163,6 +224,15 @@ export function createInteractionController(
         const emblemHits = raycaster.intersectObject(emblemHitbox, false);
         if (emblemHits.length > 0) {
           callbacks.onEmblemClick();
+          pointerNdc.set(0, 0);
+          return;
+        }
+      }
+
+      if (beaconHitbox && beaconHitbox.visible) {
+        const beaconHits = raycaster.intersectObject(beaconHitbox, false);
+        if (beaconHits.length > 0) {
+          callbacks.onBeaconClick();
         }
       }
 
@@ -173,7 +243,13 @@ export function createInteractionController(
 
     const wasTap = dragMovedDistance < 9;
     const wasDraggingEmblem = isDragging;
+    const wasDraggingContactBeacon = isDraggingBeacon;
     isDragging = false;
+    isDraggingBeacon = false;
+
+    if (wasDraggingContactBeacon) {
+      document.body.style.cursor = isHoveringBeacon ? 'grab' : '';
+    }
 
     if (isUiInteractiveTarget(event.target)) {
       return;
@@ -195,6 +271,11 @@ export function createInteractionController(
 
     if (wasDraggingEmblem && wasTap) {
       callbacks.onEmblemClick();
+      return;
+    }
+
+    if (wasDraggingContactBeacon && wasTap) {
+      callbacks.onBeaconClick();
     }
   };
 
@@ -210,9 +291,20 @@ export function createInteractionController(
     get dragPitch(): number {
       return currentDragPitch;
     },
-    setInteractiveTargets(nextEmblem: THREE.Mesh | null, nextModules: readonly THREE.Mesh[]): void {
+    get beaconDragYaw(): number {
+      return currentBeaconDragYaw;
+    },
+    get beaconDragPitch(): number {
+      return currentBeaconDragPitch;
+    },
+    setInteractiveTargets(
+      nextEmblem: THREE.Mesh | null,
+      nextModules: readonly THREE.Mesh[],
+      nextBeacon: THREE.Mesh | null = null
+    ): void {
       emblemHitbox = nextEmblem;
       moduleHitboxes = [...nextModules];
+      beaconHitbox = nextBeacon;
     },
     update(dt: number, activeChapter: SceneChapterId): void {
       const damp = 1 - Math.exp(-5 * dt);
@@ -223,7 +315,14 @@ export function createInteractionController(
       currentDragYaw += (targetDragYaw - currentDragYaw) * damp;
       currentDragPitch += (targetDragPitch - currentDragPitch) * damp;
 
-      if (activeChapter !== 'services') {
+      if (!isDraggingBeacon) {
+        targetBeaconDragYaw *= Math.exp(-0.65 * dt);
+        targetBeaconDragPitch *= Math.exp(-1.1 * dt);
+      }
+      currentBeaconDragYaw += (targetBeaconDragYaw - currentBeaconDragYaw) * damp;
+      currentBeaconDragPitch += (targetBeaconDragPitch - currentBeaconDragPitch) * damp;
+
+      if (activeChapter !== 'services' && activeChapter !== 'contact') {
         clearHoverIfNeeded();
         pointerDirty = false;
         return;
@@ -233,8 +332,18 @@ export function createInteractionController(
         pointerDirty = false;
         if (pointerOverUi) {
           clearHoverIfNeeded();
-        } else {
-          performHoverRaycast();
+        } else if (activeChapter === 'services') {
+          if (isHoveringBeacon) {
+            isHoveringBeacon = false;
+            document.body.style.cursor = '';
+          }
+          performServiceHoverRaycast();
+        } else if (activeChapter === 'contact') {
+          if (lastHoveredModule !== null) {
+            lastHoveredModule = null;
+            callbacks.onHoverModule(null);
+          }
+          performBeaconHoverRaycast();
         }
       }
     },

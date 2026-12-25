@@ -78,6 +78,12 @@ export const TRANSLATIONS: Readonly<Record<LocaleCode, TranslationDictionary>> =
       hotlineLabel: 'Hotline',
       emailLabel: 'Email',
       officeLabel: 'Trụ sở',
+      regionGroupLabel: 'Khu vực phục vụ',
+      regions: {
+        hcm: 'TP.HCM',
+        binhDuong: 'Bình Dương',
+        dongNai: 'Đồng Nai',
+      },
     },
     footer: {
       legalLine: 'CÔNG TY TNHH GIẢI PHÁP DOANH NGHIỆP ONG VÀNG VINA',
@@ -163,6 +169,12 @@ export const TRANSLATIONS: Readonly<Record<LocaleCode, TranslationDictionary>> =
       hotlineLabel: 'Hotline',
       emailLabel: 'Email',
       officeLabel: 'Headquarters',
+      regionGroupLabel: 'Service regions',
+      regions: {
+        hcm: 'HCMC',
+        binhDuong: 'Binh Duong',
+        dongNai: 'Dong Nai',
+      },
     },
     footer: {
       legalLine: 'GOLDEN BEE VINA BUSINESS SOLUTIONS COMPANY LIMITED',
@@ -248,6 +260,12 @@ export const TRANSLATIONS: Readonly<Record<LocaleCode, TranslationDictionary>> =
       hotlineLabel: '联系电话',
       emailLabel: '企业邮箱',
       officeLabel: '公司地址',
+      regionGroupLabel: '服务区域',
+      regions: {
+        hcm: '胡志明市',
+        binhDuong: '平阳省',
+        dongNai: '同奈省',
+      },
     },
     footer: {
       legalLine: '金蜂维纳企业解决方案有限公司 · GOLDEN BEE',

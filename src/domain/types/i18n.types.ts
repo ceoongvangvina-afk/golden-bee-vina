@@ -73,6 +73,12 @@ export interface TranslationDictionary {
     readonly hotlineLabel: string;
     readonly emailLabel: string;
     readonly officeLabel: string;
+    readonly regionGroupLabel: string;
+    readonly regions: {
+      readonly hcm: string;
+      readonly binhDuong: string;
+      readonly dongNai: string;
+    };
   };
   readonly footer: {
     readonly legalLine: string;

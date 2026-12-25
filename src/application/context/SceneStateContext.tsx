@@ -12,7 +12,12 @@ import {
 } from 'react';
 import { getActiveServiceModules } from '@/domain/data/company.data';
 import type { ServiceModuleId } from '@/domain/types/company.types';
-import type { EmblemLayerId, SceneChapterId } from '@/domain/types/scene.types';
+import type {
+  ContactChannelMode,
+  ContactRegionId,
+  EmblemLayerId,
+  SceneChapterId,
+} from '@/domain/types/scene.types';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import type { SmoothScrollController } from '../scroll/SmoothScrollController';
 
@@ -30,6 +35,8 @@ export interface SceneStateContextValue {
   readonly hoveredModuleId: ServiceModuleId | null;
   readonly highlightedEmblemLayer: EmblemLayerId;
   readonly activeProcessStep: 0 | 1 | 2;
+  readonly activeContactChannel: ContactChannelMode;
+  readonly activeContactRegion: ContactRegionId;
   readonly prefersReducedMotion: boolean;
   readonly isWebGLAvailable: boolean;
   readonly pulseSequence: number;
@@ -40,6 +47,8 @@ export interface SceneStateContextValue {
   readonly setHoveredModule: (moduleId: ServiceModuleId | null) => void;
   readonly setHighlightedEmblemLayer: (layer: EmblemLayerId) => void;
   readonly setActiveProcessStep: (step: 0 | 1 | 2) => void;
+  readonly setActiveContactChannel: (channel: ContactChannelMode) => void;
+  readonly selectContactRegion: (region: ContactRegionId) => void;
   readonly setWebGLAvailable: (available: boolean) => void;
   readonly triggerGoldenPulse: () => void;
   readonly triggerGearTorqueBoost: () => void;
@@ -73,6 +82,10 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
   const [hoveredModuleId, setHoveredModuleId] = useState<ServiceModuleId | null>(null);
   const [highlightedEmblemLayer, setHighlightedEmblemLayer] = useState<EmblemLayerId>(null);
   const [activeProcessStep, setActiveProcessStep] = useState<0 | 1 | 2>(0);
+  const [activeContactChannel, setActiveContactChannelState] =
+    useState<ContactChannelMode>(null);
+  const [activeContactRegion, setActiveContactRegion] =
+    useState<ContactRegionId>('dong-nai');
   const [isWebGLAvailable, setIsWebGLAvailable] = useState<boolean>(true);
   const [pulseSequence, setPulseSequence] = useState<number>(0);
   const [gearBoostSequence, setGearBoostSequence] = useState<number>(0);
@@ -86,6 +99,18 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
     if (chapter !== 'about') {
       setHighlightedEmblemLayer(null);
     }
+    if (chapter !== 'contact') {
+      setActiveContactChannelState(null);
+    }
+  }, []);
+
+  const setActiveContactChannel = useCallback((channel: ContactChannelMode) => {
+    setActiveContactChannelState((prev) => (prev === channel ? prev : channel));
+  }, []);
+
+  const selectContactRegion = useCallback((region: ContactRegionId) => {
+    setActiveContactRegion(region);
+    setBeaconPingSequence((prev) => prev + 1);
   }, []);
 
   const selectModule = useCallback((moduleId: ServiceModuleId | null) => {
@@ -163,6 +188,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       hoveredModuleId,
       highlightedEmblemLayer,
       activeProcessStep,
+      activeContactChannel,
+      activeContactRegion,
       prefersReducedMotion,
       isWebGLAvailable,
       pulseSequence,
@@ -173,6 +200,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       setHoveredModule,
       setHighlightedEmblemLayer,
       setActiveProcessStep,
+      setActiveContactChannel,
+      selectContactRegion,
       setWebGLAvailable,
       triggerGoldenPulse,
       triggerGearTorqueBoost,
@@ -187,6 +216,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       hoveredModuleId,
       highlightedEmblemLayer,
       activeProcessStep,
+      activeContactChannel,
+      activeContactRegion,
       prefersReducedMotion,
       isWebGLAvailable,
       pulseSequence,
@@ -195,6 +226,8 @@ export function SceneStateProvider({ children }: SceneStateProviderProps) {
       setActiveChapter,
       selectModule,
       setHoveredModule,
+      setActiveContactChannel,
+      selectContactRegion,
       setWebGLAvailable,
       triggerGoldenPulse,
       triggerGearTorqueBoost,

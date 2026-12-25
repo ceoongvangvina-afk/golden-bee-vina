@@ -1,7 +1,7 @@
 .section {
   position: relative;
   min-height: auto;
-  padding: calc(var(--nav-height) + 1.2rem) 1rem 2.25rem;
+  padding: calc(var(--nav-height) + 1.4rem) 1rem 2.25rem;
   display: flex;
   align-items: center;
   pointer-events: none;
@@ -24,13 +24,13 @@
   max-width: 35rem;
   padding: 1.25rem 1.15rem;
   border-radius: var(--radius-lg);
-  background: var(--glass-bg-liquid);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  background: var(--glass-bg-liquid-strong);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  backdrop-filter: var(--glass-blur-heavy);
   box-shadow: var(--glass-shadow-liquid);
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.05rem;
   pointer-events: auto;
 }
 
@@ -52,7 +52,7 @@
 .hubHeader {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.42rem;
 }
 
 .eyebrow {
@@ -71,9 +71,71 @@
 }
 
 .lead {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: var(--color-text-secondary);
   line-height: 1.6;
+}
+
+/* Interactive 3-region radar ping bar */
+.regionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.regionPill {
+  min-height: 2.1rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-luxury),
+    color var(--duration-fast) var(--ease-luxury),
+    box-shadow var(--duration-fast) var(--ease-luxury),
+    transform var(--duration-fast) var(--ease-luxury);
+}
+
+.regionPill:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .regionPill:hover {
+    background: rgba(245, 199, 93, 0.14);
+    color: var(--color-text-primary);
+  }
+}
+
+.regionPillActive {
+  background: rgba(245, 199, 93, 0.2);
+  color: var(--color-gold-bright);
+  box-shadow:
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.46),
+    inset 0 -1px 0.8px rgba(245, 199, 93, 0.42),
+    0 0 18px -6px rgba(245, 199, 93, 0.55);
+}
+
+.regionDot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.36);
+  transition:
+    background-color var(--duration-fast) var(--ease-luxury),
+    box-shadow var(--duration-fast) var(--ease-luxury);
+}
+
+.regionPillActive .regionDot {
+  background: var(--color-gold-bright);
+  box-shadow: 0 0 10px var(--color-gold-bright);
 }
 
 .addressList {
@@ -84,6 +146,12 @@
 }
 
 .channelRow {
+  --spot-x: 24%;
+  --spot-y: 50%;
+  --mag-x: 0px;
+  --mag-y: 0px;
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -93,29 +161,68 @@
   background: rgba(255, 255, 255, 0.045);
   box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.18);
   transition:
+    opacity var(--duration-fast) var(--ease-luxury),
     background-color var(--duration-fast) var(--ease-luxury),
     box-shadow var(--duration-fast) var(--ease-luxury),
-    translate var(--duration-fast) var(--ease-luxury),
     transform var(--duration-fast) var(--ease-luxury);
+}
+
+/* Cursor-tracking warm gold spotlight inside each contact channel */
+.channelRow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--spot-x) var(--spot-y),
+    rgba(245, 199, 93, 0.24) 0%,
+    rgba(255, 252, 240, 0.08) 38%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-luxury);
+  pointer-events: none;
+}
+
+.channelRow > * {
+  position: relative;
+  z-index: 1;
 }
 
 .channelRow:active {
   transform: scale(0.985);
-  background: rgba(245, 199, 93, 0.14);
+  background: rgba(245, 199, 93, 0.16);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .channelRow:hover {
-    background: rgba(245, 199, 93, 0.14);
-    box-shadow:
-      inset 0 1px 0.8px rgba(255, 255, 255, 0.46),
-      inset 0 -1px 0.8px rgba(245, 199, 93, 0.34);
-    translate: 4px 0;
+  .addressListFocused .channelRow[data-active='false'] {
+    opacity: 0.66;
   }
 
-  .channelRow:hover .arrow {
+  .channelRow:hover,
+  .channelRow[data-active='true'] {
+    background: rgba(245, 199, 93, 0.13);
+    box-shadow:
+      inset 0 1px 0.9px rgba(255, 255, 255, 0.52),
+      inset 0 -1px 0.9px rgba(245, 199, 93, 0.44),
+      0 12px 26px -14px rgba(245, 199, 93, 0.45);
+  }
+
+  .channelRow:hover::after,
+  .channelRow[data-active='true']::after {
+    opacity: 1;
+  }
+
+  .channelRow:hover .iconCircle,
+  .channelRow[data-active='true'] .iconCircle {
+    background: rgba(245, 199, 93, 0.28);
+    translate: var(--mag-x) var(--mag-y);
+  }
+
+  .channelRow:hover .arrow,
+  .channelRow[data-active='true'] .arrow {
     color: var(--color-gold-bright);
-    translate: 2px -2px;
+    translate: calc(var(--mag-x) * 0.7 + 2px) calc(var(--mag-y) * 0.7 - 2px);
   }
 }
 
@@ -132,6 +239,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-luxury),
+    translate 160ms var(--ease-luxury);
 }
 
 .channelCopy {
@@ -163,7 +273,7 @@
   flex-shrink: 0;
   transition:
     color var(--duration-fast) var(--ease-luxury),
-    translate var(--duration-fast) var(--ease-luxury);
+    translate 160ms var(--ease-luxury);
 }
 
 @media (min-width: 960px) {
@@ -174,7 +284,7 @@
 
   .hubCard {
     padding: 1.85rem;
-    gap: 1.35rem;
+    gap: 1.25rem;
   }
 
   .iconCircle {

@@ -39,6 +39,8 @@ export function ThreeCanvasStage() {
     hoveredModuleId,
     highlightedEmblemLayer,
     activeProcessStep,
+    activeContactChannel,
+    activeContactRegion,
     prefersReducedMotion,
     isWebGLAvailable,
     pulseSequence,
@@ -79,6 +81,8 @@ export function ThreeCanvasStage() {
               hoveredModuleId,
               highlightedEmblemLayer,
               activeProcessStep,
+              activeContactChannel,
+              activeContactRegion,
               prefersReducedMotion,
             },
             getScrollVelocity: () => scrollVelocityRef.current,
@@ -95,6 +99,9 @@ export function ThreeCanvasStage() {
               onSelectModule: (moduleId) => navigateToServiceModule(moduleId),
               onEmblemClick: () => {
                 // Visual pulse already fired inside engine; no React re-render required.
+              },
+              onBeaconClick: () => {
+                // Topographic shockwave already fired inside engine; no React re-render required.
               },
             },
             onContextLost: () => {
@@ -132,6 +139,8 @@ export function ThreeCanvasStage() {
       hoveredModuleId,
       highlightedEmblemLayer,
       activeProcessStep,
+      activeContactChannel,
+      activeContactRegion,
       prefersReducedMotion,
     });
   }, [
@@ -140,6 +149,8 @@ export function ThreeCanvasStage() {
     hoveredModuleId,
     highlightedEmblemLayer,
     activeProcessStep,
+    activeContactChannel,
+    activeContactRegion,
     prefersReducedMotion,
   ]);
 

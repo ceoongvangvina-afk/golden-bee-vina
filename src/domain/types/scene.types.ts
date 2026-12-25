@@ -4,6 +4,10 @@ export type SceneChapterId = 'hero' | 'about' | 'services' | 'process' | 'contac
 
 export type EmblemLayerId = 'bee' | 'gear' | 'factory' | null;
 
+export type ContactChannelMode = 'hotline' | 'email' | 'office' | null;
+
+export type ContactRegionId = 'hcm' | 'binh-duong' | 'dong-nai';
+
 export interface SceneStateSnapshot {
   readonly activeChapter: SceneChapterId;
   readonly scrollProgress: number;

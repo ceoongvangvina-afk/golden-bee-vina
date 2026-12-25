@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { ContactChannelMode, ContactRegionId } from '@/domain/types/scene.types';
 import type { GoldenBeeMaterialSet } from '../materials/goldenBeeMaterials';
 
 export const PROCESS_ZONE_Y = -22.5;
@@ -202,14 +203,42 @@ export function createGearTrain(materials: GoldenBeeMaterialSet): GearTrainContr
 
 export interface LocationBeaconController {
   readonly group: THREE.Group;
+  readonly hitboxMesh: THREE.Mesh;
   triggerRadarPing(): void;
-  update(elapsed: number, dt: number, reducedMotion: boolean): void;
+  update(
+    elapsed: number,
+    dt: number,
+    activeChannel: ContactChannelMode,
+    activeRegion: ContactRegionId,
+    pointerX: number,
+    pointerY: number,
+    dragYaw: number,
+    dragPitch: number,
+    reducedMotion: boolean
+  ): void;
   dispose(): void;
 }
 
+interface HexTerrainTile {
+  readonly x: number;
+  readonly z: number;
+  readonly dist: number;
+  readonly baseHeight: number;
+  currentHeight: number;
+}
+
+const REGION_FOCUS_COORDS: Readonly<
+  Record<ContactRegionId, { readonly x: number; readonly z: number; readonly tiltX: number; readonly tiltZ: number }>
+> = {
+  'dong-nai': { x: 0, z: 0, tiltX: 0.42, tiltZ: 0 },
+  hcm: { x: -2.05, z: 1.05, tiltX: 0.47, tiltZ: 0.14 },
+  'binh-duong': { x: -1.35, z: -1.8, tiltX: 0.34, tiltZ: 0.12 },
+};
+
 /**
- * Stylized 3D topographic hexagonal relief & pulsing Golden Radar Beacon
- * representing Golden Bee's headquarters in Long Duc, Binh An, Dong Nai.
+ * Interactive 3D topographic hexagonal relief & pulsing Golden Radar Beacon:
+ * responds dynamically to cursor movement, channel hover modes, regional clicks,
+ * and direct click-to-shockwave / drag-to-orbit inspection.
  */
 export function createLocationBeacon(
   materials: GoldenBeeMaterialSet
@@ -222,11 +251,15 @@ export function createLocationBeacon(
   const geometries: THREE.BufferGeometry[] = [];
   const extraMaterials: THREE.Material[] = [];
 
-  // Hexagonal terrain relief platter via single InstancedMesh draw call.
+  // Dynamic hexagonal terrain relief platter via single InstancedMesh draw call.
   const tileGeo = new THREE.CylinderGeometry(0.42, 0.44, 0.32, 6);
   geometries.push(tileGeo);
 
-  const coords: { x: number; z: number; h: number }[] = [];
+  const terrainMat = materials.hexDark.clone();
+  terrainMat.color.set('#ffffff');
+  extraMaterials.push(terrainMat);
+
+  const tiles: HexTerrainTile[] = [];
   const ringRadius = 5;
   for (let q = -ringRadius; q <= ringRadius; q++) {
     for (let r = -ringRadius; r <= ringRadius; r++) {
@@ -236,21 +269,35 @@ export function createLocationBeacon(
       }
       const x = 0.78 * (1.5 * q);
       const z = 0.78 * ((Math.sqrt(3) / 2) * q + Math.sqrt(3) * r);
-      const d = Math.hypot(x, z);
-      const elevation = Math.max(0.12, 0.85 * Math.exp(-d * 0.28) + 0.14 * Math.cos(d * 1.4));
-      coords.push({ x, z, h: elevation });
+      const dist = Math.hypot(x, z);
+      const baseHeight = Math.max(
+        0.14,
+        0.82 * Math.exp(-dist * 0.28) + 0.14 * Math.cos(dist * 1.4)
+      );
+      tiles.push({ x, z, dist, baseHeight, currentHeight: baseHeight });
     }
   }
 
-  const terrainInstanced = new THREE.InstancedMesh(tileGeo, materials.hexDark, coords.length);
+  const terrainInstanced = new THREE.InstancedMesh(tileGeo, terrainMat, tiles.length);
+  terrainInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+  const baseTileColor = new THREE.Color('#142542');
+  const warmTileColor = new THREE.Color('#dea635');
+  const hotTileColor = new THREE.Color('#ffe08c');
+  const workingColor = new THREE.Color();
   const dummy = new THREE.Object3D();
-  coords.forEach((tile, idx) => {
-    dummy.position.set(tile.x, tile.h * 0.5 - 0.4, tile.z);
-    dummy.scale.set(1, tile.h * 1.4, 1);
+
+  tiles.forEach((tile, idx) => {
+    dummy.position.set(tile.x, tile.baseHeight * 0.5 - 0.4, tile.z);
+    dummy.scale.set(1, tile.baseHeight * 1.4, 1);
     dummy.updateMatrix();
     terrainInstanced.setMatrixAt(idx, dummy.matrix);
+    terrainInstanced.setColorAt(idx, baseTileColor);
   });
   terrainInstanced.instanceMatrix.needsUpdate = true;
+  if (terrainInstanced.instanceColor) {
+    terrainInstanced.instanceColor.needsUpdate = true;
+  }
   group.add(terrainInstanced);
 
   // Central Golden Spire Pin at Long Duc, Binh An, Dong Nai.
@@ -295,30 +342,156 @@ export function createLocationBeacon(
     radarRings.push({ mesh: rMesh, mat: rMat, phaseOffset: i / 3 });
   }
 
+  // Invisible interactive hitbox enabling direct click-to-shockwave & drag-to-orbit on desktop.
+  const hitboxGeo = new THREE.SphereGeometry(4.1, 18, 18);
+  const hitboxMat = new THREE.MeshBasicMaterial({ visible: false });
+  geometries.push(hitboxGeo);
+  extraMaterials.push(hitboxMat);
+  const hitboxMesh = new THREE.Mesh(hitboxGeo, hitboxMat);
+  hitboxMesh.position.y = 0.65;
+  hitboxMesh.userData = { kind: 'beacon' };
+  group.add(hitboxMesh);
+
   let pingBoost = 0;
+  let shockAge = 99;
   let radarTime = 0;
+  let regionFocusX = 0;
+  let regionFocusZ = 0;
+  let currentRotX = 0.42;
+  let currentRotZ = 0;
+  let currentBeamScaleY = 1;
 
   return {
     group,
+    hitboxMesh,
     triggerRadarPing(): void {
       pingBoost = 1.0;
+      shockAge = 0;
     },
-    update(elapsed: number, dt: number, reducedMotion: boolean): void {
+    update(
+      elapsed: number,
+      dt: number,
+      activeChannel: ContactChannelMode,
+      activeRegion: ContactRegionId,
+      pointerX: number,
+      pointerY: number,
+      dragYaw: number,
+      dragPitch: number,
+      reducedMotion: boolean
+    ): void {
       const motionScale = reducedMotion ? 0.2 : 1.0;
-      pingBoost = Math.max(0, pingBoost - dt * 1.15);
-      radarTime += dt * (0.32 + pingBoost * 0.72) * motionScale;
+      const damp = 1 - Math.exp(-5.8 * dt);
 
-      group.rotation.y = elapsed * 0.08 * motionScale;
-      orb.rotation.y = elapsed * (0.9 + pingBoost * 2.4) * motionScale;
-      orb.position.y = 2.15 + Math.sin(elapsed * 2.1) * 0.14 * motionScale + pingBoost * 0.25;
-      orb.scale.setScalar(1 + pingBoost * 0.28);
-      beamMat.opacity = 0.36 + pingBoost * 0.44;
+      pingBoost = Math.max(0, pingBoost - dt * 1.05);
+      shockAge += dt;
 
+      // Channel-specific 3D signal signatures:
+      // - hotline: crisp rapid radar pulse & fast orb spin
+      // - email: elongated vertical light transmission beam
+      // - office: elevated central HQ topographic lock & expanded map rings
+      const isHotline = activeChannel === 'hotline';
+      const isEmail = activeChannel === 'email';
+      const isOffice = activeChannel === 'office';
+
+      const radarSpeed =
+        0.32 + pingBoost * 0.78 + (isHotline ? 0.52 : isOffice ? 0.22 : isEmail ? 0.14 : 0);
+      radarTime += dt * radarSpeed * motionScale;
+
+      const regionMeta = REGION_FOCUS_COORDS[activeRegion];
+      regionFocusX += (regionMeta.x - regionFocusX) * damp;
+      regionFocusZ += (regionMeta.z - regionFocusZ) * damp;
+
+      // Platter smoothly tilts toward active region, cursor position, and user drag orbit.
+      const targetRotX =
+        regionMeta.tiltX + dragPitch * 0.7 - pointerY * 0.14 * motionScale;
+      const targetRotZ =
+        regionMeta.tiltZ - pointerX * 0.12 * motionScale;
+      currentRotX += (targetRotX - currentRotX) * damp;
+      currentRotZ += (targetRotZ - currentRotZ) * damp;
+
+      group.rotation.x = currentRotX;
+      group.rotation.z = currentRotZ;
+      group.rotation.y = elapsed * 0.07 * motionScale + dragYaw;
+
+      // Spire Orb & Vertical Light Beam respond cleanly to active hover channel & click ping.
+      const orbSpin = 0.9 + pingBoost * 2.4 + (isHotline ? 2.1 : isEmail ? 1.2 : 0.4);
+      orb.rotation.y += orbSpin * dt * motionScale;
+      orb.position.y =
+        2.15 +
+        Math.sin(elapsed * (isHotline ? 4.4 : 2.1)) * 0.14 * motionScale +
+        pingBoost * 0.28 +
+        (isEmail ? 0.22 : 0);
+      orb.scale.setScalar(1 + pingBoost * 0.3 + (isHotline ? 0.18 : 0));
+
+      const targetBeamScaleY = isEmail ? 1.48 : isHotline ? 1.22 : 1.0 + pingBoost * 0.25;
+      currentBeamScaleY += (targetBeamScaleY - currentBeamScaleY) * damp;
+      beam.scale.set(1 + (isEmail ? 0.45 : 0), currentBeamScaleY, 1 + (isEmail ? 0.45 : 0));
+      beamMat.opacity =
+        0.36 + pingBoost * 0.42 + (isEmail ? 0.36 : isHotline ? 0.22 : isOffice ? 0.15 : 0);
+
+      // Map normalized cursor NDC onto local platter XZ space for live terrain ripple.
+      const ptrLocalX = pointerX * 3.6;
+      const ptrLocalZ = -pointerY * 3.1;
+      const shockFront = shockAge * 6.8;
+
+      for (let i = 0; i < tiles.length; i++) {
+        const tile = tiles[i];
+
+        const ptrDist = Math.hypot(tile.x - ptrLocalX, tile.z - ptrLocalZ);
+        const ptrRipple = Math.max(0, 1 - ptrDist / 2.2) * 0.56 * motionScale;
+
+        const regDist = Math.hypot(tile.x - regionFocusX, tile.z - regionFocusZ);
+        const regLift = Math.max(0, 1 - regDist / 2.3) * 0.48;
+
+        const officeLockLift =
+          isOffice ? Math.max(0, 1 - tile.dist / 2.2) * 0.44 : 0;
+
+        let shockLift = 0;
+        if (shockAge < 2.2) {
+          const ringDelta = Math.abs(tile.dist - shockFront);
+          if (ringDelta < 1.35) {
+            const fade = Math.max(0, 1 - shockAge / 2.2);
+            shockLift = (1 - ringDelta / 1.35) * 0.95 * fade * motionScale;
+          }
+        }
+
+        const ambientBreath =
+          Math.sin(elapsed * 1.4 + tile.dist * 0.9) * 0.05 * motionScale;
+        const targetHeight =
+          tile.baseHeight + ambientBreath + ptrRipple + regLift + officeLockLift + shockLift;
+        tile.currentHeight += (targetHeight - tile.currentHeight) * damp;
+
+        dummy.position.set(tile.x, tile.currentHeight * 0.5 - 0.4, tile.z);
+        dummy.scale.set(1, tile.currentHeight * 1.4, 1);
+        dummy.updateMatrix();
+        terrainInstanced.setMatrixAt(i, dummy.matrix);
+
+        const glowStrength = Math.min(
+          1,
+          Math.max(0, ptrRipple * 1.15 + regLift * 1.2 + officeLockLift * 1.3 + shockLift * 1.4)
+        );
+        if (glowStrength > 0.55) {
+          workingColor
+            .copy(warmTileColor)
+            .lerp(hotTileColor, Math.min(1, (glowStrength - 0.55) / 0.45));
+        } else {
+          workingColor.copy(baseTileColor).lerp(warmTileColor, glowStrength / 0.55);
+        }
+        terrainInstanced.setColorAt(i, workingColor);
+      }
+
+      terrainInstanced.instanceMatrix.needsUpdate = true;
+      if (terrainInstanced.instanceColor) {
+        terrainInstanced.instanceColor.needsUpdate = true;
+      }
+
+      const maxRingScale = isOffice ? 7.6 : isHotline ? 7.0 : 6.5;
       for (const ring of radarRings) {
         const cycle = (radarTime + ring.phaseOffset) % 1;
-        const scale = 1 + cycle * 6.5;
+        const scale = 1 + cycle * maxRingScale;
         ring.mesh.scale.set(scale, 1, scale);
-        ring.mat.opacity = (1 - cycle) * (0.65 + pingBoost * 0.32);
+        ring.mat.opacity =
+          (1 - cycle) * (0.62 + pingBoost * 0.34 + (isHotline || isOffice ? 0.16 : 0));
       }
     },
     dispose(): void {

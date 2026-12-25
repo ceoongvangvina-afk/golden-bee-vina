@@ -1,7 +1,12 @@
 import * as THREE from 'three';
 import { SITE_CONFIG } from '@/domain/config/site.config';
 import type { ServiceModuleId } from '@/domain/types/company.types';
-import type { EmblemLayerId, SceneChapterId } from '@/domain/types/scene.types';
+import type {
+  ContactChannelMode,
+  ContactRegionId,
+  EmblemLayerId,
+  SceneChapterId,
+} from '@/domain/types/scene.types';
 import {
   buildGoldenBeeEmblem,
   type GoldenBeeEmblemController,
@@ -29,6 +34,8 @@ export interface EngineExternalState {
   hoveredModuleId: ServiceModuleId | null;
   highlightedEmblemLayer: EmblemLayerId;
   activeProcessStep: 0 | 1 | 2;
+  activeContactChannel: ContactChannelMode;
+  activeContactRegion: ContactRegionId;
   prefersReducedMotion: boolean;
 }
 
@@ -160,8 +167,16 @@ export class ThreeStageEngine {
         this.triggerGoldenPulse();
         options.callbacks.onEmblemClick();
       },
+      onBeaconClick: () => {
+        this.triggerBeaconPing();
+        options.callbacks.onBeaconClick();
+      },
     });
-    this.interaction.setInteractiveTargets(null, this.serviceCluster.hitboxes);
+    this.interaction.setInteractiveTargets(
+      null,
+      this.serviceCluster.hitboxes,
+      this.locationBeacon.hitboxMesh
+    );
 
     window.addEventListener('resize', this.handleResize, { passive: true });
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
@@ -186,7 +201,8 @@ export class ThreeStageEngine {
       this.scene.add(this.emblem.rootGroup);
       this.interaction.setInteractiveTargets(
         this.emblem.hitboxMesh,
-        this.serviceCluster.hitboxes
+        this.serviceCluster.hitboxes,
+        this.locationBeacon.hitboxMesh
       );
       this.syncResponsivePlacement();
       onReady();
@@ -413,6 +429,12 @@ export class ThreeStageEngine {
         this.locationBeacon.update(
           this.elapsedSeconds,
           dt,
+          this.state.activeContactChannel,
+          this.state.activeContactRegion,
+          this.interaction.pointerNdc.x,
+          this.interaction.pointerNdc.y,
+          this.interaction.beaconDragYaw,
+          this.interaction.beaconDragPitch,
           this.state.prefersReducedMotion
         );
       }
